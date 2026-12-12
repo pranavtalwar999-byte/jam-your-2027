@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 320" width="240" height="320">
+  <!-- TEMPORARY placeholder jar. Replace assets/jammie-jar.png with the real Jammie jar photo (see README). -->
+  <defs>
+    <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset=".3" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect x="40" y="18" width="160" height="46" rx="12" fill="#1e1412"/>
+  <rect x="40" y="52" width="160" height="10" fill="#3a2a25"/>
+  <path d="M30 78 Q30 66 44 66 H196 Q210 66 210 78 V286 Q210 308 186 308 H54 Q30 308 30 286 Z" fill="#fff4e2" stroke="#1e1412" stroke-width="6"/>
+  <path d="M36 128 Q70 112 104 126 T170 124 T206 120 V286 Q206 302 186 302 H54 Q34 302 34 286 Z" fill="#d7192f"/>
+  <circle cx="80" cy="170" r="9" fill="#ff8fa3" opacity=".7"/><circle cx="150" cy="232" r="7" fill="#ff8fa3" opacity=".6"/><circle cx="110" cy="262" r="5" fill="#ff8fa3" opacity=".6"/>
+  <rect x="56" y="164" width="128" height="76" rx="14" fill="#fff4e2" stroke="#1e1412" stroke-width="4"/>
+  <text x="120" y="212" text-anchor="middle" font-family="'Sofia Sans Extra Condensed','Arial Narrow',sans-serif" font-weight="900" font-size="44" fill="#d7192f" textLength="108" lengthAdjust="spacingAndGlyphs">jammie</text>
+  <path d="M44 80 V280" stroke="url(#g)" stroke-width="18" stroke-linecap="round"/>
+</svg>
