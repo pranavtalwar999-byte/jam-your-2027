@@ -15,27 +15,32 @@ const MOODS = ["happy", "chill", "oops", "crazy", "sad"];
 const MOOD_LABEL = { happy: "happy moments", chill: "chill moments", oops: "oops moments", crazy: "crazy moments", sad: "sad moments" };
 const MOOD_COL = { happy: "#ffcf3f", chill: "#5fbf9f", oops: "#ff8a3d", crazy: "#e1306c", sad: "#6b8cff" };
 
-/* ---------- 6 quick questions about the year that was (each answer adds moods) ---------- */
-const Q = [
-  { t: "how did your 2026 start?", o: [
-    { l: "big launch energy", m: { happy: 1, crazy: 1 } }, { l: "plans changed in week one", m: { oops: 2 } },
-    { l: "slow, steady, chai in hand", m: { chill: 2 } }, { l: "honestly? rough", m: { sad: 2 } } ] },
-  { t: "your best moment of the year?", o: [
-    { l: "a post or reel blew up", m: { crazy: 2, happy: 1 } }, { l: "first big order or brand deal", m: { happy: 2 } },
-    { l: "a long, quiet break", m: { chill: 2 } }, { l: "still waiting for it", m: { sad: 2 } } ] },
-  { t: "your biggest oops?", o: [
-    { l: "posted the wrong thing", m: { oops: 2 } }, { l: "money spent, zero results", m: { oops: 1, sad: 1 } },
-    { l: "replied to a hater. publicly.", m: { crazy: 2 } }, { l: "none. we’re perfect", m: { chill: 1, happy: 1 } } ] },
-  { t: "how did the algorithm treat you?", o: [
-    { l: "like a best friend", m: { happy: 2 } }, { l: "like an ex", m: { sad: 2 } },
-    { l: "totally random", m: { crazy: 2 } }, { l: "didn’t care, did our thing", m: { chill: 2 } } ] },
-  { t: "the wildest thing you did?", o: [
-    { l: "went live with zero plan", m: { crazy: 2 } }, { l: "all-nighter before a deadline", m: { oops: 1, crazy: 1 } },
-    { l: "rebranded. again.", m: { oops: 2 } }, { l: "nothing. peace was the plan", m: { chill: 2 } } ] },
-  { t: "2026 in one feeling?", o: [
-    { l: "main-character energy", m: { happy: 2 } }, { l: "a rollercoaster", m: { crazy: 1, oops: 1 } },
-    { l: "sab moh maya", m: { chill: 1, sad: 1 } }, { l: "survived. barely.", m: { sad: 1, oops: 1 } } ] }
-];
+/* ---------- who's unwrapping 2026: 3 groups × 5 questions (each answer adds moods) ---------- */
+const o = (l, m) => ({ l, m });
+const GROUPS = {
+  biz: { n: "business owner", def: "my brand", Q: [
+    { t: "your proudest moment of 2026?", o: [o("first big order", { happy: 2 }), o("a sale that came from nowhere", { crazy: 2 }), o("hiring my first teammate", { happy: 1, crazy: 1 }), o("a customer said “you made my day”", { happy: 1, chill: 1 })] },
+    { t: "what went wrong the most?", o: [o("cash flow chaos", { crazy: 1, sad: 1 }), o("an ad budget that vanished", { oops: 2 }), o("a launch that flopped", { sad: 2 }), o("a key supplier, customer or teammate left", { sad: 1, oops: 1 })] },
+    { t: "a first for your business in 2026?", o: [o("first 100 customers", { happy: 2 }), o("first profit", { happy: 1, chill: 1 }), o("first viral moment", { crazy: 2 }), o("first time saying no to a bad deal", { chill: 2 })] },
+    { t: "the lesson that hurt the most?", o: [o("consistency beats big bursts", { chill: 1, oops: 1 }), o("you can’t do everything alone", { sad: 1, crazy: 1 }), o("know your customer, not just your product", { oops: 1, chill: 1 }), o("cash is oxygen", { sad: 1, oops: 1 })] },
+    { t: "if you could redo one thing?", tip: true, o: [o("start marketing earlier", { oops: 2 }), o("hire sooner", { crazy: 1, sad: 1 }), o("price higher", { oops: 1, happy: 1 }), o("keep one brand voice everywhere", { chill: 1, oops: 1 })] } ],
+    tips: ["jammie brings ad and post drafts every morning, so your marketing starts on day one.", "can’t hire yet? jammie drafts your ads, posts and emails while you build the team.", "jammie reads your reviews to find why people really buy, so you can price for it.", "jammie learns your brand from your site and store, so every draft sounds like you."] },
+  cre: { n: "creator or influencer", def: "my page", Q: [
+    { t: "your best moment of 2026?", o: [o("a post that blew up", { crazy: 2 }), o("my first brand deal", { happy: 2 }), o("a follower milestone", { happy: 1, crazy: 1 }), o("a fan DM that made my day", { happy: 1, chill: 1 })] },
+    { t: "your lowest moment?", o: [o("a flop streak", { sad: 2 }), o("reach suddenly dropped", { sad: 1, oops: 1 }), o("complete creative burnout", { sad: 1, crazy: 1 }), o("someone copied my content", { oops: 1, crazy: 1 })] },
+    { t: "a first in 2026?", o: [o("first paid collab", { happy: 2 }), o("first 10K", { happy: 1, crazy: 1 }), o("first time showing my face", { crazy: 2 }), o("first viral reel", { crazy: 1, happy: 1 })] },
+    { t: "what you learned the hard way?", o: [o("consistency wins", { chill: 1, oops: 1 }), o("authenticity beats aesthetics", { chill: 2 }), o("a niche beats everything", { oops: 1, happy: 1 }), o("rest is part of the work", { chill: 1, sad: 1 })] },
+    { t: "what you’ll fix next time?", tip: true, o: [o("my posting schedule", { oops: 2 }), o("my captions and brand voice", { oops: 1, chill: 1 }), o("collabs with other creators", { happy: 1, crazy: 1 }), o("actually checking my analytics", { oops: 1, sad: 1 })] } ],
+    tips: ["jammie scripts reels, stories and posts every morning, so the schedule fills itself.", "jammie learns from every like and pass, so the drafts start sounding like you.", "jammie drafts briefs, shot lists and gifting lists for the people you create with.", "jammie sums up your week and brings the next idea, already drafted."] },
+  agy: { n: "agency, freelancer or marketing team", def: "my agency", Q: [
+    { t: "your proudest win of 2026?", o: [o("a campaign that actually hit", { happy: 2 }), o("landing a dream client", { crazy: 1, happy: 1 }), o("finally raising my rates", { happy: 1, chill: 1 }), o("my team shipping on time", { chill: 2 })] },
+    { t: "the worst moment of the year?", o: [o("a client ghosted or paid late", { sad: 2 }), o("scope creep on every project", { crazy: 1, oops: 1 }), o("losing a big account", { sad: 1, crazy: 1 }), o("a brief that changed 5 times", { oops: 2 })] },
+    { t: "a first in 2026?", o: [o("first retainer client", { chill: 1, happy: 1 }), o("first hire", { happy: 1, crazy: 1 }), o("first campaign built with AI tools", { crazy: 2 }), o("first time firing a client", { crazy: 1, chill: 1 })] },
+    { t: "learned the hard way?", o: [o("a clear brief saves weeks", { oops: 2 }), o("say no early", { chill: 1, sad: 1 }), o("document everything", { chill: 2 }), o("one source of truth for the brand beats scattered chats", { oops: 1, chill: 1 })] },
+    { t: "what you’ll fix in 2027?", tip: true, o: [o("client onboarding", { oops: 1, chill: 1 }), o("pricing", { sad: 1, happy: 1 }), o("my tools and workflow", { crazy: 1, oops: 1 }), o("how I communicate", { oops: 1, sad: 1 })] } ],
+    tips: ["jammie reads a brand’s site, store and ads, so a new client is briefed from day one.", "jammie drafts the first version every morning, so your hours go to the work clients pay for.", "jammie connects to shopify, meta, google, klaviyo and slack, and lives in claude or chatgpt.", "jammie knows the brand, so drafts stay on-brand without re-explaining it every time."] }
+};
+let grp = "biz", Q = GROUPS.biz.Q;
 const SNACK = ["#ffcf3f", "#ff8a3d", "#5fbf9f", "#e1306c", "#6b8cff"];
 
 /* ---------- bet card 01: the sandwich (real combos people actually eat) ---------- */
@@ -142,37 +147,74 @@ function leave(el, dir = -1) {
   });
 }
 
-/* ---------- the flow ---------- */
-let who = "", step = 0, picks = [], t0 = 0;
+/* ---------- the flow: every answer flies into the jar (anime.js) ---------- */
+let A = null; import("./vendor/anime.esm.min.js").then(m => { A = m; }).catch(() => {});
+let who = "", step = 0, picks = [], t0 = 0, busy = false;
 function renderQ() {
   const q = Q[step];
   $("#qtab").textContent = `question ${step + 1} of ${Q.length}`;
   unsplit($("#qtitle")); $("#qtitle").textContent = q.t;
-  $("#chips").innerHTML = q.o.map((o, i) => `<button class="chip" data-i="${i}"><span class="dot" style="background:${SNACK[(i + step) % SNACK.length]}"></span>${esc(o.l)}</button>`).join("");
+  $("#chips").innerHTML = q.o.map((x, i) => `<button class="chip" data-i="${i}"><span class="dot" style="background:${SNACK[(i + step) % SNACK.length]}"></span>${esc(x.l)}</button>`).join("");
   $("#pips").innerHTML = Q.map((_, i) => `<i class="${i < step ? "on" : i === step ? "now" : ""}"></i>`).join("");
+}
+function chipsIn() {
+  const c = $$("#chips .chip");
+  if (!MOTION) return;
+  if (window.SplitText) G.from(split($("#qtitle")).words, { yPercent: 110, duration: .5, stagger: .03, ease: "expo.out" });
+  if (A) A.animate(c, { y: { from: 46 }, scale: { from: .7 }, rotate: { from: (_, i) => (i % 2 ? 8 : -8) }, opacity: { from: 0 }, delay: A.stagger(55, { start: 80 }), duration: 700, ease: "outElastic(1, .65)" });
+  else G.from(c, { y: 30, opacity: 0, stagger: .05, duration: .4, ease: "back.out(2)" });
 }
 $("#p0").addEventListener("submit", async e => {
   e.preventDefault();
-  who = clean(nameIn.value) || "my brand";
-  jar && (jar.setLabel(who), jar.open(true), jar.speed(.25));
+  const g = (e.submitter && e.submitter.dataset.g) || null;
+  if (!g) { $(".grp").focus(); return; }
+  grp = g; Q = GROUPS[g].Q;
+  who = clean(nameIn.value) || GROUPS[g].def;
+  jar && (jar.setLabel(who), jar.open(true), jar.speed(.2));
   picks = []; step = 0; t0 = performance.now();
-  track("start"); nameIn.blur();
-  await leave($("#p0")); renderQ(); enter($("#pq"));
+  track("start", { g }); nameIn.blur();
+  await leave($("#p0")); renderQ(); $("#pq").hidden = false;
+  if (MOTION) G.fromTo("#pq", { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: .4, ease: "expo.out" });
+  chipsIn();
 });
+function fly(chip, color) {
+  return new Promise(res => {
+    const r = chip.getBoundingClientRect();
+    const target = jar ? jar.mouth() : { x: innerWidth / 2, y: 0 };
+    if (!MOTION || !A) { res(); return; }
+    const f = chip.cloneNode(true); f.classList.add("flyer"); f.style.left = r.left + "px"; f.style.top = r.top + "px"; f.style.width = r.width + "px"; f.style.height = r.height + "px";
+    document.body.appendChild(f); chip.style.visibility = "hidden";
+    const dx = target.x - (r.left + r.width / 2), dy = target.y - (r.top + r.height / 2), peak = Math.min(0, dy) - 110;
+    A.animate(f, {
+      x: { to: dx, duration: 640, ease: "inOutSine" },
+      y: [{ to: peak, duration: 330, ease: "outQuad" }, { to: dy, duration: 310, ease: "inQuad" }],
+      scale: [{ to: 1.08, duration: 140, ease: "outQuad" }, { to: .12, duration: 500, ease: "inQuad" }],
+      rotate: { to: dx > 0 ? 220 : -220, duration: 640, ease: "inQuad" },
+      backgroundColor: { to: color, duration: 300, delay: 120 },
+      onComplete: () => { f.remove(); res(); }
+    });
+  });
+}
 $("#chips").addEventListener("click", async e => {
-  const b = e.target.closest(".chip"); if (!b || b.disabled) return;
-  $$("#chips .chip").forEach(c => c.disabled = true);
+  const b = e.target.closest(".chip"); if (!b || busy) return;
+  busy = true;
+  const x = Q[step].o[+b.dataset.i]; picks[step] = x;
+  const top = Object.keys(x.m).sort((p, q) => x.m[q] - x.m[p])[0], col = MOOD_COL[top];
   b.classList.add("picked");
-  const o = Q[step].o[+b.dataset.i]; picks[step] = o;
-  const top = Object.keys(o.m).sort((x, y) => o.m[y] - o.m[x])[0];
-  if (jar) { jar.drop(MOOD_COL[top], step % 2 ? "cube" : "berry"); setTimeout(() => jar.fill(.14 + (step + 1) * .14), 420); }
-  await new Promise(r => setTimeout(r, MOTION ? 320 : 60));
+  const others = $$("#chips .chip").filter(c => c !== b);
+  if (MOTION && A) A.animate(others, { y: 70, opacity: 0, rotate: () => A.utils.random(-14, 14), scale: .85, delay: A.stagger(40), duration: 420, ease: "inBack(1.6)" });
+  await fly(b, col);
+  if (jar) { jar.splash(col); jar.fill(.12 + (step + 1) * .175); jar.color(mixCol(col)); }
   step++;
-  if (step < Q.length) { await leave($("#pq")); renderQ(); enter($("#pq")); } else reveal();
+  if (step < Q.length) { renderQ(); chipsIn(); busy = false; }
+  else { busy = false; reveal(); }
 });
+let jamHex = "#d7192f";
+function mixCol(c) { const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); const a = p(jamHex), b = p(c); jamHex = "#" + a.map((v, i) => Math.round(v * .65 + b[i] * .35).toString(16).padStart(2, "0")).join(""); return jamHex; }
 $("#qback").addEventListener("click", async () => {
+  if (busy) return;
   if (step === 0) { await leave($("#pq"), 1); jar && jar.open(false); enter($("#p0")); return; }
-  step--; await leave($("#pq"), 1); renderQ(); enter($("#pq"));
+  step--; renderQ(); chipsIn();
 });
 
 /* ---------- scoring ---------- */
@@ -195,27 +237,37 @@ async function reveal() {
   const [a, b] = mix.order;
   const sk = (mix.sc[b] >= mix.sc[a] * 0.5 && mix.sc[b] > 0) ? pairKey(a, b) : a;
   const pool = POOLS[a], mk = pool[Math.floor(Math.random() * pool.length)];
-  R = { who, mix, sk, S: SANDWICH[sk], mk, M: MEMES[mk], secs: (performance.now() - t0) / 1000 };
-  track("result", { s: sk, m: mk });
+  const tipPick = Q.findIndex(q => q.tip), tipIdx = Q[tipPick].o.indexOf(picks[tipPick]);
+  R = { who, mix, sk, S: SANDWICH[sk], mk, M: MEMES[mk], tip: GROUPS[grp].tips[tipIdx] || "", secs: (performance.now() - t0) / 1000 };
+  track("result", { s: sk, m: mk, g: grp });
   jar && (jar.fill(1), jar.open(false), jar.speed(2.4));
   await leave($("#pq"));
   await Promise.all([drawSandwichCard(), drawMemeCard()]);
-  $("#imgA").alt = `${R.who}’s 2026 was a ${R.S.n}. ${R.S.v}`;
+  $("#imgA").alt = `${R.who}’s 2026 tasted like ${R.S.n}. weird-o-meter ${R.S.w} out of 10. ${R.S.v}`;
   $("#imgB").alt = `if ${R.who} was a meme: ${R.M.n}. ${R.M.top(R.who)} / ${R.M.bot(R.who)}`;
-  $("#rKick").textContent = challenger ? `${clean(challenger.n)} got a ${SANDWICH[challenger.s].n}. you got…` : "your 2026, served";
+  $("#rKick").textContent = challenger ? `${clean(challenger.n)} got ${SANDWICH[challenger.s].n}. you got…` : "2 bet cards, fresh out of the jar";
+  $("#moodline").textContent = "your year, by mood: " + R.mix.order.filter(m => R.mix.pct[m] > 0).map(m => `${R.mix.pct[m]}% ${m}`).join(" · ") + (R.tip ? "   ·   jammie’s tip: " + R.tip : "");
+  setTab(0);
   const w = $("#wipe");
   if (MOTION) { await new Promise(r => setTimeout(r, 850)); jar && jar.pop(); await G.to(w, { opacity: 1, duration: .25, ease: "power2.in" }); }
-  $("#result").hidden = false; document.body.classList.add("lock"); $("#result").scrollTop = 0; $("#cards").scrollLeft = 0;
+  $("#result").hidden = false; document.body.classList.add("lock"); $("#result").scrollTop = 0; $("#deck").scrollLeft = 0;
   jar && jar.speed(.45);
   if (MOTION) {
     G.to(w, { opacity: 0, duration: .5, ease: "power2.out", delay: .05 });
     const tl = G.timeline({ defaults: { ease: "expo.out" } });
-    if (window.SplitText) tl.from(split($("#r-h")).words, { yPercent: 110, duration: .6, stagger: .04 }, .1);
-    tl.from(".bc img", { y: 140, rotate: i => i ? 14 : -14, scale: .8, opacity: 0, duration: 1, stagger: .18 }, .15)
-      .from(".bc figcaption, .swipehint", { opacity: 0, duration: .4 }, .8)
-      .from(".r-side2 > *", { y: 24, opacity: 0, stagger: .08, duration: .6 }, .7);
+    tl.from(".wc img", { y: 160, rotate: i => i ? 10 : -8, scale: .82, opacity: 0, duration: 1.05, stagger: .14 }, .05)
+      .from(".tabs, .swipehint", { y: -10, opacity: 0, duration: .5 }, .5);
+    if (window.SplitText) tl.from(split($("#r-h")).words, { yPercent: 110, duration: .6, stagger: .05 }, .3);
+    tl.from(".r-side > *:not(h2)", { y: 22, opacity: 0, stagger: .07, duration: .6 }, .55);
   }
 }
+function setTab(i) {
+  $$(".tabb").forEach((b, k) => { b.classList.toggle("on", k === i); b.setAttribute("aria-selected", k === i); });
+  const wide = innerWidth >= 960, cs = [$("#cardS"), $("#cardM")];
+  if (wide) { cs.forEach((c, k) => c.classList.toggle("off", k !== i)); if (MOTION) G.fromTo(cs[i].querySelector("img"), { rotateY: -25, x: 40, opacity: 0 }, { rotateY: 0, x: 0, opacity: 1, duration: .6, ease: "expo.out" }); }
+  else { cs.forEach(c => c.classList.remove("off")); const d = $("#deck"); d.scrollTo({ left: cs[i].offsetLeft - 18, behavior: MOTION ? "smooth" : "auto" }); }
+}
+$$(".tabb").forEach(b => b.addEventListener("click", () => setTab(+b.dataset.t)));
 
 /* ---------- drawing helpers ---------- */
 const DF = "'Big Shoulders Display'", BF = "'Schibsted Grotesk'", MF = "'Cascadia Mono'", AF = "'Anton'";
@@ -276,47 +328,68 @@ function drawBread(g, cx, y, w, h, top) {
   g.fillStyle = "rgba(138,90,40,.55)"; for (let i = 0; i < 7; i++) { g.beginPath(); g.ellipse(cx - w * .3 + i * w * .1, y + h * (top ? .35 : .5) + (i % 2) * 8, 4, 2.5, .4, 0, 7); g.fill(); }
   g.restore();
 }
+/* wrapped-style card kit: bold colour, big shapes, film grain, very little text */
+const THEME = {
+  happy: { bg: "#ffd23f", sh: "#ff5a36", sh2: "#fff4e2", ink: "#1a0f0a" },
+  chill: { bg: "#2ec4b6", sh: "#fde8c8", sh2: "#0b6e5f", ink: "#0d1f1c" },
+  oops: { bg: "#ff7a1a", sh: "#ffd23f", sh2: "#c2185b", ink: "#1a0f0a" },
+  crazy: { bg: "#ff2e88", sh: "#5b2a86", sh2: "#ffd23f", ink: "#fff4e2" },
+  sad: { bg: "#3d5afe", sh: "#9fb0ff", sh2: "#1a237e", ink: "#fff4e2" }
+};
+const QF = "'Bricolage Grotesque'", SF = "'Instrument Serif'";
+let grainC = null;
+function grain(g, W, H, amt = .22) {
+  if (!grainC) { grainC = document.createElement("canvas"); grainC.width = 540; grainC.height = 675; const x = grainC.getContext("2d"), d = x.createImageData(540, 675); for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } x.putImageData(d, 0, 0); }
+  g.save(); g.globalAlpha = amt; g.globalCompositeOperation = "overlay"; g.drawImage(grainC, 0, 0, W, H); g.restore();
+}
+function blob(g, cx, cy, r, seed, col) {
+  g.save(); g.fillStyle = col; g.beginPath();
+  for (let i = 0; i <= 64; i++) { const a = i / 64 * Math.PI * 2, rr2 = r * (1 + .09 * Math.sin(a * 3 + seed) + .06 * Math.sin(a * 5 + seed * 2)); const x = cx + Math.cos(a) * rr2, y = cy + Math.sin(a) * rr2; i ? g.lineTo(x, y) : g.moveTo(x, y); }
+  g.closePath(); g.fill(); g.restore();
+}
+function rings(g, cx, cy, r0, n, gap, col, lw = 6) { g.save(); g.strokeStyle = col; g.lineWidth = lw; for (let i = 0; i < n; i++) { g.beginPath(); g.arc(cx, cy, r0 + i * gap, 0, Math.PI * 2); g.stroke(); } g.restore(); }
+function cardBase(g, T, n) {
+  const W = 1080, H = 1350;
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.textAlign = "left"; g.textBaseline = "alphabetic"; g.letterSpacing = "0px";
+  g.fillStyle = T.bg; g.fillRect(0, 0, W, H);
+  return { W, H };
+}
+function cardChrome(g, T, n, W, H) {
+  g.fillStyle = T.ink; g.font = `800 34px ${QF}`; g.letterSpacing = "-1px"; g.fillText("jam your 2026", 64, 92);
+  g.font = `500 26px ${MF}`; g.letterSpacing = "0px"; g.textAlign = "right"; g.fillText(`${n}/02`, W - 64, 90); g.textAlign = "left";
+  g.font = `500 22px ${MF}`; g.globalAlpha = .85; g.fillText("made with jammie", 64, H - 60); g.textAlign = "right"; g.fillText(CFG.APP_URL.replace(/^https?:\/\//, ""), W - 64, H - 60); g.textAlign = "left"; g.globalAlpha = 1;
+}
+function bigText(g, t, x, y, maxW, max, min, lines, col, lh = .9) {
+  let fs = max, L; g.letterSpacing = `${-Math.round(max * .03)}px`;
+  do { g.font = `800 ${fs}px ${QF}`; g.letterSpacing = `${-Math.round(fs * .035)}px`; L = wrap(g, t, maxW); fs -= 4; } while ((L.length > lines || L.some(l => g.measureText(l).width > maxW)) && fs > min);
+  fs += 4; g.fillStyle = col; L.forEach((l, i) => g.fillText(l, x, y + fs * .82 + i * fs * lh));
+  g.letterSpacing = "0px"; return y + fs * .82 + (L.length - 1) * fs * lh;
+}
 async function drawSandwichCard() {
-  await fontsReady();
-  const cv = $("#cardA"), g = cv.getContext("2d"); const F = frame(g, "01", "how weird was your 2026?");
-  let y = F.y0 + 140; g.fillStyle = "#1e1412";
-  g.font = `600 30px ${MF}`; g.fillText(`${R.who.toUpperCase()}’S 2026 WAS A`, F.L, y);
-  y += 20;
-  const name = R.S.n.toUpperCase(); let fs = 118; g.font = `900 ${fs}px ${DF}`; let lines = wrap(g, name, F.inner);
-  while ((lines.length > 2 || lines.some(l => g.measureText(l).width > F.inner)) && fs > 60) { fs -= 6; g.font = `900 ${fs}px ${DF}`; lines = wrap(g, name, F.inner); }
-  g.fillStyle = "#d7192f"; lines.forEach(l => { y += fs * .86; g.fillText(l, F.L, y); });
-  // the sandwich, with each layer tagged with the mood it stands for
-  const ings = R.S.i, moods = R.mix.order.filter(m => R.mix.pct[m] > 0);
-  const AREA = 400, bh = 88, bw = 520, lh = Math.min(84, (AREA - bh * 1.8) / ings.length), cx = F.L + 280;
-  const stackH = bh * 1.8 + ings.length * (lh - 4);
-  let sy = y + 50 + (AREA - stackH) / 2;
-  drawBread(g, cx, sy, bw, bh, true); let ly = sy + bh - 8;
-  const tags = [];
-  ings.forEach((k, i) => { drawLayer(g, k, cx, ly, bw - 24, lh); tags.push({ y: ly + lh / 2, k, m: moods[i] || moods[0] }); ly += lh - 4; });
+  await fontsReady(); await Promise.all(["800 100px 'Bricolage Grotesque'", "italic 400 60px 'Instrument Serif'", "500 24px 'Cascadia Mono'"].map(f => document.fonts.load(f))).catch(() => {});
+  const cv = $("#cardA"), g = cv.getContext("2d"), T = THEME[R.mix.order[0]];
+  const { W, H } = cardBase(g, T, "01");
+  const seed = hash(R.who) % 100;
+  blob(g, W * .78, H * .62, 380, seed, T.sh); rings(g, W * .78, H * .62, 430, 4, 46, T.sh2, 5);
+  blob(g, -40, H * .95, 260, seed + 3, T.sh2);
+  grain(g, W, H);
+  cardChrome(g, T, "01", W, H);
+  g.fillStyle = T.ink; g.font = `italic 400 66px ${SF}`; g.fillText(`${R.who.toLowerCase()}’s 2026 tasted like`, 64, 230);
+  const yT = bigText(g, R.S.n, 64, 260, W - 128, 140, 70, 3, T.ink);
+  // the sandwich, big and slightly tilted, with a soft shadow, fitted between the title and the number
+  const ings = R.S.i, bw = 600, bh = 110, lh = Math.min(96, 300 / ings.length), stack = bh * 1.8 + ings.length * (lh - 4);
+  const zoneTop = yT + 50, zoneBot = H - 320, k = Math.min(1, (zoneBot - zoneTop) / (stack + 20));
+  const cx = W * .5, top = zoneTop + ((zoneBot - zoneTop) - stack * k) / 2;
+  g.save(); g.translate(cx, top); g.scale(k, k); g.rotate(-.06); g.translate(-cx, -top);
+  g.shadowColor = "rgba(0,0,0,.28)"; g.shadowBlur = 40; g.shadowOffsetY = 26;
+  drawBread(g, cx, top, bw, bh, true); g.shadowColor = "transparent";
+  let ly = top + bh - 10; ings.forEach(k => { drawLayer(g, k, cx, ly, bw - 30, lh); ly += lh - 4; });
   drawBread(g, cx, ly, bw, bh * .8, false);
-  // spread the tags out so they never overlap
-  const tx = cx + bw / 2 + 36, gap = 66; const span = (tags.length - 1) * gap, mid = (tags[0].y + tags[tags.length - 1].y) / 2;
-  tags.forEach((t, i) => { t.ty = tags.length > 1 ? mid - span / 2 + i * gap : t.y; });
-  tags.forEach(t => {
-    g.strokeStyle = "#1e1412"; g.lineWidth = 3; g.beginPath(); g.moveTo(cx + bw / 2 - 40, t.y); g.lineTo(tx - 22, t.y); g.lineTo(tx - 8, t.ty); g.stroke();
-    g.fillStyle = "#1e1412"; g.font = `800 28px ${BF}`; g.fillText(ING[t.k].n, tx, t.ty - 2);
-    g.fillStyle = t.m === "happy" ? "#b38600" : MOOD_COL[t.m]; g.font = `600 20px ${MF}`; g.fillText(`= ${MOOD_LABEL[t.m]}`, tx, t.ty + 24);
-  });
-  y = y + 50 + AREA + 40;
-  // weird-o-meter
-  g.fillStyle = "#1e1412"; g.font = `900 40px ${DF}`; g.fillText("WEIRD-O-METER", F.L, y);
-  const mx = F.L + 280, mw = F.inner - 280;
-  for (let i = 0; i < 10; i++) { g.fillStyle = i < R.S.w ? (i < 4 ? "#5fbf9f" : i < 7 ? "#ff8a3d" : "#d7192f") : "#ead9bf"; rr(g, mx + i * mw / 10, y - 32, mw / 10 - 8, 34, 8); g.fill(); g.strokeStyle = "#1e1412"; g.lineWidth = 3; g.stroke(); }
-  g.fillStyle = "#1e1412"; g.font = `600 24px ${MF}`; g.textAlign = "right"; g.fillText(`${R.S.w}/10`, F.L + F.inner, y + 36); g.textAlign = "left";
-  y += 58; g.font = `800 36px ${BF}`; g.fillText(R.S.v, F.L, y);
-  y += 40; g.font = `italic 500 27px ${BF}`; g.fillStyle = "#5a4638"; wrap(g, R.S.f, F.inner).slice(0, 2).forEach(l => { g.fillText(l, F.L, y); y += 34; });
-  // mood mix
-  y += 16; g.fillStyle = "#1e1412"; g.font = `600 20px ${MF}`; g.fillText("YOUR 2026, BY MOOD", F.L, y); y += 16;
-  let bx = F.L; const barW = F.inner;
-  R.mix.order.forEach(m => { const w = barW * R.mix.pct[m] / 100; if (w <= 0) return; g.fillStyle = MOOD_COL[m]; g.fillRect(bx, y, w, 34); bx += w; });
-  g.strokeStyle = "#1e1412"; g.lineWidth = 4; g.strokeRect(F.L, y, barW, 34);
-  y += 64; g.font = `600 21px ${MF}`; let kx = F.L;
-  R.mix.order.filter(m => R.mix.pct[m] > 0).forEach(m => { const t = `${R.mix.pct[m]}% ${m}`; g.fillStyle = MOOD_COL[m]; g.fillRect(kx, y - 16, 16, 16); g.fillStyle = "#1e1412"; g.fillText(t, kx + 24, y); kx += g.measureText(t).width + 54; });
+  g.restore();
+  // weirdness: one big number + one line
+  g.fillStyle = T.ink; g.font = `italic 400 40px ${SF}`; g.fillText("weird-o-meter", 68, H - 262);
+  g.font = `800 150px ${QF}`; g.letterSpacing = "-6px"; g.fillText(`${R.S.w}/10`, 60, H - 128); g.letterSpacing = "0px";
+  g.textAlign = "right"; g.font = `italic 400 46px ${SF}`; wrap(g, R.S.v, 430).slice(0, 2).forEach((l, i, arr) => g.fillText(l, W - 64, H - 160 - (arr.length - 1 - i) * 50)); g.textAlign = "left";
   g.restore();
   await toImg(cv, "A");
 }
@@ -424,21 +497,26 @@ function memeText(g, t, x, y, maxW, max, fromTop) {
   g.textAlign = "left";
 }
 async function drawMemeCard() {
-  await fontsReady();
-  const cv = $("#cardB"), g = cv.getContext("2d"); const F = frame(g, "02", "if you were a meme");
-  let y = F.y0 + 136; g.fillStyle = "#1e1412";
-  g.font = `600 30px ${MF}`; g.fillText(`IF ${R.who.toUpperCase()} WAS A MEME`, F.L, y);
-  const S = 760, px = F.x0 + (F.cw - S) / 2, py = y + 30;
-  g.save(); g.translate(px, py); rr(g, 0, 0, S, S, 18); g.clip(); scene(g, R.mk, S);
-  memeText(g, R.M.top(R.who), S / 2, 22, S - 60, 78, true);
-  memeText(g, R.M.bot(R.who), S / 2, S - 34, S - 60, 78, false);
-  g.restore(); g.strokeStyle = "#1e1412"; g.lineWidth = 6; rr(g, px, py, S, S, 18); g.stroke();
-  y = py + S + 76;
-  g.fillStyle = "#d7192f"; const fs = fit(g, R.M.n.toUpperCase(), 900, DF, 76, F.inner); g.fillText(R.M.n.toUpperCase(), F.L, y);
-  y += 52; g.font = `600 22px ${MF}`; const tag = R.M.r.toUpperCase(); const tw = g.measureText(tag).width + 28;
-  g.fillStyle = "#ffcf3f"; rr(g, F.L, y - 30, tw, 42, 10); g.fill(); g.strokeStyle = "#1e1412"; g.lineWidth = 3; g.stroke(); g.fillStyle = "#1e1412"; g.fillText(tag, F.L + 14, y - 2);
-  y += 58; g.font = `600 27px ${BF}`; const [a, b] = R.mix.order;
-  g.fillText(`why you got it: your year was ${R.mix.pct[a]}% ${a}${R.mix.pct[b] ? ` + ${R.mix.pct[b]}% ${b}` : ""}.`, F.L, y);
+  await fontsReady(); await Promise.all(["800 100px 'Bricolage Grotesque'", "italic 400 60px 'Instrument Serif'"].map(f => document.fonts.load(f))).catch(() => {});
+  const cv = $("#cardB"), g = cv.getContext("2d");
+  const m2 = R.mix.order[1] && R.mix.pct[R.mix.order[1]] > 0 && R.mix.order[1] !== R.mix.order[0] ? R.mix.order[1] : ({ happy: "crazy", chill: "happy", oops: "sad", crazy: "chill", sad: "oops" })[R.mix.order[0]];
+  const T = THEME[m2];
+  const { W, H } = cardBase(g, T, "02");
+  const seed = hash(R.who + "m") % 100;
+  rings(g, W * .2, H * .3, 160, 5, 50, T.sh, 6); blob(g, W * .95, H * .2, 260, seed, T.sh2);
+  grain(g, W, H);
+  cardChrome(g, T, "02", W, H);
+  g.fillStyle = T.ink; g.font = `italic 400 66px ${SF}`; g.fillText(`if ${R.who.toLowerCase()} was a meme`, 64, 230);
+  // the meme, as a tilted sticker
+  const S = 760, px = (W - S) / 2, py = 290;
+  g.save(); g.translate(W / 2, py + S / 2); g.rotate(.035); g.translate(-W / 2, -(py + S / 2));
+  g.shadowColor = "rgba(0,0,0,.3)"; g.shadowBlur = 40; g.shadowOffsetY = 24; g.fillStyle = "#fff"; rr(g, px - 16, py - 16, S + 32, S + 32, 26); g.fill(); g.shadowColor = "transparent";
+  g.save(); g.translate(px, py); rr(g, 0, 0, S, S, 14); g.clip(); scene(g, R.mk, S);
+  memeText(g, R.M.top(R.who), S / 2, 22, S - 60, 78, true); memeText(g, R.M.bot(R.who), S / 2, S - 34, S - 60, 78, false);
+  g.restore(); g.restore();
+  const yEnd = bigText(g, R.M.n, 64, py + S + 50, W - 128, 92, 54, 1, T.ink);
+  g.font = `500 22px ${MF}`; const tag = R.M.r; const tw = g.measureText(tag).width + 32;
+  g.strokeStyle = T.ink; g.lineWidth = 3; rr(g, 64, yEnd + 30, tw, 46, 23); g.stroke(); g.fillStyle = T.ink; g.fillText(tag, 80, yEnd + 61);
   g.restore();
   await toImg(cv, "B");
 }
@@ -499,11 +577,11 @@ $$(".wl").forEach(a => { a.href = CFG.WAITLIST_URL; a.addEventListener("click", 
 $("#again").addEventListener("click", () => {
   track("replay");
   $("#result").hidden = true; document.body.classList.remove("lock");
-  nameIn.value = ""; typed = false; jar && (jar.setLabel("your 2026"), jar.fill(.14), jar.open(false));
+  nameIn.value = ""; typed = false; jamHex = "#d7192f"; jar && (jar.setLabel("your 2026"), jar.fill(.15), jar.color("#d7192f"), jar.open(false));
   enter($("#p0")); nameIn.focus();
 });
-const cards = $("#cards");
-cards.addEventListener("scroll", () => { $("#swipehint").textContent = cards.scrollLeft > cards.clientWidth * .4 ? "← card 1" : "swipe for card 2 →"; }, { passive: true });
+const deck = $("#deck");
+deck.addEventListener("scroll", () => { const second = deck.scrollLeft > deck.clientWidth * .3; $("#swipehint").textContent = second ? "← card 1" : "swipe for card 2 →"; $$(".tabb").forEach((b, k) => b.classList.toggle("on", k === (second ? 1 : 0))); }, { passive: true });
 
 /* ---------- intro ---------- */
 function intro() {
@@ -518,4 +596,4 @@ function intro() {
 }
 document.fonts ? document.fonts.ready.then(intro) : intro();
 track("land");
-window.__jam = { state: () => ({ who, step, R: R && { sk: R.sk, mk: R.mk, mix: R.mix.pct, secs: R.secs } }), challengeLink: () => R && challengeLink(), _force: (sk, mk) => { if (R) { R.sk = sk; R.S = SANDWICH[sk]; R.mk = mk; R.M = MEMES[mk]; return Promise.all([drawSandwichCard(), drawMemeCard()]); } } };
+window.__jam = { state: () => ({ who, grp, step, R: R && { sk: R.sk, mk: R.mk, mix: R.mix.pct, secs: R.secs, tip: R.tip } }), challengeLink: () => R && challengeLink(), _force: (sk, mk) => { if (R) { R.sk = sk; R.S = SANDWICH[sk]; R.mk = mk; R.M = MEMES[mk]; return Promise.all([drawSandwichCard(), drawMemeCard()]); } } };
