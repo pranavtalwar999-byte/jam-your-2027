@@ -1,7 +1,7 @@
-/* jam your 2027 · made with jammie (an experiment for jammie's builder challenge) */
+/* jam your 2026 · made with jammie (an experiment for jammie's builder challenge) */
 const CFG = Object.assign({
   APP_URL: "https://jam-your-2027.vercel.app",
-  WAITLIST_URL: "https://jammie.ai/?utm_source=jam-your-2027&utm_medium=web-app&utm_campaign=nextbet-tumkur",
+  WAITLIST_URL: "https://jammie.ai/?utm_source=jam-your-2026&utm_medium=web-app&utm_campaign=nextbet-tumkur",
   TRACK_URL: "/api/t"
 }, window.SPREAD_CONFIG || {});
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -10,59 +10,83 @@ const G = window.gsap;
 if (G && window.SplitText) G.registerPlugin(window.SplitText);
 const MOTION = !!G && !RM;
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const clean = v => String(v || "").replace(/\s+/g, " ").trim().slice(0, 24);
+const clean = v => String(v || "").replace(/\s+/g, " ").trim().slice(0, 22);
+const MOODS = ["happy", "chill", "oops", "crazy", "sad"];
+const MOOD_LABEL = { happy: "happy moments", chill: "chill moments", oops: "oops moments", crazy: "crazy moments", sad: "sad moments" };
+const MOOD_COL = { happy: "#ffcf3f", chill: "#5fbf9f", oops: "#ff8a3d", crazy: "#e1306c", sad: "#6b8cff" };
 
-/* ---------- the 5 questions (all about the brand: jammie's world) ---------- */
+/* ---------- 6 quick questions about the year that was (each answer adds moods) ---------- */
 const Q = [
-  { k: "cat", t: "what do you sell?", o: [
-    { v: "skin", l: "skincare & beauty", c: "#f28aa0", f: "rose & retinol" },
-    { v: "food", l: "food & drinks", c: "#f2a23a", f: "masala mango" },
-    { v: "fashion", l: "fashion & accessories", c: "#d46bb0", f: "cotton candy" },
-    { v: "home", l: "home & living", c: "#caa06a", f: "vanilla oak" },
-    { v: "fit", l: "fitness & wellness", c: "#a3243b", f: "beetroot burn" },
-    { v: "pets", l: "pet care", c: "#b9773a", f: "peanut butter wag" } ] },
-  { k: "ch", t: "where do most sales come from?", o: [
-    { v: "reel", l: "instagram & reels", c: "#e1306c" },
-    { v: "ads", l: "meta & google ads", c: "#2f6fe0" },
-    { v: "mkt", l: "amazon & marketplaces", c: "#ff9900" },
-    { v: "site", l: "our own website", c: "#2f7d4a" },
-    { v: "wom", l: "offline & word of mouth", c: "#7a4bc2" } ] },
-  { k: "y26", t: "your 2026 in one word?", o: [
-    { v: "launch", l: "launched", c: "#ffcf3f" },
-    { v: "grew", l: "grew", c: "#5fbf6f" },
-    { v: "surv", l: "survived", c: "#8a8a8a" },
-    { v: "piv", l: "pivoted", c: "#39b3c6" } ] },
-  { k: "dream", t: "the 2027 dream?", o: [
-    { v: "crore", l: "our first ₹1 crore", c: "#e8b64a" },
-    { v: "x10", l: "10x the orders", c: "#e2553a" },
-    { v: "cult", l: "a cult following", c: "#c2185b" },
-    { v: "global", l: "go global", c: "#2456c8" },
-    { v: "shelf", l: "shelves in real stores", c: "#6b4a2e" } ] },
-  { k: "pain", t: "what eats your week?", o: [
-    { v: "content", l: "making content", c: "#ff8fa3" },
-    { v: "fatigue", l: "ads that stop working", c: "#4a6fe0" },
-    { v: "repeat", l: "customers who never come back", c: "#9b6b43" },
-    { v: "all", l: "honestly? everything", c: "#1e1412" } ] }
+  { t: "how did your 2026 start?", o: [
+    { l: "big launch energy", m: { happy: 1, crazy: 1 } }, { l: "plans changed in week one", m: { oops: 2 } },
+    { l: "slow, steady, chai in hand", m: { chill: 2 } }, { l: "honestly? rough", m: { sad: 2 } } ] },
+  { t: "your best moment of the year?", o: [
+    { l: "a post or reel blew up", m: { crazy: 2, happy: 1 } }, { l: "first big order or brand deal", m: { happy: 2 } },
+    { l: "a long, quiet break", m: { chill: 2 } }, { l: "still waiting for it", m: { sad: 2 } } ] },
+  { t: "your biggest oops?", o: [
+    { l: "posted the wrong thing", m: { oops: 2 } }, { l: "money spent, zero results", m: { oops: 1, sad: 1 } },
+    { l: "replied to a hater. publicly.", m: { crazy: 2 } }, { l: "none. we’re perfect", m: { chill: 1, happy: 1 } } ] },
+  { t: "how did the algorithm treat you?", o: [
+    { l: "like a best friend", m: { happy: 2 } }, { l: "like an ex", m: { sad: 2 } },
+    { l: "totally random", m: { crazy: 2 } }, { l: "didn’t care, did our thing", m: { chill: 2 } } ] },
+  { t: "the wildest thing you did?", o: [
+    { l: "went live with zero plan", m: { crazy: 2 } }, { l: "all-nighter before a deadline", m: { oops: 1, crazy: 1 } },
+    { l: "rebranded. again.", m: { oops: 2 } }, { l: "nothing. peace was the plan", m: { chill: 2 } } ] },
+  { t: "2026 in one feeling?", o: [
+    { l: "main-character energy", m: { happy: 2 } }, { l: "a rollercoaster", m: { crazy: 1, oops: 1 } },
+    { l: "sab moh maya", m: { chill: 1, sad: 1 } }, { l: "survived. barely.", m: { sad: 1, oops: 1 } } ] }
 ];
+const SNACK = ["#ffcf3f", "#ff8a3d", "#5fbf9f", "#e1306c", "#6b8cff"];
 
-/* ---------- the 6 brand types (what you flex) ---------- */
-const TYPES = {
-  reel: { n: "the reel machine", flex: "your reels do the selling while you sleep.", fore: "one reel does a month of ads’ work.", w: { reel: 3, content: 1, launch: 1, cult: 1, fashion: 1, skin: 1 } },
-  cult: { n: "the cult brand", flex: "people don’t buy from you. they join you.", fore: "customers start making content for you.", w: { wom: 3, cult: 3, repeat: 1, site: 1 } },
-  sniper: { n: "the ad sniper", flex: "you find the winning ad before lunch.", fore: "a fresh winner before the old ad tires.", w: { ads: 3, fatigue: 2, x10: 1, crore: 1 } },
-  monster: { n: "the marketplace monster", flex: "you own the search bar.", fore: "page one for every search that matters.", w: { mkt: 3, x10: 2, shelf: 1, global: 1, food: 1, pets: 1 } },
-  compounder: { n: "the quiet compounder", flex: "slow? no. compounding.", fore: "repeat orders start paying the bills.", w: { site: 3, repeat: 2, grew: 1, crore: 1, home: 1 } },
-  comeback: { n: "the comeback kid", flex: "2026 tried. you’re still here.", fore: "the comeback post writes itself.", w: { surv: 3, piv: 3, all: 1, fit: 1 } }
+/* ---------- bet card 01: the sandwich (real combos people actually eat) ---------- */
+// ingredients: c = colour, k = how it's drawn
+const ING = {
+  pickle: { n: "pickle", c: "#7fa83a", k: "chunks" }, choc: { n: "chocolate", c: "#5a2e1c", k: "spread" }, pb: { n: "peanut butter", c: "#c98a3e", k: "spread" },
+  banana: { n: "banana", c: "#f3d55b", k: "coins" }, bacon: { n: "bacon", c: "#c2453b", k: "wavy" }, cream: { n: "whipped cream", c: "#fff8ef", k: "cream" },
+  straw: { n: "strawberries", c: "#e0243a", k: "coins" }, cuc: { n: "cucumber", c: "#9ccc65", k: "coins" }, butter: { n: "butter", c: "#ffe58a", k: "spread" },
+  cheese: { n: "cheese", c: "#ffc533", k: "slice" }, maggi: { n: "maggi noodles", c: "#f2c14e", k: "noodles" }, mayo: { n: "mayo", c: "#fff3cf", k: "spread" },
+  jam: { n: "jam", c: "#d7192f", k: "spread" }, mustard: { n: "mustard", c: "#e6b800", k: "drizzle" }, kimchi: { n: "kimchi", c: "#e0452b", k: "chunks" },
+  tuna: { n: "tuna", c: "#d9b89a", k: "chunks" }, tomato: { n: "tomato", c: "#e8492f", k: "coins" }, egg: { n: "fried egg", c: "#fffaf0", k: "egg" },
+  ketchup: { n: "ketchup", c: "#c8102e", k: "drizzle" }, chutney: { n: "green chutney", c: "#3f9b3a", k: "spread" }, potato: { n: "spiced potato", c: "#e7b64a", k: "slice" }
 };
-const DREAM = { crore: "first ₹1 crore: pencilled in.", x10: "10x orders: warehouse, brace yourself.", cult: "cult following: merch drop pending.", global: "going global: passport ready.", shelf: "real shelves: store launch loading." };
-const DRAFT = {
-  skin: b => `${b}: skin so good, people ask which filter.`,
-  food: b => `one bite of ${b} and your diet asks for a cheat day.`,
-  fashion: b => `wore ${b} once. got asked “where’s it from?” all day.`,
-  home: b => `${b}: the corner of your home that gets photographed.`,
-  fit: b => `your 6am self will thank your 11pm ${b} order.`,
-  pets: b => `your dog has opinions. ${b} is one of them.`
+const SANDWICH = {
+  "happy": { n: "strawberries & whipped cream sando", i: ["straw", "cream"], w: 2, v: "a certified masterpiece.", f: "the japanese fruit sando. pretty, sweet, everyone wants a bite." },
+  "chill": { n: "cucumber & butter tea sandwich", i: ["cuc", "butter"], w: 1, v: "calm. classic. crusts off.", f: "the quietest sandwich ever made. you had a peaceful year." },
+  "sad": { n: "butter toast, slightly burnt", i: ["butter"], w: 2, v: "rough. still comforting.", f: "not every year is a feast. this one still fed you." },
+  "oops": { n: "egg & ketchup on burnt toast", i: ["egg", "ketchup"], w: 5, v: "messy. somehow edible.", f: "nobody plans this sandwich. everybody has made it." },
+  "crazy": { n: "chocolate cheese toastie", i: ["choc", "cheese"], w: 7, v: "unhinged. iconic.", f: "a real mumbai sandwich-stall order. sounds wrong, sells out." },
+  "chill+happy": { n: "peanut butter & banana", i: ["pb", "banana"], w: 2, v: "comfort food royalty.", f: "the sandwich of a good, easy year." },
+  "crazy+happy": { n: "the elvis: pb, banana & bacon", i: ["pb", "banana", "bacon"], w: 6, v: "legendary. a little extra.", f: "named after elvis presley’s favourite. big year, big flavour." },
+  "happy+oops": { n: "pb&j with yellow mustard", i: ["pb", "jam", "mustard"], w: 7, v: "weird. but it works.", f: "people swear by it. so did your 2026." },
+  "happy+sad": { n: "pickle & chocolate", i: ["pickle", "choc"], w: 9, v: "bittersweet. somehow good.", f: "sweet and sour in one bite. that was your year." },
+  "chill+sad": { n: "grilled cheese & tomato", i: ["cheese", "tomato"], w: 2, v: "the comfort food a year like that needs.", f: "a hug in sandwich form." },
+  "chill+oops": { n: "peanut butter & mayo", i: ["pb", "mayo"], w: 8, v: "nobody planned it. it worked.", f: "an old-school combo that still has fans. like you." },
+  "chill+crazy": { n: "kimchi grilled cheese", i: ["cheese", "kimchi"], w: 6, v: "calm outside. chaos inside.", f: "melty and mellow, with a kick nobody saw coming." },
+  "oops+sad": { n: "tuna & banana", i: ["tuna", "banana"], w: 10, v: "this should not exist. you ate it anyway.", f: "the weirdest sandwich on the menu. respect for surviving it." },
+  "crazy+sad": { n: "peanut butter & pickle", i: ["pb", "pickle"], w: 9, v: "chaotic coping. a cult classic.", f: "a real combo with a real fanbase. coping, but make it tasty." },
+  "crazy+oops": { n: "maggi dabeli", i: ["maggi", "potato", "chutney"], w: 9, v: "pure street-food chaos.", f: "maggi stuffed in a dabeli bun. a real gujarati street experiment." }
 };
+const pairKey = (a, b) => a === b ? a : [a, b].sort().join("+");
+
+/* ---------- bet card 02: the meme (memes that trended in 2026, redrawn with our jar) ---------- */
+const MEMES = {
+  nihilist: { n: "the nihilist penguin", r: "google india’s top memes of 2026", top: n => `${n} after q3`, bot: () => "walking to the mountains" },
+  punch: { n: "punch the monkey", r: "trending worldwide in 2026", top: n => `${n} in 2026`, bot: () => "holding on to the one thing that worked" },
+  canon: { n: "the october canon event", r: "trending worldwide in 2026", top: () => "the festive sale crash", bot: n => `was ${n}’s canon event` },
+  kidney: { n: "the iphone-for-a-kidney meme", r: "google india’s top memes of 2026", top: n => `${n}’s 2026 budget`, bot: () => "one kidney, slightly used" },
+  money: { n: "ravi kishan’s “money follows”", r: "google india’s top memes of 2026", top: n => `${n} after the first big order`, bot: () => "money follows, my brother" },
+  maxxing: { n: "-maxxing", r: "trending worldwide in 2026", top: n => `${n} in 2026`, bot: () => "postmaxxing. ordermaxxing. everythingmaxxing." },
+  twenty: { n: "“he is 20 years old”", r: "trending worldwide in 2026", top: n => `${n} did all this in 2026`, bot: () => "it is one (1) small team" },
+  sixseven: { n: "the 67 meme", r: "google india’s #1 meme of 2026", top: n => `how was ${n}’s 2026?`, bot: () => "six… seven" },
+  krrish: { n: "“krrish ka gana sunega?”", r: "google india’s top memes of 2026", top: n => `${n} in every meeting`, bot: () => "krrish ka gana sunega?" },
+  shield: { n: "banging the shield", r: "trending worldwide in 2026", top: n => `${n} entering sale season`, bot: () => "*bangs shield*" },
+  kindachic: { n: "“kinda chic”", r: "trending worldwide in 2026", top: n => `${n} in 2026:`, bot: () => "kinda chic to take it slow" },
+  new2016: { n: "2026 is the new 2016", r: "trending worldwide in 2026", top: n => `${n}’s 2026 aesthetic`, bot: () => "2026 is the new 2016" },
+  jaldi: { n: "ravi kishan’s “jaldi the late”", r: "google india’s top memes of 2026", top: n => `${n}’s launch date`, bot: () => "jaldi the late" },
+  sax: { n: "saxophones getting louder", r: "trending worldwide in 2026", top: n => `${n} watching ad costs`, bot: () => "*saxophones getting louder*" },
+  clapcat: { n: "the clapping black cat", r: "trending worldwide in 2026", top: n => `${n}’s big launch post`, bot: () => "the comments: *one cat clapping*" }
+};
+const POOLS = { sad: ["nihilist", "punch", "canon", "kidney"], happy: ["money", "maxxing", "twenty", "sixseven"], chill: ["kindachic", "new2016", "nihilist"], oops: ["jaldi", "sax", "clapcat", "kidney"], crazy: ["sixseven", "krrish", "shield"] };
 
 /* ---------- counting every step (anonymous counts only) ---------- */
 const qs = new URLSearchParams(location.search);
@@ -74,41 +98,40 @@ function track(e, extra) {
   try { if (!(navigator.sendBeacon && navigator.sendBeacon(CFG.TRACK_URL, new Blob([body], { type: "application/json" })))) fetch(CFG.TRACK_URL, { method: "POST", body, keepalive: true, headers: { "content-type": "application/json" } }).catch(() => {}); } catch (_) {}
 }
 
-/* ---------- challenge links: ?c=<brand,type> drops a friend straight into the game ---------- */
+/* ---------- challenge links: ?c=<name, sandwich, meme> lands a friend straight in the game ---------- */
 const b64 = { enc: o => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""),
   dec: s => { try { return JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g, "+").replace(/_/g, "/"))))); } catch (_) { return null; } } };
 let challenger = qs.get("c") ? b64.dec(qs.get("c")) : null;
-if (challenger && !(TYPES[challenger.t] && typeof challenger.b === "string")) challenger = null;
+if (challenger && !(SANDWICH[challenger.s] && MEMES[challenger.m] && typeof challenger.n === "string")) challenger = null;
 if (challenger) {
-  const nb = clean(challenger.b) || "a brand";
+  const nb = clean(challenger.n) || "a friend";
   $("#chal").hidden = false;
-  $("#chalTxt").innerHTML = `<b>${esc(nb)}</b> got “${esc(TYPES[challenger.t].n)}” for 2027. what does your brand get?`;
+  $("#chalTxt").innerHTML = `<b>${esc(nb)}</b>’s 2026 was a ${esc(SANDWICH[challenger.s].n)} and ${esc(MEMES[challenger.m].n)}. what was yours?`;
 }
 
 /* ---------- the 3D jar ---------- */
 let jar = null;
-const jarReady = (async () => {
-  try { const m = await import("./vendor/jar3d.min.js"); jar = m.mount($("#jar"), { speed: .45, label: "your brand", level: .14 }); } catch (_) {}
+(async () => {
+  try { const m = await import("./vendor/jar3d.min.js"); jar = m.mount($("#jar"), { speed: .45, label: "your 2026", level: .14 }); } catch (_) {}
   if (!jar) { $("#jar").hidden = true; $(".jarFallback").hidden = false; }
   document.fonts && document.fonts.ready.then(() => jar && jar.repaint());
 })();
-
-/* ---------- step 0: the name goes on the jar as you type ---------- */
-const brandIn = $("#brand");
-let labelT;
-brandIn.addEventListener("input", () => { clearTimeout(labelT); labelT = setTimeout(() => jar && jar.setLabel(clean(brandIn.value) || "your brand"), 60); });
-let typedOnce = false;
-brandIn.addEventListener("input", () => { if (!typedOnce) { typedOnce = true; track("type"); jar && jar.pop(); } }, { once: false });
+const nameIn = $("#brand");
+let labelT, typed = false;
+nameIn.addEventListener("input", () => {
+  clearTimeout(labelT); labelT = setTimeout(() => jar && jar.setLabel(clean(nameIn.value) || "your 2026"), 60);
+  if (!typed) { typed = true; track("type"); jar && jar.pop(); }
+});
 
 /* ---------- motion helpers ---------- */
 const splits = new Map();
 function unsplit(el) { const st = splits.get(el); if (st) { st.revert(); splits.delete(el); } }
-function split(el, type) { unsplit(el); const st = new SplitText(el, type === "chars" ? { type: "chars", mask: "chars" } : { type: "lines,words", mask: "lines" }); splits.set(el, st); return st; }
+function split(el) { unsplit(el); const st = new SplitText(el, { type: "lines,words", mask: "lines" }); splits.set(el, st); return st; }
 function enter(el) {
   el.hidden = false;
   if (!MOTION) return;
   const h = el.querySelector(".hd");
-  if (h && window.SplitText) { const st = split(h); G.from(st.words, { yPercent: 110, duration: .55, stagger: .03, ease: "expo.out" }); }
+  if (h && window.SplitText) G.from(split(h).words, { yPercent: 110, duration: .55, stagger: .03, ease: "expo.out" });
   G.fromTo(el, { y: 26, opacity: 0, rotate: .6 }, { y: 0, opacity: 1, rotate: 0, duration: .45, ease: "expo.out" });
   G.from(el.querySelectorAll(".chip"), { y: 18, opacity: 0, duration: .35, stagger: .04, ease: "back.out(2)", delay: .08 });
 }
@@ -120,207 +143,348 @@ function leave(el, dir = -1) {
 }
 
 /* ---------- the flow ---------- */
-let brand = "", step = 0, ans = {}, t0 = 0;
-function pips() { $("#pips").innerHTML = Q.map((_, i) => `<i class="${i < step ? "on" : i === step ? "now" : ""}"></i>`).join(""); }
+let who = "", step = 0, picks = [], t0 = 0;
 function renderQ() {
   const q = Q[step];
   $("#qtab").textContent = `question ${step + 1} of ${Q.length}`;
   unsplit($("#qtitle")); $("#qtitle").textContent = q.t;
-  $("#chips").innerHTML = q.o.map(o => `<button class="chip" data-v="${o.v}"><span class="dot" style="background:${o.c}"></span>${esc(o.l)}</button>`).join("");
-  pips();
+  $("#chips").innerHTML = q.o.map((o, i) => `<button class="chip" data-i="${i}"><span class="dot" style="background:${SNACK[(i + step) % SNACK.length]}"></span>${esc(o.l)}</button>`).join("");
+  $("#pips").innerHTML = Q.map((_, i) => `<i class="${i < step ? "on" : i === step ? "now" : ""}"></i>`).join("");
 }
 $("#p0").addEventListener("submit", async e => {
   e.preventDefault();
-  brand = clean(brandIn.value) || "your brand";
-  jar && jar.setLabel(brand); jar && jar.open(true); jar && jar.speed(.25);
-  ans = {}; step = 0; t0 = performance.now();
-  track("start");
-  brandIn.blur();
-  await leave($("#p0"));
-  renderQ(); enter($("#pq"));
+  who = clean(nameIn.value) || "my brand";
+  jar && (jar.setLabel(who), jar.open(true), jar.speed(.25));
+  picks = []; step = 0; t0 = performance.now();
+  track("start"); nameIn.blur();
+  await leave($("#p0")); renderQ(); enter($("#pq"));
 });
 $("#chips").addEventListener("click", async e => {
   const b = e.target.closest(".chip"); if (!b || b.disabled) return;
   $$("#chips .chip").forEach(c => c.disabled = true);
   b.classList.add("picked");
-  const q = Q[step], o = q.o.find(x => x.v === b.dataset.v);
-  ans[q.k] = o.v;
-  if (jar) { jar.drop(o.c, step % 2 ? "cube" : "berry"); setTimeout(() => { jar.fill(.14 + (step + 1) * .16); if (q.k === "cat") jar.color(mix("#d7192f", o.c, .55)); }, 420); }
-  await new Promise(r => setTimeout(r, MOTION ? 330 : 60));
+  const o = Q[step].o[+b.dataset.i]; picks[step] = o;
+  const top = Object.keys(o.m).sort((x, y) => o.m[y] - o.m[x])[0];
+  if (jar) { jar.drop(MOOD_COL[top], step % 2 ? "cube" : "berry"); setTimeout(() => jar.fill(.14 + (step + 1) * .14), 420); }
+  await new Promise(r => setTimeout(r, MOTION ? 320 : 60));
   step++;
-  if (step < Q.length) { await leave($("#pq")); renderQ(); enter($("#pq")); }
-  else reveal();
+  if (step < Q.length) { await leave($("#pq")); renderQ(); enter($("#pq")); } else reveal();
 });
 $("#qback").addEventListener("click", async () => {
   if (step === 0) { await leave($("#pq"), 1); jar && jar.open(false); enter($("#p0")); return; }
   step--; await leave($("#pq"), 1); renderQ(); enter($("#pq"));
 });
-function mix(a, b, t) { const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); const x = p(a), y = p(b); return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, "0")).join(""); }
 
 /* ---------- scoring ---------- */
 function hash(s) { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
-function typeFor(a) {
-  let best = "reel", bs = -1; const keys = Object.keys(TYPES), seed = hash(brand);
-  keys.forEach((k, i) => { const w = TYPES[k].w; let s = 0; Object.values(a).forEach(v => { s += w[v] || 0; }); s += ((seed >> i) & 1) * .1; if (s > bs) { bs = s; best = k; } });
-  return best;
-}
-function facts(a) {
-  const j = n => ((hash(brand + n) % 9) - 4);
-  const cl = v => Math.max(52, Math.min(99, Math.round(v)));
-  const hook = { reel: 92, ads: 88, wom: 74, site: 71, mkt: 73 }[a.ch] + (a.y26 === "launch" ? 3 : 0);
-  const content = (a.pain === "content" ? 61 : 80) + (a.ch === "reel" ? 10 : 0);
-  const repeat = ({ wom: 93, site: 88, mkt: 70, ads: 72, reel: 78 }[a.ch]) - (a.pain === "repeat" ? 20 : 0);
-  const stamina = a.pain === "fatigue" ? 58 : ({ ads: 90, reel: 79 }[a.ch] || 76);
-  const chaos = { surv: 99, piv: 97, launch: 94, grew: 86 }[a.y26] - (a.pain === "all" ? 0 : 2);
-  const list = [["hook power", cl(hook + j(1))], ["content engine", cl(content + j(2))], ["repeat love", cl(repeat + j(3))], ["ad stamina", cl(stamina + j(4))], ["chaos tolerance", cl(chaos + j(5))]];
-  const low = list.slice(0, 4).reduce((m, x) => x[1] < m[1] ? x : m);
-  return { list, low: low[0] };
+function moodMix() {
+  const sc = Object.fromEntries(MOODS.map(m => [m, 0]));
+  picks.forEach(o => Object.entries(o.m).forEach(([k, v]) => { sc[k] += v; }));
+  const total = Object.values(sc).reduce((a, b) => a + b, 0) || 1;
+  const seed = hash(who);
+  const order = MOODS.slice().sort((a, b) => (sc[b] - sc[a]) || (((seed >> MOODS.indexOf(a)) & 1) - ((seed >> MOODS.indexOf(b)) & 1)));
+  const pct = {}; let left = 100;
+  order.forEach((m, i) => { pct[m] = i === order.length - 1 ? left : Math.round(sc[m] / total * 100); left -= pct[m]; });
+  return { sc, order, pct };
 }
 
 /* ---------- reveal ---------- */
 let R = null;
 async function reveal() {
-  const tk = typeFor(ans), T = TYPES[tk], cat = Q[0].o.find(o => o.v === ans.cat), F = facts(ans);
-  const secs = (performance.now() - t0) / 1000;
-  R = { brand, tk, T, cat, F, secs, batch: String(hash(brand + tk) % 9000 + 1000) };
-  track("result", { t: tk });
-  // jar: lid screws shut, spins, pops
-  if (jar) { jar.fill(1); jar.open(false); jar.speed(2.4); }
+  const mix = moodMix();
+  const [a, b] = mix.order;
+  const sk = (mix.sc[b] >= mix.sc[a] * 0.5 && mix.sc[b] > 0) ? pairKey(a, b) : a;
+  const pool = POOLS[a], mk = pool[Math.floor(Math.random() * pool.length)];
+  R = { who, mix, sk, S: SANDWICH[sk], mk, M: MEMES[mk], secs: (performance.now() - t0) / 1000 };
+  track("result", { s: sk, m: mk });
+  jar && (jar.fill(1), jar.open(false), jar.speed(2.4));
   await leave($("#pq"));
-  fillLabel();
-  buildCard();
+  await Promise.all([drawSandwichCard(), drawMemeCard()]);
+  $("#imgA").alt = `${R.who}’s 2026 was a ${R.S.n}. ${R.S.v}`;
+  $("#imgB").alt = `if ${R.who} was a meme: ${R.M.n}. ${R.M.top(R.who)} / ${R.M.bot(R.who)}`;
+  $("#rKick").textContent = challenger ? `${clean(challenger.n)} got a ${SANDWICH[challenger.s].n}. you got…` : "your 2026, served";
   const w = $("#wipe");
-  if (MOTION) {
-    await new Promise(r => setTimeout(r, 900));
-    jar && jar.pop();
-    await G.timeline().to(w, { opacity: 1, duration: .25, ease: "power2.in" }).then();
-  }
-  $("#result").hidden = false; document.body.classList.add("lock"); $("#result").scrollTop = 0;
-  if (jar) jar.speed(.45);
+  if (MOTION) { await new Promise(r => setTimeout(r, 850)); jar && jar.pop(); await G.to(w, { opacity: 1, duration: .25, ease: "power2.in" }); }
+  $("#result").hidden = false; document.body.classList.add("lock"); $("#result").scrollTop = 0; $("#cards").scrollLeft = 0;
+  jar && jar.speed(.45);
   if (MOTION) {
     G.to(w, { opacity: 0, duration: .5, ease: "power2.out", delay: .05 });
     const tl = G.timeline({ defaults: { ease: "expo.out" } });
-    tl.from("#labelcard", { y: 120, rotate: -10, scale: .85, opacity: 0, duration: .9 }, 0)
-      .from(".lc-top, .lc-foot", { opacity: 0, duration: .4 }, .3);
-    if (window.SplitText) { const st = split($("#lcBrand"), "chars"); tl.from(st.chars, { yPercent: 110, duration: .6, stagger: .025 }, .35); }
-    tl.from("#lcType", { scale: 2.4, rotate: -18, opacity: 0, duration: .35, ease: "power4.in" }, .8)
-      .to("#labelcard", { x: 6, duration: .05, yoyo: true, repeat: 3 }, 1.15)
-      .from(".fact .bar b", { scaleX: 0, duration: .8, stagger: .08 }, .9)
-      .from(".fact .v", { textContent: 0, snap: { textContent: 1 }, duration: .8, stagger: .08, ease: "power2.out" }, .9)
-      .from(".lc-fore, .lc-draft", { y: 14, opacity: 0, stagger: .1, duration: .5 }, 1.2)
-      .from(".r-side > *", { y: 24, opacity: 0, stagger: .07, duration: .6 }, .6);
+    if (window.SplitText) tl.from(split($("#r-h")).words, { yPercent: 110, duration: .6, stagger: .04 }, .1);
+    tl.from(".bc img", { y: 140, rotate: i => i ? 14 : -14, scale: .8, opacity: 0, duration: 1, stagger: .18 }, .15)
+      .from(".bc figcaption, .swipehint", { opacity: 0, duration: .4 }, .8)
+      .from(".r-side2 > *", { y: 24, opacity: 0, stagger: .08, duration: .6 }, .7);
   }
 }
-function fillLabel() {
-  $("#lcBatch").textContent = `batch no. ${R.batch}`;
-  unsplit($("#lcBrand")); $("#lcBrand").textContent = R.brand;
-  $("#lcFlav").textContent = R.cat.f;
-  $("#lcType").textContent = R.T.n;
-  $("#lcFlex").textContent = "“" + R.T.flex + "”";
-  $("#facts").innerHTML = R.F.list.map(([n, v]) => `<div class="fact"><span>${n}${n === R.F.low ? `<span class="tip">← jammie can help</span>` : ""}</span><span class="v">${v}</span><span class="bar"><b style="--w:${v}%"></b></span></div>`).join("");
-  $("#lcFore").innerHTML = `2027 forecast: ${esc(R.T.fore)}<span>${esc(DREAM[ans.dream])}</span>`;
-  $("#lcDraft").textContent = "“" + DRAFT[R.cat.v](R.brand) + "”";
-  $("#lcUrl").textContent = CFG.APP_URL.replace(/^https?:\/\//, "");
-  $("#rSub").textContent = challenger ? `${clean(challenger.b)} got “${TYPES[challenger.t].n}”. you got “${R.T.n}”. post it and tag a founder.` : "see what flavour their brand gets. the link drops them straight into the game.";
+
+/* ---------- drawing helpers ---------- */
+const DF = "'Big Shoulders Display'", BF = "'Schibsted Grotesk'", MF = "'Cascadia Mono'", AF = "'Anton'";
+const fontsReady = () => Promise.all(["900 100px 'Big Shoulders Display'", "600 30px 'Schibsted Grotesk'", "700 30px 'Schibsted Grotesk'", "800 30px 'Schibsted Grotesk'", "italic 500 30px 'Schibsted Grotesk'", "600 24px 'Cascadia Mono'", "400 60px 'Anton'"].map(f => document.fonts.load(f))).catch(() => {});
+function rr(g, x, y, w, h, r) { g.beginPath(); g.roundRect ? g.roundRect(x, y, w, h, r) : g.rect(x, y, w, h); }
+function fit(g, t, w8, fam, max, maxW) { let fs = max; g.font = `${w8} ${fs}px ${fam}`; while (g.measureText(t).width > maxW && fs > 18) { fs -= 3; g.font = `${w8} ${fs}px ${fam}`; } return fs; }
+function wrap(g, t, maxW) { const w = t.split(" "), out = []; let l = ""; for (const x of w) { const s = l ? l + " " + x : x; if (g.measureText(s).width > maxW && l) { out.push(l); l = x; } else l = s; } if (l) out.push(l); return out; }
+function frame(g, n, title) {
+  const W = 1080, H = 1350;
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.textAlign = "left"; g.textBaseline = "alphabetic";
+  g.fillStyle = "#1e1412"; g.fillRect(0, 0, W, H);
+  g.fillStyle = "rgba(215,25,47,.24)"; for (let x = 0; x < W; x += 120) g.fillRect(x, 0, 60, H); for (let y = 0; y < H; y += 120) g.fillRect(0, y, W, 60);
+  const x0 = 70, y0 = 56, cw = W - 140, ch = H - 112;
+  g.fillStyle = "rgba(0,0,0,.42)"; rr(g, x0 + 20, y0 + 24, cw, ch, 30); g.fill();
+  g.fillStyle = "#d7192f"; rr(g, x0 - 12, y0 - 12, cw + 24, ch + 24, 40); g.fill();
+  g.fillStyle = "#fff4e2"; rr(g, x0 - 6, y0 - 6, cw + 12, ch + 12, 36); g.fill();
+  g.strokeStyle = "#1e1412"; g.lineWidth = 6; rr(g, x0, y0, cw, ch, 30); g.fill(); g.stroke();
+  g.save(); rr(g, x0, y0, cw, ch, 30); g.clip();
+  g.fillStyle = "#d7192f"; g.fillRect(x0, y0, cw, 72); g.fillStyle = "#1e1412"; g.fillRect(x0, y0 + 72, cw, 6);
+  g.fillStyle = "#fff4e2"; g.font = `600 24px ${MF}`; g.textBaseline = "middle"; g.fillText(`BET CARD ${n}`, x0 + 28, y0 + 37);
+  g.textAlign = "right"; g.fillText(title.toUpperCase(), x0 + cw - 28, y0 + 37); g.textAlign = "left";
+  g.fillStyle = "#ecd9b8"; g.fillRect(x0, y0 + ch - 64, cw, 64); g.fillStyle = "#1e1412"; g.fillRect(x0, y0 + ch - 70, cw, 6);
+  g.font = `600 22px ${MF}`; g.fillText("JAM YOUR 2026 · MADE WITH JAMMIE", x0 + 28, y0 + ch - 32);
+  g.textAlign = "right"; g.fillText(CFG.APP_URL.replace(/^https?:\/\//, "").toUpperCase(), x0 + cw - 28, y0 + ch - 32); g.textAlign = "left";
+  g.restore(); g.textBaseline = "alphabetic";
+  return { x0, y0, cw, ch, L: x0 + 44, inner: cw - 88 };
 }
 
-/* ---------- the share image: the same label, 1080 × 1350 ---------- */
-const cv = $("#card"), ctx = cv.getContext("2d");
-let cardBlob = null, shareFile = null;
-const challengeLink = () => `${CFG.APP_URL}/?c=${b64.enc({ b: R.brand, t: R.tk })}`;
-const rr = (x, y, w, h, r) => { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); };
-function fitFont(t, weight, family, max, maxW) { let fs = max; ctx.font = `${weight} ${fs}px ${family}`; while (ctx.measureText(t).width > maxW && fs > 20) { fs -= 4; ctx.font = `${weight} ${fs}px ${family}`; } return fs; }
-function wrap(t, maxW) { const w = t.split(" "), out = []; let l = ""; for (const x of w) { const s = l ? l + " " + x : x; if (ctx.measureText(s).width > maxW && l) { out.push(l); l = x; } else l = s; } if (l) out.push(l); return out; }
-async function buildCard() {
-  try { await Promise.all(["900 100px 'Big Shoulders Display'", "600 30px 'Schibsted Grotesk'", "700 30px 'Schibsted Grotesk'", "800 30px 'Schibsted Grotesk'", "italic 500 30px 'Schibsted Grotesk'", "600 24px 'Cascadia Mono'"].map(f => document.fonts.load(f))); } catch (_) {}
-  const W = 1080, H = 1350, D = "'Big Shoulders Display'", B = "'Schibsted Grotesk'", M = "'Cascadia Mono'";
-  // dark gingham table so the cream label pops in any feed
-  ctx.fillStyle = "#1e1412"; ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = "rgba(215,25,47,.22)";
-  for (let x = 0; x < W; x += 120) ctx.fillRect(x, 0, 60, H);
-  for (let y = 0; y < H; y += 120) ctx.fillRect(0, y, W, 60);
-  ctx.save(); ctx.translate(W / 2, H / 2); ctx.rotate(-.025); ctx.translate(-W / 2, -H / 2);
-  const x0 = 90, y0 = 70, cw = W - 180, ch = H - 140;
-  ctx.fillStyle = "rgba(0,0,0,.4)"; rr(x0 + 22, y0 + 26, cw, ch, 30); ctx.fill();
-  ctx.fillStyle = "#d7192f"; rr(x0 - 12, y0 - 12, cw + 24, ch + 24, 40); ctx.fill();
-  ctx.fillStyle = "#fff4e2"; rr(x0 - 6, y0 - 6, cw + 12, ch + 12, 36); ctx.fill();
-  ctx.fillStyle = "#fff4e2"; ctx.strokeStyle = "#1e1412"; ctx.lineWidth = 6; rr(x0, y0, cw, ch, 30); ctx.fill(); ctx.stroke();
-  ctx.save(); rr(x0, y0, cw, ch, 30); ctx.clip();
-  ctx.fillStyle = "#d7192f"; ctx.fillRect(x0, y0, cw, 74); ctx.fillStyle = "#1e1412"; ctx.fillRect(x0, y0 + 74, cw, 6);
-  ctx.fillStyle = "#fff4e2"; ctx.font = `600 26px ${M}`; ctx.textBaseline = "middle"; ctx.fillText("JAM YOUR 2027", x0 + 30, y0 + 38);
-  ctx.textAlign = "right"; ctx.fillText(`BATCH NO. ${R.batch}`, x0 + cw - 30, y0 + 38); ctx.textAlign = "left";
-  ctx.fillStyle = "#ecd9b8"; ctx.fillRect(x0, y0 + ch - 70, cw, 70); ctx.fillStyle = "#1e1412"; ctx.fillRect(x0, y0 + ch - 76, cw, 6);
-  ctx.font = `600 24px ${M}`; ctx.fillText("BEST BEFORE: NEVER", x0 + 30, y0 + ch - 35);
-  ctx.textAlign = "right"; ctx.fillText(CFG.APP_URL.replace(/^https?:\/\//, "").toUpperCase(), x0 + cw - 30, y0 + ch - 35); ctx.textAlign = "left";
-  ctx.restore();
-  const L = x0 + 44, inner = cw - 88; let y = y0 + 130;
-  ctx.textBaseline = "alphabetic"; ctx.fillStyle = "#1e1412";
-  const bt = R.brand.toUpperCase(); const fs = fitFont(bt, 900, D, 150, inner); y += fs * .78; ctx.fillText(bt, L, y);
-  y += 50; ctx.font = `600 34px ${B}`; ctx.fillText("flavour: ", L, y); const fw = ctx.measureText("flavour: ").width; ctx.fillStyle = "#d7192f"; ctx.font = `800 34px ${B}`; ctx.fillText(R.cat.f, L + fw, y);
-  // stamp
-  y += 40; ctx.save(); ctx.translate(L, y); ctx.rotate(-.05);
-  const tt = R.T.n.toUpperCase(); const sfs = fitFont(tt, 900, D, 72, inner - 60); const tw = ctx.measureText(tt).width;
-  ctx.strokeStyle = "#d7192f"; ctx.lineWidth = 8; rr(0, 0, tw + 44, sfs * .95 + 26, 16); ctx.stroke();
-  ctx.fillStyle = "#d7192f"; ctx.fillText(tt, 22, sfs * .8 + 14); ctx.restore();
-  y += sfs * .95 + 26 + 46;
-  ctx.fillStyle = "#1e1412"; ctx.font = `italic 500 32px ${B}`; wrap("“" + R.T.flex + "”", inner).forEach(l => { ctx.fillText(l, L, y); y += 40; });
-  // brand facts box
-  y += 4; const RH = 48, fy = y, fh = 150 + (R.F.list.length - 1) * RH + 40;
-  ctx.lineWidth = 6; ctx.strokeStyle = "#1e1412"; ctx.strokeRect(L, fy, inner, fh);
-  ctx.font = `900 54px ${D}`; ctx.fillText("BRAND FACTS", L + 18, fy + 54); ctx.fillRect(L + 18, fy + 66, inner - 36, 10);
-  ctx.font = `600 24px ${B}`; ctx.fillText("serving: one year", L + 18, fy + 104); ctx.textAlign = "right"; ctx.fillText("2027", L + inner - 18, fy + 104); ctx.textAlign = "left";
-  ctx.fillRect(L + 18, fy + 116, inner - 36, 5);
-  let ry = fy + 156;
-  R.F.list.forEach(([n, v]) => {
-    ctx.font = `700 27px ${B}`; ctx.fillStyle = "#1e1412"; ctx.fillText(n, L + 18, ry);
-    if (n === R.F.low) { const nw = ctx.measureText(n).width; ctx.fillStyle = "#d7192f"; ctx.font = `700 20px ${B}`; ctx.fillText("← jammie can help", L + 30 + nw, ry - 2); }
-    ctx.fillStyle = "#1e1412"; ctx.font = `600 28px ${M}`; ctx.textAlign = "right"; ctx.fillText(String(v), L + inner - 18, ry); ctx.textAlign = "left";
-    ctx.fillStyle = "#ead9bf"; rr(L + 18, ry + 12, inner - 36, 10, 5); ctx.fill(); ctx.fillStyle = "#d7192f"; rr(L + 18, ry + 12, (inner - 36) * v / 100, 10, 5); ctx.fill();
-    ry += RH;
-  });
-  y = fy + fh + 46;
-  ctx.fillStyle = "#1e1412"; ctx.font = `800 32px ${B}`; wrap("2027 forecast: " + R.T.fore, inner).forEach(l => { ctx.fillText(l, L, y); y += 40; });
-  y += 4; ctx.setLineDash([12, 8]); ctx.lineWidth = 4; rr(L, y, inner, 140, 18); ctx.fillStyle = "#fff"; ctx.fill(); ctx.stroke(); ctx.setLineDash([]);
-  ctx.fillStyle = "#d7192f"; ctx.font = `600 22px ${M}`; ctx.fillText("JAMMIE’S FIRST AD DRAFT FOR YOU", L + 22, y + 40);
-  ctx.fillStyle = "#1e1412"; ctx.font = `800 32px ${B}`; wrap("“" + DRAFT[R.cat.v](R.brand) + "”", inner - 44).slice(0, 2).forEach((l, i) => ctx.fillText(l, L + 22, y + 84 + i * 38));
-  ctx.restore();
-  cardBlob = await new Promise(r => cv.toBlob(r, "image/png"));
-  shareFile = cardBlob ? new File([cardBlob], `${R.brand.replace(/[^a-z0-9]+/gi, "-").toLowerCase() || "my-brand"}-2027-label.png`, { type: "image/png" }) : null;
-  $("#linkPrev").textContent = challengeLink().replace(/^https?:\/\//, "").slice(0, 44) + "…";
+/* ---------- card 01: the sandwich ---------- */
+function drawLayer(g, ing, cx, y, w, h) {
+  const I = ING[ing], x = cx - w / 2;
+  g.save(); g.fillStyle = I.c; g.strokeStyle = "#1e1412"; g.lineWidth = 4;
+  if (I.k === "spread" || I.k === "slice") { rr(g, x - (I.k === "slice" ? 14 : 0), y, w + (I.k === "slice" ? 28 : 0), h, 10); g.fill(); g.stroke(); if (I.k === "spread") { g.fillStyle = "rgba(255,255,255,.25)"; for (let i = 0; i < 5; i++) { g.beginPath(); g.ellipse(x + 40 + i * (w - 80) / 4, y + h * .4, 22, 5, 0, 0, 7); g.fill(); } } }
+  else if (I.k === "coins" || I.k === "chunks" || I.k === "egg") {
+    const n = I.k === "egg" ? 1 : 6, rw = I.k === "egg" ? w * .4 : w / n * .62;
+    for (let i = 0; i < n; i++) { const px = I.k === "egg" ? cx : x + (i + .5) * w / n; g.fillStyle = I.c; g.beginPath(); if (I.k === "chunks") { g.roundRect ? g.roundRect(px - rw / 2, y + 4, rw, h - 6, 8) : g.rect(px - rw / 2, y + 4, rw, h - 6); } else g.ellipse(px, y + h / 2, rw / (I.k === "egg" ? 1 : 1.05), h / 2 + 4, 0, 0, 7); g.fill(); g.stroke();
+      if (I.k === "egg") { g.fillStyle = "#ffb703"; g.beginPath(); g.arc(px, y + h / 2, h * .38, 0, 7); g.fill(); g.stroke(); }
+      if (ing === "straw") { g.fillStyle = "#fff4e2"; for (let k = 0; k < 4; k++) { g.beginPath(); g.arc(px - 10 + (k % 2) * 18, y + h / 2 - 6 + (k > 1 ? 12 : 0), 2.5, 0, 7); g.fill(); } }
+      if (ing === "cuc" || ing === "banana") { g.strokeStyle = "rgba(30,20,18,.35)"; g.lineWidth = 2; g.beginPath(); g.ellipse(px, y + h / 2, rw * .55, h * .28, 0, 0, 7); g.stroke(); g.strokeStyle = "#1e1412"; g.lineWidth = 4; } }
+  } else if (I.k === "wavy" || I.k === "noodles") {
+    g.lineWidth = I.k === "wavy" ? h * .7 : 7; g.strokeStyle = I.c; g.lineCap = "round";
+    const rows = I.k === "wavy" ? 1 : 3;
+    for (let r = 0; r < rows; r++) { g.beginPath(); for (let i = 0; i <= 40; i++) { const px = x - 10 + i * (w + 20) / 40, py = y + h / 2 + (rows > 1 ? (r - 1) * h * .3 : 0) + Math.sin(i * .9 + r) * h * (I.k === "wavy" ? .18 : .2); i ? g.lineTo(px, py) : g.moveTo(px, py); } g.stroke(); }
+    if (I.k === "wavy") { g.lineWidth = 3; g.strokeStyle = "#1e1412"; g.stroke(); }
+  } else if (I.k === "cream") {
+    g.fillStyle = I.c; g.beginPath(); for (let i = 0; i <= 8; i++) { const px = x + i * w / 8; g.arc(px, y + h * .55, h * .55, Math.PI, 0); } g.lineTo(x + w, y + h); g.lineTo(x, y + h); g.closePath(); g.fill(); g.stroke();
+  } else if (I.k === "drizzle") {
+    g.strokeStyle = I.c; g.lineWidth = 10; g.lineCap = "round"; g.beginPath(); for (let i = 0; i <= 30; i++) { const px = x + 10 + i * (w - 20) / 30, py = y + h / 2 + Math.sin(i * 1.3) * h * .35; i ? g.lineTo(px, py) : g.moveTo(px, py); } g.stroke();
+  }
+  g.restore();
 }
-const caption = () => `my brand ${R.brand} got “${R.T.n}” for 2027 (flavour: ${R.cat.f}). what does yours get? 5 taps, 20 seconds → ${challengeLink()}  (made with @jammie)`;
+function drawBread(g, cx, y, w, h, top) {
+  g.save(); g.fillStyle = "#e9b872"; g.strokeStyle = "#1e1412"; g.lineWidth = 5;
+  if (top) { g.beginPath(); g.moveTo(cx - w / 2, y + h); g.lineTo(cx - w / 2, y + h * .55); g.bezierCurveTo(cx - w / 2, y - h * .25, cx + w / 2, y - h * .25, cx + w / 2, y + h * .55); g.lineTo(cx + w / 2, y + h); g.closePath(); }
+  else rr(g, cx - w / 2, y, w, h, 16);
+  g.fill(); g.stroke();
+  g.fillStyle = "#f6d9a3"; if (top) { g.beginPath(); g.ellipse(cx, y + h * .5, w * .4, h * .28, 0, 0, 7); g.fill(); } else { rr(g, cx - w / 2 + 14, y + 10, w - 28, h - 22, 10); g.fill(); }
+  g.fillStyle = "rgba(138,90,40,.55)"; for (let i = 0; i < 7; i++) { g.beginPath(); g.ellipse(cx - w * .3 + i * w * .1, y + h * (top ? .35 : .5) + (i % 2) * 8, 4, 2.5, .4, 0, 7); g.fill(); }
+  g.restore();
+}
+async function drawSandwichCard() {
+  await fontsReady();
+  const cv = $("#cardA"), g = cv.getContext("2d"); const F = frame(g, "01", "how weird was your 2026?");
+  let y = F.y0 + 140; g.fillStyle = "#1e1412";
+  g.font = `600 30px ${MF}`; g.fillText(`${R.who.toUpperCase()}’S 2026 WAS A`, F.L, y);
+  y += 20;
+  const name = R.S.n.toUpperCase(); let fs = 118; g.font = `900 ${fs}px ${DF}`; let lines = wrap(g, name, F.inner);
+  while ((lines.length > 2 || lines.some(l => g.measureText(l).width > F.inner)) && fs > 60) { fs -= 6; g.font = `900 ${fs}px ${DF}`; lines = wrap(g, name, F.inner); }
+  g.fillStyle = "#d7192f"; lines.forEach(l => { y += fs * .86; g.fillText(l, F.L, y); });
+  // the sandwich, with each layer tagged with the mood it stands for
+  const ings = R.S.i, moods = R.mix.order.filter(m => R.mix.pct[m] > 0);
+  const AREA = 400, bh = 88, bw = 520, lh = Math.min(84, (AREA - bh * 1.8) / ings.length), cx = F.L + 280;
+  const stackH = bh * 1.8 + ings.length * (lh - 4);
+  let sy = y + 50 + (AREA - stackH) / 2;
+  drawBread(g, cx, sy, bw, bh, true); let ly = sy + bh - 8;
+  const tags = [];
+  ings.forEach((k, i) => { drawLayer(g, k, cx, ly, bw - 24, lh); tags.push({ y: ly + lh / 2, k, m: moods[i] || moods[0] }); ly += lh - 4; });
+  drawBread(g, cx, ly, bw, bh * .8, false);
+  // spread the tags out so they never overlap
+  const tx = cx + bw / 2 + 36, gap = 66; const span = (tags.length - 1) * gap, mid = (tags[0].y + tags[tags.length - 1].y) / 2;
+  tags.forEach((t, i) => { t.ty = tags.length > 1 ? mid - span / 2 + i * gap : t.y; });
+  tags.forEach(t => {
+    g.strokeStyle = "#1e1412"; g.lineWidth = 3; g.beginPath(); g.moveTo(cx + bw / 2 - 40, t.y); g.lineTo(tx - 22, t.y); g.lineTo(tx - 8, t.ty); g.stroke();
+    g.fillStyle = "#1e1412"; g.font = `800 28px ${BF}`; g.fillText(ING[t.k].n, tx, t.ty - 2);
+    g.fillStyle = t.m === "happy" ? "#b38600" : MOOD_COL[t.m]; g.font = `600 20px ${MF}`; g.fillText(`= ${MOOD_LABEL[t.m]}`, tx, t.ty + 24);
+  });
+  y = y + 50 + AREA + 40;
+  // weird-o-meter
+  g.fillStyle = "#1e1412"; g.font = `900 40px ${DF}`; g.fillText("WEIRD-O-METER", F.L, y);
+  const mx = F.L + 280, mw = F.inner - 280;
+  for (let i = 0; i < 10; i++) { g.fillStyle = i < R.S.w ? (i < 4 ? "#5fbf9f" : i < 7 ? "#ff8a3d" : "#d7192f") : "#ead9bf"; rr(g, mx + i * mw / 10, y - 32, mw / 10 - 8, 34, 8); g.fill(); g.strokeStyle = "#1e1412"; g.lineWidth = 3; g.stroke(); }
+  g.fillStyle = "#1e1412"; g.font = `600 24px ${MF}`; g.textAlign = "right"; g.fillText(`${R.S.w}/10`, F.L + F.inner, y + 36); g.textAlign = "left";
+  y += 58; g.font = `800 36px ${BF}`; g.fillText(R.S.v, F.L, y);
+  y += 40; g.font = `italic 500 27px ${BF}`; g.fillStyle = "#5a4638"; wrap(g, R.S.f, F.inner).slice(0, 2).forEach(l => { g.fillText(l, F.L, y); y += 34; });
+  // mood mix
+  y += 16; g.fillStyle = "#1e1412"; g.font = `600 20px ${MF}`; g.fillText("YOUR 2026, BY MOOD", F.L, y); y += 16;
+  let bx = F.L; const barW = F.inner;
+  R.mix.order.forEach(m => { const w = barW * R.mix.pct[m] / 100; if (w <= 0) return; g.fillStyle = MOOD_COL[m]; g.fillRect(bx, y, w, 34); bx += w; });
+  g.strokeStyle = "#1e1412"; g.lineWidth = 4; g.strokeRect(F.L, y, barW, 34);
+  y += 64; g.font = `600 21px ${MF}`; let kx = F.L;
+  R.mix.order.filter(m => R.mix.pct[m] > 0).forEach(m => { const t = `${R.mix.pct[m]}% ${m}`; g.fillStyle = MOOD_COL[m]; g.fillRect(kx, y - 16, 16, 16); g.fillStyle = "#1e1412"; g.fillText(t, kx + 24, y); kx += g.measureText(t).width + 54; });
+  g.restore();
+  await toImg(cv, "A");
+}
+
+/* ---------- card 02: the meme ---------- */
+function jarGuy(g, cx, cy, s, o = {}) {
+  // our jar character: lid, glass, jam, label, face
+  const w = 150 * s, h = 190 * s, x = cx - w / 2, y = cy - h / 2;
+  g.save(); g.lineWidth = 5 * s; g.strokeStyle = "#1e1412"; g.lineCap = "round"; g.lineJoin = "round";
+  if (o.arms !== false) { g.beginPath(); const a = o.arms || "down"; const ay = cy + 10 * s;
+    if (a === "up") { g.moveTo(x + 6 * s, ay); g.lineTo(x - 40 * s, ay - 70 * s); g.moveTo(x + w - 6 * s, ay); g.lineTo(x + w + 40 * s, ay - 70 * s); }
+    else if (a === "hug") { g.moveTo(x + 6 * s, ay); g.lineTo(cx - 10 * s, ay + 40 * s); g.moveTo(x + w - 6 * s, ay); g.lineTo(cx + 10 * s, ay + 40 * s); }
+    else if (a === "sixseven") { g.moveTo(x + 6 * s, ay); g.lineTo(x - 55 * s, ay - 50 * s); g.moveTo(x + w - 6 * s, ay); g.lineTo(x + w + 55 * s, ay + 10 * s); }
+    else { g.moveTo(x + 6 * s, ay); g.lineTo(x - 34 * s, ay + 50 * s); g.moveTo(x + w - 6 * s, ay); g.lineTo(x + w + 34 * s, ay + 50 * s); }
+    g.stroke(); }
+  g.beginPath(); g.moveTo(cx - 30 * s, y + h); g.lineTo(cx - 34 * s, y + h + 36 * s); g.moveTo(cx + 30 * s, y + h); g.lineTo(cx + 34 * s, y + h + 36 * s); g.stroke();
+  g.fillStyle = "rgba(255,255,255,.92)"; rr(g, x, y + 22 * s, w, h - 22 * s, 30 * s); g.fill(); g.stroke();
+  g.save(); rr(g, x, y + 22 * s, w, h - 22 * s, 30 * s); g.clip(); g.fillStyle = o.jam || "#d7192f"; g.fillRect(x, y + h * .5, w, h); g.restore();
+  rr(g, x, y + 22 * s, w, h - 22 * s, 30 * s); g.stroke();
+  g.fillStyle = "#1e1412"; rr(g, x - 6 * s, y, w + 12 * s, 34 * s, 10 * s); g.fill();
+  if (o.back) { g.fillStyle = "#fff4e2"; rr(g, x + 10 * s, y + h * .45, w - 20 * s, 48 * s, 8 * s); g.fill(); g.stroke(); g.restore(); return; }
+  g.fillStyle = "#fff4e2"; rr(g, x + 10 * s, y + 52 * s, w - 20 * s, 74 * s, 12 * s); g.fill(); g.stroke();
+  const ey = y + 82 * s, f = o.face || "happy";
+  if (f === "cool") { g.fillStyle = "#1e1412"; rr(g, cx - 52 * s, ey - 14 * s, 44 * s, 24 * s, 8 * s); g.fill(); rr(g, cx + 8 * s, ey - 14 * s, 44 * s, 24 * s, 8 * s); g.fill(); g.fillRect(cx - 10 * s, ey - 8 * s, 20 * s, 5 * s); }
+  else if (f === "happy") { g.beginPath(); g.arc(cx - 28 * s, ey + 4 * s, 11 * s, Math.PI * 1.1, Math.PI * 1.9); g.moveTo(cx + 39 * s, ey + 4 * s); g.arc(cx + 28 * s, ey + 4 * s, 11 * s, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); }
+  else { g.fillStyle = "#1e1412"; const r = f === "shock" ? 9 : 6; g.beginPath(); g.arc(cx - 28 * s, ey, r * s, 0, 7); g.arc(cx + 28 * s, ey, r * s, 0, 7); g.fill(); if (f === "crazy") { g.beginPath(); g.arc(cx - 28 * s, ey, 14 * s, 0, 7); g.stroke(); g.beginPath(); g.arc(cx + 28 * s, ey, 9 * s, 0, 7); g.stroke(); } }
+  const my = y + 112 * s; g.beginPath();
+  if (f === "sad") g.arc(cx, my + 12 * s, 14 * s, Math.PI * 1.15, Math.PI * 1.85);
+  else if (f === "shock") { g.ellipse(cx, my, 9 * s, 12 * s, 0, 0, 7); }
+  else if (f === "calm") { g.moveTo(cx - 14 * s, my); g.lineTo(cx + 14 * s, my); }
+  else g.arc(cx, my - 8 * s, 16 * s, Math.PI * .15, Math.PI * .85);
+  g.stroke();
+  if (f === "sad" && o.tear) { g.fillStyle = "#6bb7ff"; g.beginPath(); g.ellipse(cx + 34 * s, ey + 18 * s, 5 * s, 8 * s, 0, 0, 7); g.fill(); }
+  if (o.sweat) { g.fillStyle = "#6bb7ff"; g.beginPath(); g.ellipse(x + w + 4 * s, y + 50 * s, 7 * s, 11 * s, 0, 0, 7); g.fill(); }
+  g.restore();
+}
+function emoji(g, t, x, y, size, rot = 0) { g.save(); g.translate(x, y); g.rotate(rot); g.font = `${size}px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(t, 0, 0); g.restore(); }
+function scene(g, k, S) {
+  const C = S / 2, sky = (a, b) => { const gr = g.createLinearGradient(0, 0, 0, S); gr.addColorStop(0, a); gr.addColorStop(1, b); g.fillStyle = gr; g.fillRect(0, 0, S, S); };
+  const flat = c => { g.fillStyle = c; g.fillRect(0, 0, S, S); };
+  const rays = c => { g.save(); g.translate(C, C); g.fillStyle = c; for (let i = 0; i < 16; i++) { g.rotate(Math.PI / 8); g.beginPath(); g.moveTo(0, 0); g.lineTo(S, -60); g.lineTo(S, 60); g.fill(); } g.restore(); };
+  switch (k) {
+    case "nihilist": sky("#8fbde3", "#e6f1fa");
+      g.fillStyle = "#b9c6d3"; g.beginPath(); g.moveTo(S * .45, S * .6); g.lineTo(S * .7, S * .3); g.lineTo(S * .85, S * .45); g.lineTo(S, S * .28); g.lineTo(S, S * .6); g.fill();
+      g.fillStyle = "#fff"; g.beginPath(); g.moveTo(S * .64, S * .37); g.lineTo(S * .7, S * .3); g.lineTo(S * .75, S * .36); g.fill();
+      g.fillStyle = "#f8fbff"; g.fillRect(0, S * .6, S, S * .4);
+      for (let i = 0; i < 5; i++) jarGuy(g, S * .08 + i * 34, S * .62, .2, { face: "calm", arms: false });
+      jarGuy(g, S * .55, S * .66, .48, { back: true, arms: "down" }); break;
+    case "punch": flat("#f2d3a6"); rays("rgba(255,255,255,.25)");
+      g.fillStyle = "#b07a4a"; g.strokeStyle = "#1e1412"; g.lineWidth = 5; g.beginPath(); g.arc(C, C + 120, 90, 0, 7); g.fill(); g.stroke(); g.beginPath(); g.arc(C - 70, C + 50, 30, 0, 7); g.arc(C + 70, C + 50, 30, 0, 7); g.fill(); g.stroke();
+      g.fillStyle = "#1e1412"; g.beginPath(); g.arc(C - 25, C + 110, 7, 0, 7); g.arc(C + 25, C + 110, 7, 0, 7); g.fill();
+      jarGuy(g, C, C - 20, .95, { face: "sad", tear: true, arms: "hug" }); break;
+    case "canon": sky("#f5a04a", "#f7d08a");
+      for (let i = 0; i < 14; i++) emoji(g, "🍂", (i * 137) % S, (i * 211) % (S * .8), 46, i);
+      g.fillStyle = "#8a5a2c"; g.fillRect(0, S * .78, S, S * .22);
+      jarGuy(g, C, C + 70, .95, { face: "sad", tear: true }); break;
+    case "kidney": flat("#3aa6a0"); rays("rgba(255,255,255,.12)");
+      jarGuy(g, C - 60, C + 40, .95, { face: "shock", sweat: true, arms: "up" }); emoji(g, "📱", C + 200, C - 140, 150, .2); g.fillStyle = "#fff"; g.strokeStyle = "#d7192f"; g.lineWidth = 6; rr(g, C - 150, C + 70, 70, 26, 8); g.fill(); g.stroke(); break;
+    case "money": flat("#2f7d4a"); rays("rgba(255,255,255,.1)");
+      for (let i = 0; i < 12; i++) emoji(g, "💸", (i * 173 + 40) % S, (i * 97) % (S * .7) + 20, 64, (i % 3 - 1) * .3);
+      jarGuy(g, C, C + 70, 1, { face: "cool", arms: "up", jam: "#ffcf3f" }); break;
+    case "maxxing": flat("#ffcf3f"); rays("rgba(255,255,255,.3)");
+      g.fillStyle = "#1e1412"; g.fillRect(C - 220, C - 120, 440, 22); rr(g, C - 260, C - 165, 50, 110, 10); g.fill(); rr(g, C + 210, C - 165, 50, 110, 10); g.fill();
+      jarGuy(g, C, C + 70, 1, { face: "happy", arms: "up" }); break;
+    case "twenty": flat("#5b2a86"); rays("rgba(255,255,255,.1)");
+      emoji(g, "🏆", C + 210, C - 150, 150, .15); for (let i = 0; i < 10; i++) emoji(g, "✨", (i * 151) % S, (i * 83) % (S * .5) + 30, 40);
+      jarGuy(g, C - 40, C + 70, 1, { face: "happy", arms: "up" }); break;
+    case "sixseven": flat("#d7192f"); rays("rgba(255,255,255,.1)");
+      g.fillStyle = "#fff4e2"; g.font = `400 300px ${AF}`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("6", C - 260, C - 40); g.fillText("7", C + 260, C + 20); g.textAlign = "left"; g.textBaseline = "alphabetic";
+      jarGuy(g, C, C + 70, .95, { face: "crazy", arms: "sixseven" }); break;
+    case "krrish": sky("#3b2a86", "#2456c8");
+      for (let i = 0; i < 9; i++) emoji(g, i % 2 ? "🎵" : "🎶", (i * 191 + 60) % S, (i * 113) % (S * .6) + 40, 56, (i % 3 - 1) * .3);
+      emoji(g, "🎤", C + 150, C + 40, 120, -.4); jarGuy(g, C - 60, C + 70, 1, { face: "crazy", arms: "up" }); break;
+    case "shield": flat("#8e111f"); rays("rgba(255,207,63,.14)");
+      g.fillStyle = "#c9c9c9"; g.strokeStyle = "#1e1412"; g.lineWidth = 6; g.beginPath(); g.arc(C + 190, C + 40, 120, 0, 7); g.fill(); g.stroke(); g.beginPath(); g.arc(C + 190, C + 40, 30, 0, 7); g.stroke();
+      g.save(); g.translate(C + 120, C - 110); g.rotate(-.15); g.fillStyle = "#ffcf3f"; g.font = `400 96px ${AF}`; g.fillText("BONG!", 0, 0); g.restore();
+      jarGuy(g, C - 110, C + 70, .95, { face: "crazy", arms: "up" }); break;
+    case "kindachic": flat("#f7b6c8"); g.fillStyle = "#e88aa6"; rr(g, 60, C + 120, S - 120, 160, 40); g.fill();
+      emoji(g, "☕", C + 210, C + 40, 110); emoji(g, "🛋️", C - 250, C + 60, 120);
+      jarGuy(g, C - 10, C + 50, .95, { face: "calm" }); break;
+    case "new2016": flat("#d8c3a0");
+      g.fillStyle = "rgba(90,60,30,.08)"; for (let y = 0; y < S; y += 8) g.fillRect(0, y, S, 3);
+      jarGuy(g, C, C + 60, 1, { face: "cool", arms: "up", jam: "#ff8fa3" });
+      const vg = g.createRadialGradient(C, C, S * .3, C, C, S * .75); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(60,30,10,.5)"); g.fillStyle = vg; g.fillRect(0, 0, S, S); break;
+    case "jaldi": flat("#ff8a3d"); rays("rgba(255,255,255,.14)");
+      emoji(g, "⏰", C + 210, C - 120, 150, .2); for (let i = 0; i < 6; i++) { g.strokeStyle = "rgba(30,20,18,.5)"; g.lineWidth = 8; g.beginPath(); g.moveTo(80, C - 60 + i * 40); g.lineTo(220, C - 60 + i * 40); g.stroke(); }
+      jarGuy(g, C - 40, C + 70, .95, { face: "shock", sweat: true }); break;
+    case "sax": flat("#141b33");
+      g.strokeStyle = "#d7192f"; g.lineWidth = 12; g.beginPath(); g.moveTo(60, S * .62); g.lineTo(S * .3, S * .55); g.lineTo(S * .5, S * .45); g.lineTo(S * .7, S * .3); g.lineTo(S - 60, S * .12); g.stroke();
+      emoji(g, "🎷", S - 150, S * .62, 150, -.2); jarGuy(g, C - 120, C + 110, .85, { face: "shock", sweat: true }); break;
+    case "clapcat": flat("#3ac35a");
+      g.fillStyle = "#111"; g.beginPath(); g.ellipse(C + 190, C + 120, 95, 120, 0, 0, 7); g.fill(); g.beginPath(); g.arc(C + 190, C - 40, 75, 0, 7); g.fill();
+      g.beginPath(); g.moveTo(C + 125, C - 70); g.lineTo(C + 135, C - 150); g.lineTo(C + 175, C - 100); g.moveTo(C + 255, C - 70); g.lineTo(C + 245, C - 150); g.lineTo(C + 205, C - 100); g.fill();
+      g.fillStyle = "#ffcf3f"; g.beginPath(); g.ellipse(C + 160, C - 45, 12, 16, 0, 0, 7); g.ellipse(C + 220, C - 45, 12, 16, 0, 0, 7); g.fill();
+      g.fillStyle = "#111"; g.beginPath(); g.ellipse(C + 150, C + 40, 26, 40, -.5, 0, 7); g.ellipse(C + 230, C + 40, 26, 40, .5, 0, 7); g.fill();
+      jarGuy(g, C - 160, C + 70, .9, { face: "calm" }); break;
+  }
+}
+function memeText(g, t, x, y, maxW, max, fromTop) {
+  const T = t.toUpperCase(); let fs = max; g.font = `400 ${fs}px ${AF}`; let lines = wrap(g, T, maxW);
+  while ((lines.length > 2 || lines.some(l => g.measureText(l).width > maxW)) && fs > 30) { fs -= 4; g.font = `400 ${fs}px ${AF}`; lines = wrap(g, T, maxW); }
+  g.textAlign = "center"; g.lineJoin = "round"; g.lineWidth = fs * .16; g.strokeStyle = "#000"; g.fillStyle = "#fff";
+  const lh = fs * 1.04, y0 = fromTop ? y + fs : y - (lines.length - 1) * lh;
+  lines.forEach((l, i) => { g.strokeText(l, x, y0 + i * lh); g.fillText(l, x, y0 + i * lh); });
+  g.textAlign = "left";
+}
+async function drawMemeCard() {
+  await fontsReady();
+  const cv = $("#cardB"), g = cv.getContext("2d"); const F = frame(g, "02", "if you were a meme");
+  let y = F.y0 + 136; g.fillStyle = "#1e1412";
+  g.font = `600 30px ${MF}`; g.fillText(`IF ${R.who.toUpperCase()} WAS A MEME`, F.L, y);
+  const S = 760, px = F.x0 + (F.cw - S) / 2, py = y + 30;
+  g.save(); g.translate(px, py); rr(g, 0, 0, S, S, 18); g.clip(); scene(g, R.mk, S);
+  memeText(g, R.M.top(R.who), S / 2, 22, S - 60, 78, true);
+  memeText(g, R.M.bot(R.who), S / 2, S - 34, S - 60, 78, false);
+  g.restore(); g.strokeStyle = "#1e1412"; g.lineWidth = 6; rr(g, px, py, S, S, 18); g.stroke();
+  y = py + S + 76;
+  g.fillStyle = "#d7192f"; const fs = fit(g, R.M.n.toUpperCase(), 900, DF, 76, F.inner); g.fillText(R.M.n.toUpperCase(), F.L, y);
+  y += 52; g.font = `600 22px ${MF}`; const tag = R.M.r.toUpperCase(); const tw = g.measureText(tag).width + 28;
+  g.fillStyle = "#ffcf3f"; rr(g, F.L, y - 30, tw, 42, 10); g.fill(); g.strokeStyle = "#1e1412"; g.lineWidth = 3; g.stroke(); g.fillStyle = "#1e1412"; g.fillText(tag, F.L + 14, y - 2);
+  y += 58; g.font = `600 27px ${BF}`; const [a, b] = R.mix.order;
+  g.fillText(`why you got it: your year was ${R.mix.pct[a]}% ${a}${R.mix.pct[b] ? ` + ${R.mix.pct[b]}% ${b}` : ""}.`, F.L, y);
+  g.restore();
+  await toImg(cv, "B");
+}
+const files = {};
+async function toImg(cv, k) {
+  const blob = await new Promise(r => cv.toBlob(r, "image/png"));
+  const slug = (R.who.replace(/[^a-z0-9]+/gi, "-").toLowerCase() || "my") + (k === "A" ? "-2026-sandwich.png" : "-2026-meme.png");
+  files[k] = blob ? new File([blob], slug, { type: "image/png" }) : null;
+  $("#img" + k).src = cv.toDataURL("image/png");
+}
 
 /* ---------- share: one button; everything else in a sheet ---------- */
+const challengeLink = () => `${CFG.APP_URL}/?c=${b64.enc({ n: R.who, s: R.sk, m: R.mk })}`;
+const caption = () => `${R.who}’s 2026 was a ${R.S.n} (weird-o-meter ${R.S.w}/10) and basically ${R.M.n}. what was yours? 6 taps → ${challengeLink()}  (made with @jammie)`;
 function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("on"), 2800); }
-function canShareFiles() { try { return !!(shareFile && navigator.canShare && navigator.canShare({ files: [shareFile] })); } catch (_) { return false; } }
+const both = () => [files.A, files.B].filter(Boolean);
+function canShare(f) { try { return !!(f.length && navigator.canShare && navigator.canShare({ files: f })); } catch (_) { return false; } }
 $("#shareBtn").addEventListener("click", async () => {
   track("share_tap");
-  if (canShareFiles()) {
-    try { await navigator.share({ files: [shareFile], text: caption() }); track("share_done", { via: "native" }); toast("posted? now watch the founders roll in."); }
+  const f = both();
+  if (canShare(f)) {
+    try { await navigator.share({ files: f, text: caption() }); track("share_done", { via: "native" }); toast("posted? now watch them try."); }
     catch (e) { if (e && e.name !== "AbortError") openSheet("#sSheet"); }
     return;
   }
   openSheet("#sSheet");
 });
 $("#moreBtn").addEventListener("click", () => { track("share_more"); openSheet("#sSheet"); });
-async function saveCard() { if (!cardBlob) return false; const a = document.createElement("a"); a.href = URL.createObjectURL(cardBlob); a.download = shareFile.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); return true; }
+async function saveAll() { for (const f of both()) { const a = document.createElement("a"); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); await new Promise(r => setTimeout(r, 300)); } }
 async function copy(t) { try { await navigator.clipboard.writeText(t); return true; } catch (_) { return false; } }
 $("#sSheet").addEventListener("click", async e => {
   const b = e.target.closest("[data-share]"); if (!b) return;
   const how = b.dataset.share; track("share_done", { via: how });
   if (how === "li") {
-    await saveCard(); const ok = await copy(caption());
-    toast(ok ? "label saved + caption copied. paste it on linkedin." : "label saved. opening linkedin.");
-    setTimeout(() => window.open("https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(challengeLink()), "_blank", "noopener"), 700);
+    await saveAll(); const ok = await copy(caption());
+    toast(ok ? "cards saved + caption copied. paste it on linkedin." : "cards saved. opening linkedin.");
+    setTimeout(() => window.open("https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(challengeLink()), "_blank", "noopener"), 900);
   } else if (how === "ig") {
-    if (canShareFiles()) { try { await navigator.share({ files: [shareFile] }); return; } catch (_) {} }
-    await saveCard(); await copy(challengeLink()); toast("label saved + link copied. add it to your story with a link sticker.");
-    if (/android|iphone|ipad/i.test(navigator.userAgent)) setTimeout(() => { location.href = "instagram://story-camera"; }, 900);
+    if (canShare(both())) { try { await navigator.share({ files: both() }); return; } catch (_) {} }
+    await saveAll(); await copy(challengeLink()); toast("cards saved + link copied. post them with a link sticker.");
+    if (/android|iphone|ipad/i.test(navigator.userAgent)) setTimeout(() => { location.href = "instagram://story-camera"; }, 1000);
   } else if (how === "wa") {
     window.open("https://wa.me/?text=" + encodeURIComponent(caption()), "_blank", "noopener");
   } else if (how === "copy") {
     toast((await copy(challengeLink())) ? "challenge link copied." : challengeLink());
-  } else if (how === "dl") { await saveCard(); toast("label saved."); }
+  } else if (how === "dl") { await saveAll(); toast("both cards saved."); }
 });
 
 /* ---------- sheets ---------- */
@@ -332,24 +496,26 @@ $("#whatJ").addEventListener("click", () => { track("what_jammie"); openSheet("#
 
 /* ---------- waitlist + again ---------- */
 $$(".wl").forEach(a => { a.href = CFG.WAITLIST_URL; a.addEventListener("click", () => track("waitlist")); });
-$("#again").addEventListener("click", async () => {
+$("#again").addEventListener("click", () => {
   track("replay");
   $("#result").hidden = true; document.body.classList.remove("lock");
-  brandIn.value = ""; jar && (jar.setLabel("your brand"), jar.fill(.14), jar.color("#d7192f"), jar.open(false));
-  enter($("#p0")); brandIn.focus();
+  nameIn.value = ""; typed = false; jar && (jar.setLabel("your 2026"), jar.fill(.14), jar.open(false));
+  enter($("#p0")); nameIn.focus();
 });
+const cards = $("#cards");
+cards.addEventListener("scroll", () => { $("#swipehint").textContent = cards.scrollLeft > cards.clientWidth * .4 ? "← card 1" : "swipe for card 2 →"; }, { passive: true });
 
 /* ---------- intro ---------- */
 function intro() {
   if (!MOTION) return;
   const tl = G.timeline({ defaults: { ease: "expo.out" } });
   tl.from(".bar > *", { y: -40, opacity: 0, stagger: .08, duration: .6 }, 0)
-    .from("#jar, .jarFallback", { y: -window.innerHeight * .5, rotate: -14, duration: 1.1, ease: "bounce.out" }, .1)
+    .from("#jar, .jarFallback", { y: -innerHeight * .5, rotate: -14, duration: 1.1, ease: "bounce.out" }, .1)
     .from(".shadow", { scaleX: .2, opacity: 0, duration: 1 }, .3)
     .fromTo("#p0", { y: 40, opacity: 0, rotate: 1.2 }, { y: 0, opacity: 1, rotate: 0, duration: .8 }, .25);
-  if (window.SplitText) { const st = split($("#h0")); tl.from(st.words, { yPercent: 110, duration: .7, stagger: .04 }, .4); }
+  if (window.SplitText) tl.from(split($("#h0")).words, { yPercent: 110, duration: .7, stagger: .04 }, .4);
   tl.from("#p0 .tab, #p0 .chal", { y: -12, opacity: 0, duration: .5 }, .55).from(".namefield, .hint, .lede", { y: 12, opacity: 0, stagger: .06, duration: .5 }, .6);
 }
 document.fonts ? document.fonts.ready.then(intro) : intro();
 track("land");
-window.__jam = { state: () => ({ brand, step, ans, R: R && { tk: R.tk, secs: R.secs, facts: R.F } }), challengeLink: () => R && challengeLink(), caption: () => R && caption() };
+window.__jam = { state: () => ({ who, step, R: R && { sk: R.sk, mk: R.mk, mix: R.mix.pct, secs: R.secs } }), challengeLink: () => R && challengeLink(), _force: (sk, mk) => { if (R) { R.sk = sk; R.S = SANDWICH[sk]; R.mk = mk; R.M = MEMES[mk]; return Promise.all([drawSandwichCard(), drawMemeCard()]); } } };

@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>jam your 2027 · made with jammie</title>
-<meta name="description" content="what flavour is your brand in 2027? type your brand, 5 taps, get your brand's jar label. made with jammie.">
-<meta property="og:title" content="what flavour is your brand in 2027?">
-<meta property="og:description" content="type your brand, 5 taps, 20 seconds. get your brand's 2027 jar label. made with jammie.">
+<title>jam your 2026 · made with jammie</title>
+<meta name="description" content="your 2026 as a sandwich and a meme. type your brand, 6 taps, get two bet cards. made with jammie.">
+<meta property="og:title" content="if your 2026 was a sandwich (and a meme)…">
+<meta property="og:description" content="type your brand, 6 taps, 20 seconds. get your 2026 sandwich and your 2026 meme. made with jammie.">
 <meta property="og:image" content="https://jam-your-2027.vercel.app/assets/og.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -23,6 +23,7 @@
 @font-face{font-family:'Schibsted Grotesk';font-weight:700;font-display:swap;src:url(assets/fonts/schibsted-grotesk-latin-700-normal.woff2) format('woff2')}
 @font-face{font-family:'Schibsted Grotesk';font-weight:800;font-display:swap;src:url(assets/fonts/schibsted-grotesk-latin-800-normal.woff2) format('woff2')}
 @font-face{font-family:'Schibsted Grotesk';font-weight:500;font-style:italic;font-display:swap;src:url(assets/fonts/schibsted-grotesk-latin-500-italic.woff2) format('woff2')}
+@font-face{font-family:'Anton';font-weight:400;font-display:swap;src:url(assets/fonts/anton-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'Cascadia Mono';font-weight:400;font-display:swap;src:url(assets/fonts/cascadia-mono-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'Cascadia Mono';font-weight:600;font-display:swap;src:url(assets/fonts/cascadia-mono-latin-600-normal.woff2) format('woff2')}
 :root{--red:#d7192f;--deep:#8e111f;--cream:#fff4e2;--kraft:#ecd9b8;--choc:#1e1412;--mute:#7a6556;--yellow:#ffcf3f;
@@ -146,6 +147,19 @@ button{cursor:pointer;border:0;background:none}
 .r-foot .link{color:var(--cream)}
 .r-foot small{opacity:.6;font-size:12px}
 
+/* result v3 */
+.r-wrap2{width:100%;max-width:1180px;margin:0 auto;padding:calc(max(12px,env(safe-area-inset-top)) + 66px) 18px max(24px,env(safe-area-inset-bottom));display:grid;gap:18px}
+.r-head h2{font-size:clamp(46px,6vw,80px)}.r-head h2 em{font-style:normal;color:var(--yellow)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.bc{margin:0;display:grid;gap:10px;justify-items:center}
+.bc img{width:100%;max-width:520px;border-radius:18px;box-shadow:0 0 0 4px var(--cream),16px 20px 0 rgba(0,0,0,.4);display:block;background:#2a1d19;aspect-ratio:1080/1350}
+.bc:nth-child(1) img{transform:rotate(-1.5deg)}.bc:nth-child(2) img{transform:rotate(1.5deg)}
+.bc figcaption{color:var(--cream);opacity:.8}
+.swipehint{display:none;color:var(--yellow);text-align:center}
+@media (max-width:899px){.cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:0 -18px;padding:6px 18px 14px;scrollbar-width:none}.cards::-webkit-scrollbar{display:none}.bc{flex:0 0 84%;scroll-snap-align:center}.bc img{transform:none!important}.swipehint{display:block}}
+.r-side2{display:grid;gap:16px;max-width:720px;width:100%;justify-self:center}
+@media (min-width:900px){.r-side2{max-width:none;grid-template-columns:1fr 1.3fr;align-items:start;gap:26px}}
+.r-side2 .r-foot{grid-column:1/-1}
 /* sheets */
 .sheet{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center;background:rgba(30,20,18,.6)}
 @media (min-width:720px){.sheet{align-items:center}.sheet .in{border-radius:22px!important}}
@@ -164,7 +178,7 @@ button{cursor:pointer;border:0;background:none}
 <body>
 
 <header class="bar">
-  <a class="logo" href="./" aria-label="jam your 2027, start again">jam your 2027 <small>× jammie</small></a>
+  <a class="logo" href="./" aria-label="jam your 2026, start again">jam your 2026 <small>× jammie</small></a>
   <button class="whatj" id="whatJ">what’s jammie?</button>
 </header>
 
@@ -178,20 +192,20 @@ button{cursor:pointer;border:0;background:none}
     <div id="panelWrap">
       <!-- step 0: name -->
       <form class="panel" id="p0" autocomplete="off">
-        <span class="tab mono">a 20-second game for D2C brands</span>
+        <span class="tab mono">a 20-second game for brands &amp; creators</span>
         <div class="chal" id="chal" hidden><span id="chalTxt"></span></div>
-        <h1 class="hd" id="h0">what flavour is your brand in <em>2027?</em></h1>
-        <p class="lede" id="lede0">type your brand. watch it go on the jar. 5 quick taps and you get your brand’s 2027 label: its type, its forecast and a first ad line.</p>
+        <h1 class="hd" id="h0">if your 2026 was a <em>sandwich…</em></h1>
+        <p class="lede" id="lede0">type your brand, page or name. 6 quick taps about your year. get two bet cards: <b>the sandwich your 2026 turned into</b> and <b>the 2026 meme you basically were.</b></p>
         <div class="namefield">
-          <label for="brand">your brand’s name</label>
+          <label for="brand">your brand, page or name</label>
           <input id="brand" maxlength="24" placeholder="e.g. kaapi club" enterkeyhint="go" spellcheck="false">
-          <button class="btn" type="submit" id="go">jar it <span class="ar" aria-hidden="true">→</span></button>
+          <button class="btn" type="submit" id="go">let’s jam <span class="ar" aria-hidden="true">→</span></button>
         </div>
-        <p class="hint">no brand yet? <b>type your dream one.</b> no sign-up, nothing saved.</p>
+        <p class="hint">company, creator, influencer or just you. <b>no sign-up, nothing saved.</b></p>
       </form>
       <!-- steps 1-5: questions -->
       <section class="panel q" id="pq" hidden aria-live="polite">
-        <span class="tab mono" id="qtab">question 1 of 5</span>
+        <span class="tab mono" id="qtab">question 1 of 6</span>
         <div class="qhead"><div class="pips" id="pips"></div><button class="back" id="qback" type="button">back</button></div>
         <h2 class="hd" id="qtitle"></h2>
         <div class="chips" id="chips" role="group"></div>
@@ -202,40 +216,28 @@ button{cursor:pointer;border:0;background:none}
 <div id="wipe" aria-hidden="true"></div>
 
 <section id="result" class="gingham dark" hidden aria-labelledby="r-h">
-  <div class="r-wrap">
-    <article class="labelcard" id="labelcard" aria-label="your brand's 2027 label">
-      <div class="lc-top"><span class="mono">jam your 2027</span><span class="mono" id="lcBatch">batch no. 0001</span></div>
-      <div class="lc-body">
-        <h3 class="hd lc-brand" id="lcBrand"></h3>
-        <p class="lc-flav">flavour: <b id="lcFlav"></b></p>
-        <div class="stamp" id="lcType"></div>
-        <p class="lc-flex" id="lcFlex"></p>
-        <div class="facts">
-          <div class="ft">brand facts</div>
-          <div class="sv"><span>serving: one year</span><span>2027</span></div>
-          <div id="facts"></div>
-          <p class="note">* playful numbers from your 5 answers. contains 0% boring ads.</p>
-        </div>
-        <p class="lc-fore" id="lcFore"></p>
-        <div class="lc-draft"><span class="mono" style="color:var(--red)">jammie’s first ad draft for you</span><p id="lcDraft"></p></div>
-      </div>
-      <div class="lc-foot"><span class="mono">best before: never</span><span class="mono" id="lcUrl"></span></div>
-    </article>
-    <div class="r-side">
-      <span class="mono" style="color:var(--yellow)">your 2027 label is ready</span>
-      <h2 class="hd" id="r-h">post it. <em>tag a founder.</em></h2>
-      <p class="sub" id="rSub">see what flavour their brand gets. the link drops them straight into the game.</p>
+  <div class="r-wrap2">
+    <div class="r-head">
+      <span class="mono" style="color:var(--yellow)" id="rKick">your 2026, served</span>
+      <h2 class="hd" id="r-h">two bet cards. <em>one year.</em></h2>
+    </div>
+    <div class="cards" id="cards">
+      <figure class="bc"><img id="imgA" alt=""><figcaption class="mono">bet card 01 · how weird was your 2026?</figcaption></figure>
+      <figure class="bc"><img id="imgB" alt=""><figcaption class="mono">bet card 02 · if you were a meme</figcaption></figure>
+    </div>
+    <div class="swipehint mono" id="swipehint">swipe for card 2 →</div>
+    <div class="r-side2">
       <div class="sharebox">
-        <button class="btn full" id="shareBtn">share my label <span class="ar" aria-hidden="true">↗</span></button>
+        <button class="btn full" id="shareBtn">share both cards <span class="ar" aria-hidden="true">↗</span></button>
         <button class="link" id="moreBtn">more ways to share</button>
       </div>
       <div class="jcard">
-        <span class="mono" style="color:var(--red)">liked that first ad draft?</span>
-        <h3 class="hd">jammie writes drafts like it, <em>every morning.</em></h3>
-        <p>it reads your store, ads and reviews, then brings fresh ads, posts and emails, ready to approve. nothing ships without your yes.</p>
+        <span class="mono" style="color:var(--red)">that was 6 taps about your year.</span>
+        <h3 class="hd">jammie reads your whole brand. <em>every morning.</em></h3>
+        <p>your store, ads and reviews, turned into fresh ad, post and email drafts for 2027. your team approves what ships.</p>
         <a class="btn full wl" href="#" target="_blank" rel="noopener">join jammie’s waitlist <span class="ar" aria-hidden="true">→</span></a>
       </div>
-      <div class="r-foot"><button class="link" id="again">jar another brand</button><small>an experiment made for jammie’s builder challenge · not an official jammie product</small></div>
+      <div class="r-foot"><button class="link" id="again">jam another year</button><small>an experiment made for jammie’s builder challenge · not an official jammie product. memes are redrawn in our own style.</small></div>
     </div>
   </div>
 </section>
@@ -244,20 +246,20 @@ button{cursor:pointer;border:0;background:none}
   <h3 class="hd" id="h-j">what’s jammie?</h3>
   <p>jammie is an AI marketing teammate for D2C brands. it reads your website, store, ads and what customers say, then every morning brings ideas for ads, posts, emails and your store, already drafted. your team approves, edits or passes.</p>
   <a class="opt wl" href="#" target="_blank" rel="noopener"><span class="sq" style="background:var(--red)">j</span><span>join jammie’s waitlist<small>for D2C brands and their marketing teams</small></span></a>
-  <p class="mono" style="color:var(--mute);text-transform:none;letter-spacing:0">jam your 2027 is an experiment made for jammie’s builder challenge.</p>
+  <p class="mono" style="color:var(--mute);text-transform:none;letter-spacing:0">jam your 2026 is an experiment made for jammie’s builder challenge.</p>
   <button class="close" data-close>close</button>
 </div></div>
 <div class="sheet" id="sSheet" hidden role="dialog" aria-modal="true" aria-labelledby="h-s"><div class="in">
-  <h3 class="hd" id="h-s">share your label</h3>
-  <button class="opt" data-share="li"><span class="sq" style="background:#0a66c2">in</span><span>linkedin post<small>label saved, caption copied</small></span></button>
-  <button class="opt" data-share="ig"><span class="sq" style="background:linear-gradient(45deg,#f9a825,#e1306c,#833ab4)">ig</span><span>instagram<small>label saved, opens instagram</small></span></button>
+  <h3 class="hd" id="h-s">share your cards</h3>
+  <button class="opt" data-share="li"><span class="sq" style="background:#0a66c2">in</span><span>linkedin post<small>cards saved, caption copied</small></span></button>
+  <button class="opt" data-share="ig"><span class="sq" style="background:linear-gradient(45deg,#f9a825,#e1306c,#833ab4)">ig</span><span>instagram<small>cards saved, opens instagram</small></span></button>
   <button class="opt" data-share="wa"><span class="sq" style="background:#25d366">wa</span><span>whatsapp<small>send the challenge link</small></span></button>
   <button class="opt" data-share="copy"><span class="sq" style="background:var(--choc)">↗</span><span>copy challenge link<small id="linkPrev"></small></span></button>
-  <button class="opt" data-share="dl"><span class="sq" style="background:var(--deep)">↓</span><span>download the label<small>1080 × 1350 image</small></span></button>
+  <button class="opt" data-share="dl"><span class="sq" style="background:var(--deep)">↓</span><span>download both cards<small>two 1080 × 1350 images</small></span></button>
   <button class="close" data-close>close</button>
 </div></div>
 <div class="toast" id="toast" role="status"></div>
-<canvas id="card" width="1080" height="1350" hidden></canvas>
+<canvas id="cardA" width="1080" height="1350" hidden></canvas><canvas id="cardB" width="1080" height="1350" hidden></canvas>
 
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/SplitText.min.js"></script>
