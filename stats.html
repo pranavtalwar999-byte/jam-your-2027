@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>stop the scroll · numbers</title>
-<style>@font-face{font-family:H;src:url(assets/fonts/hanken-grotesk-latin-500-normal.woff2)}@font-face{font-family:S;font-weight:900;src:url(assets/fonts/sofia-sans-extra-condensed-latin-900-normal.woff2)}
+<title>jam your 2027 · numbers</title>
+<style>@font-face{font-family:H;src:url(assets/fonts/schibsted-grotesk-latin-500-normal.woff2)}@font-face{font-family:S;font-weight:900;src:url(assets/fonts/big-shoulders-display-latin-900-normal.woff2)}
 body{margin:0;background:#fff4e2;color:#1e1412;font:16px/1.4 H,system-ui;padding:24px;max-width:640px;margin:auto}h1{font:900 56px/0.9 S;color:#d7192f;margin:0 0 6px}
 table{width:100%;border-collapse:collapse;margin-top:16px}td{padding:10px 6px;border-bottom:1px solid #ecdcc4}td:last-child{text-align:right;font-weight:700}.big td{font-size:20px}.note{color:#7b6a5e;font-size:13px}</style></head>
 <body><h1>the numbers</h1><p class="note" id="at">loading…</p><table id="t"></table>
@@ -9,10 +9,10 @@ table{width:100%;border-collapse:collapse;margin-top:16px}td{padding:10px 6px;bo
 fetch("/api/stats").then(r=>r.json()).then(d=>{
  if(!d.connected){document.getElementById("at").textContent="counter not connected yet (add an Upstash Redis store to the Vercel project).";return}
  const c=d.counts,p=(a,b)=>b?Math.round(a/b*100)+"%":"–";
- const rows=[["people who opened it",c.land],["started a game",c.start],["finished (got a result)",c.result],["shared (sent the card or link)",c.share_done],["share rate (shares ÷ results)",p(c.share_done,c.result)],
+ const rows=[["people who opened it",c.land],["typed a brand name",c.type],["started (hit “jar it”)",c.start],["got their label",c.result],["shared (sent the card or link)",c.share_done],["share rate (shares ÷ results)",p(c.share_done,c.result)],
  ["players who came from a friend’s share",c["start:share"]],["…of all players",p(c["start:share"],c.start)],["clicked “join jammie’s waitlist”",c.waitlist],["opened “what’s jammie?”",c.what_jammie],
- ["shares via phone share sheet",c["share_done:native"]],["…instagram",c["share_done:ig"]],["…linkedin",c["share_done:li"]],["…whatsapp",c["share_done:wa"]],["…copied link",c["share_done:copy"]],
- ["scores 5 / 4 / 3 / 2 / 1 / 0",[5,4,3,2,1,0].map(s=>c["score:"+s]).join(" / ")]];
+ ["shares via phone share sheet",c["share_done:native"]],["…linkedin",c["share_done:li"]],["…instagram",c["share_done:ig"]],["…whatsapp",c["share_done:wa"]],["…copied link",c["share_done:copy"]],
+ ["brand types: reel / cult / sniper / monster / compounder / comeback",["reel","cult","sniper","monster","compounder","comeback"].map(t=>c["type:"+t]).join(" / ")]];
  document.getElementById("t").innerHTML=rows.map((r,i)=>`<tr class="${i<5?'big':''}"><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("");
  document.getElementById("at").textContent="as of "+new Date(d.at).toLocaleString();
 }).catch(()=>{document.getElementById("at").textContent="couldn’t load."});

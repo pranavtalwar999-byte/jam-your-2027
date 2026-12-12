@@ -1,7 +1,8 @@
-// Counts each step of the funnel: anonymous counters only (no names, no IPs, no answers stored).
+// Counts each step of the jam your 2027 funnel: anonymous counters only (no names, no IPs, no answers stored).
 import { ready, pipeline } from "./_kv.js";
-const EVENTS = new Set(["land", "start", "result", "share_tap", "share_more", "share_done", "what_jammie", "waitlist", "replay"]);
-const VIA = new Set(["native", "ig", "li", "wa", "copy"]);
+const EVENTS = new Set(["land", "type", "start", "result", "share_tap", "share_more", "share_done", "what_jammie", "waitlist", "replay"]);
+const TYPES = new Set(["reel", "cult", "sniper", "monster", "compounder", "comeback"]);
+const VIA = new Set(["native", "ig", "li", "wa", "copy", "dl"]);
 export default async function handler(req, res) {
   res.setHeader("cache-control", "no-store");
   if (req.method !== "POST") return res.status(405).end();
@@ -14,7 +15,7 @@ export default async function handler(req, res) {
   const keys = ["sts:" + e];
   if (fromShare) keys.push("sts:" + e + ":share");
   if (e === "share_done" && VIA.has(b.via)) keys.push("sts:share_done:" + b.via);
-  if (e === "result" && Number.isInteger(b.s) && b.s >= 0 && b.s <= 5) keys.push("sts:score:" + b.s);
+  if (e === "result" && TYPES.has(b.t)) keys.push("sts:type:" + b.t);
   if (!ready()) return res.status(204).end();
   try { await pipeline(keys.map(k => ["INCR", k])); } catch (_) {}
   return res.status(204).end();
