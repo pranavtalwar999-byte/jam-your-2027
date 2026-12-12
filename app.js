@@ -8,7 +8,7 @@ const CFG = Object.assign({
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const G = window.gsap;
-if (G) { if (window.ScrollTrigger) G.registerPlugin(window.ScrollTrigger); if (window.SplitText) G.registerPlugin(window.SplitText); }
+if (G && window.SplitText) G.registerPlugin(window.SplitText);
 const MOTION = !!G && !RM;
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 
@@ -54,8 +54,8 @@ if (challenger) {
   const nm = String(challenger.n || "").slice(0, 18).trim() || "a friend";
   $("#chal").hidden = false;
   $("#chalTxt").innerHTML = `<b>${esc(nm)}</b> spotted ${challenger.s}/5 in ${challenger.t.toFixed(1)}s. your turn.`;
-  $("#h-hero").textContent = `beat ${nm.toLowerCase()}. two ads, one stops the scroll.`;
-  $("#heroSub").textContent = "5 rounds · 20 seconds · no sign-up.";
+  $("#h-hero").innerHTML = `<span class="ln">beat</span><span class="ln"><span class="hl">${esc(nm.toLowerCase())}.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path id="squig" d="M4 14 C 60 4, 110 18, 160 9 S 250 4, 296 12" fill="none" stroke="#1e1412" stroke-width="6" stroke-linecap="round"/></svg></span></span><span class="ln">20 seconds.</span>`;
+  $("#heroSub").innerHTML = "two ads each round. pick the one that stops the scroll. <b>5 rounds, no sign-up.</b>";
   $("#playTxt").textContent = "take the challenge";
 }
 
@@ -68,98 +68,66 @@ async function jarIn(canvas, fallback, opts) {
 let heroJar = null, gJar = null, rJar = null;
 jarIn($("#heroJar"), $(".heroFallback"), { speed: 0.45 }).then(j => { heroJar = j; });
 
-/* ---------- tiles background ---------- */
-$$(".tiles").forEach(t => { t.innerHTML = "<i></i>".repeat(36); });
-if (MOTION && matchMedia("(pointer:fine)").matches) {
-  const t = $(".hero .tiles");
-  addEventListener("pointermove", e => G.to(t, { x: (e.clientX / innerWidth - .5) * -26, y: (e.clientY / innerHeight - .5) * -18, duration: 1.2, ease: "power3.out", overwrite: "auto" }), { passive: true });
+/* ---------- hero: the phone feed scrolls by itself, then slams to a stop on the good ad ---------- */
+const BADS = POOL.map(r => r), shades = ["#f6c9a8", "#cfe3d4", "#d8d0f0", "#f7d6dc", "#d4e4f4", "#efe0b5"];
+function feedCard(r, good, k) {
+  return `<div class="fc${good ? " good" : ""}"><div class="h"><i style="background:${r.c}"></i>${esc(r.b)}<small>sponsored</small></div><div class="img" style="background:${shades[k % shades.length]}"></div><p>${esc(good ? r.good : r.bad)}</p></div>`;
 }
-
-/* ---------- the wordmark always fills the screen width ---------- */
-function fitMark() {
-  const m = $("#mark"), wide = innerWidth >= 720;
-  m.style.fontSize = "100px";
-  const lines = $$("#mark .ln");
-  const tw = el => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().width; };
-  const w = wide ? tw(m) : Math.max(...lines.map(tw));
-  let fs = 100 * innerWidth * (wide ? 0.9 : 0.86) / w;
-  fs = Math.min(fs, innerHeight * (wide ? 0.42 : 0.4) / (wide ? 0.8 : 1.6));
-  m.style.fontSize = fs + "px";
+function runFeed() {
+  const feed = $("#feed"), stamp = $("#stamp"), screen = feed.parentElement;
+  let cycle = 0;
+  const once = () => {
+    const pool = shuffle(BADS.slice()), good = pool[0], bads = pool.slice(1, 8);
+    const list = bads.slice(0, 6).map((r, k) => feedCard(r, false, k + cycle));
+    list.push(feedCard(good, true, cycle)); list.push(feedCard(bads[6], false, cycle + 3));
+    feed.innerHTML = list.join("");
+    const g = feed.querySelector(".good");
+    const target = -(g.offsetTop - (screen.clientHeight - g.offsetHeight) / 2);
+    if (!MOTION) { G ? G.set(feed, { y: target }) : (feed.style.transform = `translateY(${target}px)`); stamp.style.opacity = 1; return; }
+    const tl = G.timeline({ onComplete: () => { cycle++; once(); } });
+    tl.set(feed, { y: 0 }).set(stamp, { opacity: 0, scale: 2 })
+      .fromTo(feed, { opacity: 0 }, { opacity: 1, duration: .2 })
+      .to(feed, { y: target, duration: 2.1, ease: "power4.out" }, .1)
+      .to(stamp, { opacity: 1, scale: 1, duration: .25, ease: "back.out(3)" }, 1.55)
+      .add(() => heroJar && heroJar.react("happy", 1.1), 1.55)
+      .to(g, { scale: 1.04, duration: .12, yoyo: true, repeat: 1 }, 1.55)
+      .to([feed, stamp], { opacity: 0, duration: .3 }, 3.4);
+  };
+  once();
 }
-fitMark();
-let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { fitMark(); window.ScrollTrigger && ScrollTrigger.refresh(); }, 150); });
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+$("#strip").innerHTML = Array.from({ length: 2 }, () => ["scroll sniper", "hook hunter", "trend spotter", "certified scroller", "algorithm’s favourite", "which one are you?"].map(t => `<span>${t}</span>`).join("")).join("");
 
-/* ---------- hero intro ---------- */
 function intro() {
-  fitMark();
+  runFeed();
   if (!MOTION) return;
   const tl = G.timeline({ defaults: { ease: "expo.out" } });
-  tl.from(".curve", { yPercent: 40, duration: 1.1 }, 0);
-  if (window.SplitText) { const st = new SplitText("#mark .ln", { type: "chars", mask: "chars" }); fitMark(); tl.from(st.chars, { yPercent: 105, duration: 1, stagger: .035 }, .1); }
-  tl.from(".hero .tiles i", { scale: .6, opacity: 0, duration: 1, stagger: { each: .015, from: "center" } }, 0)
-    .from("#heroJar, .heroFallback", { y: -innerHeight * .6, rotate: -20, duration: 1.2, ease: "bounce.out" }, .25)
-    .from(".kicker > *", { y: 16, opacity: 0, stagger: .08, duration: .6 }, .35)
-    .from(".herobar > *", { y: 20, opacity: 0, stagger: .08, duration: .6, ease: "back.out(2)" }, .6)
-    .from(".nav", { y: -60, opacity: 0, duration: .7 }, .2);
+  if (window.SplitText) { const st = new SplitText("#h-hero .ln", { type: "lines", mask: "lines" }); tl.from(st.lines, { yPercent: 110, duration: .9, stagger: .08 }, .05); }
+  const sq = $("#squig"); if (sq) { const L = sq.getTotalLength(); G.set(sq, { strokeDasharray: L, strokeDashoffset: L }); tl.to(sq, { strokeDashoffset: 0, duration: .7, ease: "power2.inOut" }, .6); }
+  tl.from(".tag, .chal", { y: -14, opacity: 0, rotate: -6, duration: .6, stagger: .06 }, 0)
+    .from(".sub", { y: 14, opacity: 0, duration: .6 }, .45)
+    .from(".go > *", { y: 18, opacity: 0, duration: .6, stagger: .08, ease: "back.out(2)" }, .55)
+    .from(".phone", { y: 80, rotate: 6, opacity: 0, duration: 1 }, .2)
+    .from("#heroJar, .heroFallback", { y: -300, rotate: -25, opacity: 0, duration: 1.1, ease: "bounce.out" }, .5);
 }
 document.fonts ? document.fonts.ready.then(intro) : intro();
 track("land");
-
-/* ---------- the runway: scroll-driven, like jammie's doomscroll ---------- */
-function buildRunway() {
-  const runway = $("#runway");
-  const beats = $$(".beat"), idx = $$("#idx span");
-  if (!MOTION || !window.ScrollTrigger) { runway.classList.add("static"); return; }
-  const feed = $("#feed"), picks = [0, 1, 2, 5, 6, 3, 4];
-  feed.innerHTML = picks.map((i, k) => { const r = POOL[i], good = k === picks.length - 1; return `<div class="mini"><div class="h"><i style="background:${r.c}"></i>${esc(r.b)}<small>sponsored</small></div><p>${esc(good ? r.good : r.bad)}</p></div>`; }).join("");
-  const minis = $$(".mini");
-  const rl = $(".ruler.l"), rr = $(".ruler.r");
-  const mk = () => Array.from({ length: 9 }, () => "<span></span>").join("");
-  rl.innerHTML = mk(); rr.innerHTML = mk();
-  const rs = [...rl.children, ...rr.children];
-  const road = $("#road"), odo = $("#odo");
-  const tl = G.timeline({ defaults: { ease: "none" } });
-  beats.forEach((b, i) => {
-    const last = i === beats.length - 1;
-    tl.fromTo(b, { opacity: 0, scale: .25, y: -40 }, { opacity: 1, scale: 1, y: 0, duration: .45, ease: "power2.out" }, i);
-    if (!last) tl.to(b, { opacity: 0, scale: 2.6, y: 260, duration: .4, ease: "power2.in" }, i + .6);
-  });
-  // ads come down the road; the boring ones get flicked away, one makes it stop
-  minis.forEach((m, k) => {
-    const good = k === minis.length - 1, t0 = .7 + k * .36, side = k % 2 ? 1 : -1;
-    tl.fromTo(m, { opacity: 0, scale: .2, x: side * 20, y: -200 }, { opacity: 1, scale: good ? 1.2 : .95, x: good ? 0 : side * 10, y: good ? 10 : 30, duration: .3, ease: "power1.out" }, t0);
-    if (!good) tl.to(m, { x: side * innerWidth * .7, rotate: side * 28, opacity: 0, duration: .22, ease: "power2.in" }, t0 + .3);
-    else tl.to(m, { scale: 1.32, boxShadow: "0 0 0 6px #fff4e2, 0 14px 30px rgba(0,0,0,.45)", duration: .15 }, t0 + .3).to(m, { opacity: 0, y: 300, scale: 2, duration: .3, ease: "power2.in" }, 3.7);
-  });
-  tl.to(road, { backgroundPosition: "50% 2400px", duration: beats.length }, 0);
-  ScrollTrigger.create({
-    trigger: runway, start: "top top", end: "bottom bottom", scrub: 0.6, animation: tl,
-    onUpdate(self) {
-      const i = Math.min(beats.length - 1, Math.floor(self.progress * beats.length + .15));
-      road.style.backgroundColor = beats[i].dataset.c;
-      idx.forEach((s, k) => s.classList.toggle("on", k === i));
-      const off = Math.max(0, scrollY - runway.offsetTop), H = innerHeight;
-      rs.forEach((s, k) => { const v = (Math.floor(off / 500) + (k % 9) - 3) * 500; const y = H * .55 + (off - v) / 500 * (H * .16); s.textContent = v >= 0 ? v.toLocaleString("en-IN") : ""; s.style.top = y + "px"; s.style.opacity = y < 40 || y > H - 40 ? 0 : 1; });
-    }
-  });
-  const odoUp = () => { odo.textContent = Math.round(scrollY).toLocaleString("en-IN"); };
-  addEventListener("scroll", odoUp, { passive: true }); odoUp();
-  G.from(".jam h2, .jam .lede", { y: 40, opacity: 0, stagger: .1, duration: .8, ease: "expo.out", scrollTrigger: { trigger: ".jam", start: "top 75%" } });
-  G.from(".tile", { y: 40, opacity: 0, rotate: 2, stagger: .08, duration: .8, ease: "expo.out", scrollTrigger: { trigger: ".bento", start: "top 85%" } });
-}
-buildRunway();
 $$('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
-  const t = document.querySelector(a.getAttribute("href")); if (!t) return;
-  e.preventDefault(); if (a.getAttribute("href") === "#jammie") track("what_jammie");
-  scrollTo({ top: t.getBoundingClientRect().top + scrollY, behavior: RM ? "auto" : "smooth" });
+  const h = a.getAttribute("href"); if (h === "#") { e.preventDefault(); scrollTo({ top: 0, behavior: "smooth" }); return; }
+  const t = document.querySelector(h); if (!t) return;
+  e.preventDefault(); if (h === "#jammie") track("what_jammie");
+  scrollTo({ top: t.getBoundingClientRect().top + scrollY - 10, behavior: RM ? "auto" : "smooth" });
 }));
+if (MOTION && "IntersectionObserver" in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); G.fromTo(e.target.querySelectorAll(".row, h2, .lede, .actions"), { y: 40, opacity: 0 }, { y: 0, opacity: 1, stagger: .08, duration: .7, ease: "expo.out" }); } }), { threshold: .15 });
+  io.observe($(".jam"));
+}
 
 /* ---------- overlays ---------- */
 function openOver(id) { ["game", "result"].forEach(s => { $("#" + s).hidden = s !== id; }); document.body.classList.toggle("lock", !!id); }
 
 /* ---------- the game ---------- */
 let rounds = [], idx = 0, hits = [], t0 = 0, timerTween = null, locked = false, roundTimer = null;
-function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function start() {
   rounds = shuffle(POOL.slice()).slice(0, CFG.ROUNDS).map(r => Object.assign({}, r, { goodFirst: Math.random() < .5 }));
   idx = 0; hits = []; t0 = performance.now();
@@ -167,7 +135,7 @@ function start() {
   track("start");
   openOver("game");
   if (!gJar) jarIn($("#gJar"), null, { speed: .8 }).then(j => { gJar = j; });
-  if (MOTION) G.fromTo("#game", { clipPath: "circle(0% at 50% 90%)" }, { clipPath: "circle(150% at 50% 90%)", duration: .55, ease: "power3.inOut", clearProps: "clipPath" });
+  if (MOTION) G.fromTo("#game", { yPercent: 100 }, { yPercent: 0, duration: .45, ease: "power3.out", clearProps: "transform" });
   renderRound();
 }
 function adHTML(r, good, n) {
@@ -178,14 +146,12 @@ function renderRound() {
   $$("#dots i").forEach((d, i) => { d.className = i < idx ? (hits[i] ? "hit" : "miss") : (i === idx ? "now" : ""); });
   $("#rnd").textContent = `${idx + 1}/${rounds.length}`;
   $("#brand").textContent = `${r.b} · ${r.p}`;
-  $("#groad").style.backgroundColor = ROAD[idx % ROAD.length];
   $("#ads").innerHTML = r.goodFirst ? adHTML(r, true, "1 / ←") + adHTML(r, false, "2 / →") : adHTML(r, false, "1 / ←") + adHTML(r, true, "2 / →");
   $("#why").innerHTML = "";
   if (MOTION) {
-    const rw = $("#rword"); rw.textContent = idx === rounds.length - 1 ? "last one." : `round ${idx + 1}`;
-    G.fromTo(rw, { opacity: 0, scale: .3, y: -60 }, { keyframes: [{ opacity: 1, scale: 1, y: 0, duration: .35, ease: "power2.out" }, { opacity: 0, scale: 2.2, y: 200, duration: .4, ease: "power2.in" }] });
-    G.fromTo("#groad", { backgroundPosition: "50% 0px" }, { backgroundPosition: "50% 600px", duration: .8, ease: "power2.out" });
-    G.fromTo("#ads .ad", { y: 80, opacity: 0, scale: .9, rotate: i => i ? 3 : -3 }, { y: 0, opacity: 1, scale: 1, rotate: 0, duration: .45, stagger: .07, ease: "back.out(1.5)" });
+    const rs = $("#rstamp"); rs.textContent = idx === rounds.length - 1 ? "last one!" : `round ${idx + 1}`; rs.style.background = ROAD[idx % ROAD.length];
+    G.fromTo(rs, { opacity: 0, scale: 2.4, rotate: -20 }, { keyframes: [{ opacity: 1, scale: 1, rotate: -8, duration: .22, ease: "power3.in" }, { opacity: 1, duration: .25 }, { opacity: 0, scale: .9, y: -30, duration: .2 }] });
+    G.fromTo("#ads .ad", { y: 60, opacity: 0, rotate: i => i ? 2.5 : -2.5 }, { y: 0, opacity: 1, rotate: 0, duration: .45, stagger: .07, ease: "back.out(1.6)" });
     timerTween && timerTween.kill();
     timerTween = G.fromTo("#bar", { scaleX: 1 }, { scaleX: 0, duration: CFG.ROUND_MS / 1000, ease: "none" });
   } else $("#bar").style.transform = "scaleX(1)";
@@ -197,8 +163,8 @@ function pick(btn) {
   hits.push(ok);
   gJar && gJar.react(ok ? "happy" : "sad", .9);
   const goodEl = $('#ads .ad[data-good="1"]'), badEl = $('#ads .ad[data-good="0"]');
-  goodEl.classList.add("pick"); goodEl.insertAdjacentHTML("beforeend", `<span class="badge">jammie’s pick</span>`); badEl.classList.add("dim");
-  $("#why").innerHTML = `<span class="tag ${ok ? "ok" : ""}">${ok ? "yes!" : btn ? "nope." : "too slow."}</span><span>${esc(r.why)}</span>`;
+  goodEl.classList.add("pick"); goodEl.insertAdjacentHTML("beforeend", `<span class="badge">jammie’s pick ✓</span>`); badEl.classList.add("dim");
+  $("#why").innerHTML = `<span class="t ${ok ? "ok" : ""}">${ok ? "yes!" : btn ? "nope." : "too slow."}</span><span>${esc(r.why)}</span>`;
   $$("#dots i")[idx].className = ok ? "hit" : "miss";
   if (MOTION) {
     if (ok) G.fromTo(goodEl, { scale: 1 }, { scale: 1.04, yoyo: true, repeat: 1, duration: .14 });
@@ -238,12 +204,12 @@ function finish() {
   buildCard();
   if (MOTION) {
     const tl = G.timeline({ defaults: { ease: "expo.out" } });
-    tl.from("#result", { clipPath: "circle(0% at 50% 100%)", duration: .7, ease: "power3.inOut", clearProps: "clipPath" });
+    tl.from("#result", { yPercent: 100, duration: .55, ease: "power3.out", clearProps: "transform" });
     if (window.SplitText) { const st = new SplitText("#h-res", { type: "chars", mask: "chars" }); tl.from(st.chars, { yPercent: 120, duration: .7, stagger: .03 }, .35); }
     tl.from("#rline", { y: 12, opacity: 0, duration: .4 }, .6).from("#rdots i", { scaleX: 0, stagger: .06, duration: .3, transformOrigin: "left" }, .7)
       .from("#flavor, .namebox", { y: 10, opacity: 0, stagger: .08, duration: .4 }, .85)
       .from("#shareBtn", { scale: .85, opacity: 0, duration: .6, ease: "elastic.out(1,.55)" }, 1)
-      .from(".cardview img", { y: 80, rotate: 12, opacity: 0, duration: .9 }, .8)
+      .from(".cardview img", { y: 120, rotate: 16, opacity: 0, duration: .9, ease: "back.out(1.4)" }, .7).from(".cardview .pin", { scale: 0, duration: .4, ease: "back.out(3)" }, 1.2)
       .from(".jcard", { y: 40, opacity: 0, duration: .6 }, 1.15);
   }
 }
@@ -258,12 +224,11 @@ async function buildCard() {
   try { await document.fonts.ready; } catch (_) {}
   const W = 1080, H = 1350, m = 80, T = titleFor(score), name = ($("#name").value || "").trim();
   ctx.fillStyle = "#d7192f"; ctx.fillRect(0, 0, W, H);
-  ctx.save(); ctx.translate(W / 2, H / 2); ctx.rotate(-.14); ctx.fillStyle = "rgba(142,17,31,.32)";
-  for (let r = -5; r < 6; r++) for (let c = -4; c < 5; c++) { if (((r * 7 + c * 3) % 5 + 5) % 5 === 0) continue; rr(c * 250 - 100, r * 280 - 120, 210, 240, 34); ctx.fill(); }
-  ctx.restore();
+  ctx.fillStyle = "rgba(255,244,226,.16)"; for (let yy = 20; yy < H; yy += 44) for (let xx = 20; xx < W; xx += 44) { ctx.beginPath(); ctx.arc(xx, yy, 3, 0, 7); ctx.fill(); }
+  ctx.strokeStyle = "#1e1412"; ctx.lineWidth = 16; ctx.strokeRect(8, 8, W - 16, H - 16);
   ctx.fillStyle = "#fff4e2"; ctx.font = "900 54px 'Sofia Sans Extra Condensed'"; ctx.fillText("stop the scroll", m, 120);
   ctx.font = "700 28px 'Hanken Grotesk'"; const pw = ctx.measureText("made with jammie").width + 44;
-  ctx.fillStyle = "#1e1412"; rr(W - m - pw, 78, pw, 56, 28); ctx.fill();
+  ctx.fillStyle = "#1e1412"; rr(W - m - pw, 78, pw, 56, 12); ctx.fill();
   ctx.fillStyle = "#fff4e2"; ctx.fillText("made with jammie", W - m - pw + 22, 116);
   ctx.font = "500 30px 'JetBrains Mono'"; ctx.fillStyle = "#ffb3c4"; ctx.fillText((name ? name.toLowerCase() + " is a" : "i’m a"), m, 270);
   let fs = 230; ctx.font = `900 ${fs}px 'Sofia Sans Extra Condensed'`; let lines = wrapText(T.t, W - 2 * m);
@@ -275,13 +240,14 @@ async function buildCard() {
   hits.forEach((h, i) => { ctx.fillStyle = h ? "#fff4e2" : "rgba(255,244,226,.3)"; rr(m + i * 120, y, 100, 22, 11); ctx.fill(); });
   y += 90;
   ctx.font = "italic 500 38px 'Hanken Grotesk'"; ctx.fillStyle = "#fff4e2"; wrapText("“" + T.f + "”", 640).forEach((l, i) => ctx.fillText(l, m, y + i * 50));
-  const by = H - 250; ctx.fillStyle = "#fff4e2"; rr(m, by, W - 2 * m, 170, 32); ctx.fill();
-  ctx.fillStyle = "#d7192f"; ctx.font = "900 70px 'Sofia Sans Extra Condensed'"; ctx.fillText("think you can beat me?", m + 40, by + 82);
+  const by = H - 260; ctx.fillStyle = "#1e1412"; rr(m + 12, by + 12, W - 2 * m, 170, 24); ctx.fill();
+  ctx.fillStyle = "#ffd23f"; rr(m, by, W - 2 * m, 170, 24); ctx.fill(); ctx.lineWidth = 6; ctx.stroke();
+  ctx.fillStyle = "#1e1412"; ctx.font = "900 70px 'Sofia Sans Extra Condensed'"; ctx.fillText("think you can beat me?", m + 40, by + 82);
   ctx.fillStyle = "#1e1412"; ctx.font = "500 30px 'JetBrains Mono'"; ctx.fillText(CFG.APP_URL.replace(/^https?:\/\//, ""), m + 40, by + 130);
   if (jarImg) { ctx.save(); ctx.translate(W - m - 120, by - 150); ctx.rotate(.12); ctx.drawImage(jarImg, -95, -125, 190, 253); ctx.restore(); }
   cardBlob = await new Promise(r => cv.toBlob(r, "image/png"));
   shareFile = cardBlob ? new File([cardBlob], "stop-the-scroll.png", { type: "image/png" }) : null;
-  const url = cv.toDataURL("image/png"); $("#preview").src = url; $("#cardImg").src = url;
+  const url = cv.toDataURL("image/png"); $("#cardImg").src = url;
   $("#linkPrev").textContent = challengeLink().replace(/^https?:\/\//, "").slice(0, 46) + "…";
 }
 let nameT; $("#name").addEventListener("input", () => { try { localStorage.setItem("sts-name", $("#name").value); } catch (_) {} clearTimeout(nameT); nameT = setTimeout(buildCard, 250); });
@@ -331,7 +297,7 @@ $$(".sheet").forEach(s => { s.addEventListener("click", e => { if (e.target === 
 
 /* ---------- waitlist, play buttons, home ---------- */
 $$(".wl").forEach(a => { a.href = CFG.WAITLIST_URL; a.addEventListener("click", () => track("waitlist")); });
-["#play", "#play2", "#play3", "#navPlay"].forEach(id => $(id).addEventListener("click", start));
+["#play", "#play3", "#navPlay"].forEach(id => $(id).addEventListener("click", start));
 $("#again").addEventListener("click", () => { track("replay"); start(); });
 $("#home").addEventListener("click", () => { openOver(null); scrollTo(0, 0); });
 window.__sts = { state: () => ({ score, secs, hits, idx, challenger }), challengeLink, caption };
