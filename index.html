@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>jam your 2026 · made with jammie</title>
-<meta name="description" content="who’s unwrapping 2026? 5 taps, your answers go in the jar, out come two bet cards: your 2026 sandwich and your 2026 meme. made with jammie.">
-<meta property="og:title" content="if your 2026 was a sandwich (and a meme)…">
+<meta name="description" content="who’s unwrapping 2026? 5 taps, every answer is a scoop of jam. out come two bet cards: your 2026 sandwich and your 2026 meme. made with jammie.">
+<meta property="og:title" content="who’s unwrapping 2026?">
 <meta property="og:description" content="5 taps, 20 seconds. get your 2026 sandwich and your 2026 meme. made with jammie.">
 <meta property="og:image" content="https://jam-your-2027.vercel.app/assets/og.png">
 <meta property="og:type" content="website">
@@ -23,16 +23,11 @@
 @font-face{font-family:'Schibsted Grotesk';font-weight:700;font-display:swap;src:url(assets/fonts/schibsted-grotesk-latin-700-normal.woff2) format('woff2')}
 @font-face{font-family:'Schibsted Grotesk';font-weight:800;font-display:swap;src:url(assets/fonts/schibsted-grotesk-latin-800-normal.woff2) format('woff2')}
 @font-face{font-family:'Schibsted Grotesk';font-weight:500;font-style:italic;font-display:swap;src:url(assets/fonts/schibsted-grotesk-latin-500-italic.woff2) format('woff2')}
-@font-face{font-family:'Bricolage Grotesque';font-weight:500;font-display:swap;src:url(assets/fonts/bricolage-grotesque-latin-500-normal.woff2) format('woff2')}
-@font-face{font-family:'Bricolage Grotesque';font-weight:700;font-display:swap;src:url(assets/fonts/bricolage-grotesque-latin-700-normal.woff2) format('woff2')}
-@font-face{font-family:'Bricolage Grotesque';font-weight:800;font-display:swap;src:url(assets/fonts/bricolage-grotesque-latin-800-normal.woff2) format('woff2')}
-@font-face{font-family:'Instrument Serif';font-weight:400;font-display:swap;src:url(assets/fonts/instrument-serif-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:'Instrument Serif';font-weight:400;font-style:italic;font-display:swap;src:url(assets/fonts/instrument-serif-latin-400-italic.woff2) format('woff2')}
 @font-face{font-family:'Anton';font-weight:400;font-display:swap;src:url(assets/fonts/anton-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'Cascadia Mono';font-weight:400;font-display:swap;src:url(assets/fonts/cascadia-mono-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'Cascadia Mono';font-weight:600;font-display:swap;src:url(assets/fonts/cascadia-mono-latin-600-normal.woff2) format('woff2')}
 :root{--red:#d7192f;--deep:#8e111f;--cream:#fff4e2;--kraft:#ecd9b8;--choc:#1e1412;--mute:#7a6556;--yellow:#ffcf3f;
---d:'Bricolage Grotesque',system-ui,sans-serif;--s:'Instrument Serif',Georgia,serif;--pk:'Big Shoulders Display','Arial Narrow',sans-serif;--b:'Schibsted Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;--m:'Cascadia Mono',ui-monospace,monospace;color-scheme:light}
+--d:'Big Shoulders Display','Arial Narrow',sans-serif;--b:'Schibsted Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;--m:'Cascadia Mono',ui-monospace,monospace;color-scheme:light}
 *{box-sizing:border-box;margin:0;min-width:0;-webkit-tap-highlight-color:transparent}
 html{background:var(--cream);overflow-x:hidden;overflow-x:clip}
 body{background:var(--cream);color:var(--choc);font:16px/1.45 var(--b);overflow-x:hidden}
@@ -44,11 +39,10 @@ button{cursor:pointer;border:0;background:none}
 .mono{font-family:var(--m);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
 .gingham{background-color:var(--cream);background-image:linear-gradient(90deg,rgba(215,25,47,.13) 50%,transparent 50%),linear-gradient(rgba(215,25,47,.13) 50%,transparent 50%);background-size:56px 56px}
 .gingham.dark{background-color:#1e1412;background-image:linear-gradient(90deg,rgba(255,244,226,.05) 50%,transparent 50%),linear-gradient(rgba(255,244,226,.05) 50%,transparent 50%)}
-.hd{font-family:var(--d);font-weight:800;line-height:.9;letter-spacing:-.035em}
-.hd em{font-family:var(--s);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.hd{font-family:var(--d);font-weight:900;text-transform:uppercase;line-height:.86;letter-spacing:.005em}
 
 /* buttons */
-.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 26px;border-radius:999px;background:var(--red);color:var(--cream);font-family:var(--d);font-weight:700;font-size:21px;letter-spacing:-.01em;text-decoration:none;border:2px solid var(--choc);box-shadow:0 5px 0 var(--choc);transition:transform .12s,box-shadow .12s}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 26px;border-radius:999px;background:var(--red);color:var(--cream);font-family:var(--d);font-weight:900;font-size:26px;text-transform:uppercase;letter-spacing:.02em;text-decoration:none;border:2px solid var(--choc);box-shadow:0 5px 0 var(--choc);transition:transform .12s,box-shadow .12s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--choc)}
 .btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--choc)}
 .btn .ar{display:inline-block;transition:transform .2s}.btn:hover .ar{transform:translateX(4px)}
@@ -59,7 +53,7 @@ button{cursor:pointer;border:0;background:none}
 /* top bar */
 .bar{position:fixed;left:0;right:0;top:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:max(12px,env(safe-area-inset-top)) 18px 10px;pointer-events:none}
 .bar > *{pointer-events:auto}
-.logo{display:flex;align-items:baseline;gap:8px;white-space:nowrap;font-family:var(--d);font-weight:800;font-size:20px;letter-spacing:-.03em;text-decoration:none;background:var(--cream);border:2px solid var(--choc);border-radius:999px;padding:4px 14px 2px}
+.logo{display:flex;align-items:baseline;gap:8px;white-space:nowrap;font-family:var(--d);font-weight:900;font-size:24px;text-transform:uppercase;text-decoration:none;background:var(--cream);border:2px solid var(--choc);border-radius:999px;padding:4px 14px 2px}
 .logo small{font-family:var(--m);font-size:10px;font-weight:600;color:var(--red);letter-spacing:.06em}
 .whatj{white-space:nowrap;background:var(--cream);border:2px solid var(--choc);border-radius:999px;padding:7px 14px;font-weight:700;font-size:13px}
 
@@ -71,7 +65,7 @@ button{cursor:pointer;border:0;background:none}
 #jar{width:min(78vw,520px);aspect-ratio:1/1.05;height:auto;cursor:grab;touch-action:pan-y;display:block}
 .jarFallback{width:min(46vw,260px)}
 @media (max-width:480px){.logo{font-size:20px;padding:4px 12px 2px}.logo small{display:none}.whatj{font-size:12px;padding:6px 12px}}
-@media (max-width:899px){#jar{width:min(60vw,290px);max-height:31svh}.panel{padding:18px 16px 16px}.panel .lede{font-size:15px;margin-top:8px}.namefield{margin-top:12px}.namefield input{min-height:50px;font-size:20px}.groups{gap:8px;margin-top:10px}.grp{padding:10px 48px 10px 14px}.grp b{font-size:19px}.grp small{font-size:12px}.hint{margin-top:6px}}.jarFallback{max-height:30svh}}
+@media (max-width:899px){#jar{width:min(66vw,320px);max-height:38svh}.jarFallback{max-height:30svh}}
 .shadow{position:absolute;bottom:4%;left:50%;width:46%;height:22px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(30,20,18,.28),transparent);pointer-events:none}
 @media (max-width:899px){.jarbox{order:-1}}
 
@@ -81,22 +75,14 @@ button{cursor:pointer;border:0;background:none}
 .panel .tab{position:absolute;top:-14px;left:22px;background:var(--red);color:var(--cream);border:2px solid var(--choc);border-radius:8px;padding:3px 10px}
 .chal{display:flex;gap:8px;align-items:center;background:var(--yellow);border:2px solid var(--choc);border-radius:12px;padding:8px 12px;font-weight:700;font-size:14px;margin-bottom:14px}
 .chal b{color:var(--red)}
-.panel h1{font-size:clamp(46px,6.4vw,84px)}
+.panel h1{font-size:clamp(46px,7vw,92px)}
 .panel h1 em{font-style:normal;color:var(--red)}
 .panel .lede{margin-top:12px;font-size:clamp(16px,1.5vw,18px);max-width:520px}
 .namefield{margin-top:18px;display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
 .namefield label{flex-basis:100%;font-weight:700;font-size:13px}
-.namefield input{flex:1 1 200px;min-height:56px;border:2px solid var(--choc);border-radius:14px;background:#fff;padding:0 16px;font-family:var(--d);font-weight:700;font-size:22px;letter-spacing:-.02em}
+.namefield input{flex:1 1 200px;min-height:58px;border:2px solid var(--choc);border-radius:14px;background:#fff;padding:0 16px;font-family:var(--d);font-weight:900;font-size:28px;text-transform:uppercase;letter-spacing:.02em}
 .namefield input::placeholder{color:#cdb99b}
 .hint{margin-top:10px;font-size:13px;color:var(--mute)}
-.groups{margin-top:14px;display:grid;gap:10px}
-.grp{position:relative;display:grid;text-align:left;gap:2px;padding:14px 50px 14px 16px;border:2px solid var(--choc);border-radius:16px;background:#fff;box-shadow:0 5px 0 var(--choc);transition:transform .12s,box-shadow .12s,background .15s}
-.grp b{font-family:var(--d);font-weight:700;font-size:22px;line-height:1.05;letter-spacing:-.02em}
-.grp small{font-size:13px;color:var(--mute);font-weight:500}
-.grp .ar{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;background:var(--red);color:var(--cream);display:grid;place-items:center;font-weight:700;border:2px solid var(--choc)}
-.grp:hover{background:#fff7ea;transform:translateY(-2px);box-shadow:0 7px 0 var(--choc)}
-.grp:active{transform:translateY(4px);box-shadow:0 1px 0 var(--choc)}
-.flyer{position:fixed;z-index:70;pointer-events:none;margin:0;will-change:transform}
 .hint b{color:var(--choc)}
 
 /* questions */
@@ -105,7 +91,7 @@ button{cursor:pointer;border:0;background:none}
 .pips i{width:24px;height:10px;border-radius:99px;border:2px solid var(--choc);background:#fff;display:block;transition:background .2s}
 .pips i.on{background:var(--red)}.pips i.now{background:var(--yellow)}
 .back{font-weight:700;font-size:13px;padding:8px;text-decoration:underline;text-underline-offset:3px}
-.q h2{margin-top:14px;font-size:clamp(34px,4.6vw,58px)}
+.q h2{margin-top:14px;font-size:clamp(40px,5.6vw,72px)}
 .chips{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .chip{display:flex;align-items:center;gap:10px;min-height:58px;padding:10px 14px;text-align:left;border:2px solid var(--choc);border-radius:14px;background:#fff;font-weight:700;font-size:15px;line-height:1.2;box-shadow:0 4px 0 var(--choc);transition:transform .1s,box-shadow .1s,background .15s}
 .chip:hover{background:#fff7ea;transform:translateY(-1px)}
@@ -122,7 +108,7 @@ button{cursor:pointer;border:0;background:none}
 .r-wrap{width:100%;max-width:1180px;margin:0 auto;padding:calc(max(12px,env(safe-area-inset-top)) + 66px) 18px max(24px,env(safe-area-inset-bottom));display:grid;gap:28px}
 @media (min-width:960px){.r-wrap{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);align-items:start;gap:56px}}
 .labelcard{position:relative;background:var(--cream);color:var(--choc);border:3px solid var(--choc);border-radius:20px;padding:0;overflow:hidden;box-shadow:0 0 0 6px var(--cream),0 0 0 9px var(--red),18px 22px 0 rgba(0,0,0,.35);transform:rotate(-1.5deg);max-width:560px;width:100%;justify-self:center}
-.lc-top{display:flex;justify-content:space-between;align-items:center;background:var(--red);color:var(--cream);padding:10px 16px;border-bottom:3px solid var(--choc)}
+.lc-top{display:flex;justify-content:space-between;align-items:center;gap:10px;white-space:nowrap;background:var(--red);color:var(--cream);padding:10px 16px;border-bottom:3px solid var(--choc)}
 .lc-body{padding:18px 20px 16px}
 .lc-brand{font-size:clamp(54px,11vw,96px);word-break:break-word}
 .lc-flav{margin-top:6px;font-weight:600;font-size:15px}
@@ -135,8 +121,8 @@ button{cursor:pointer;border:0;background:none}
 .fact{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;border-bottom:1px solid var(--choc);padding:5px 0;font-weight:700;font-size:14px}
 .fact:last-of-type{border-bottom:0}
 .fact .v{font-family:var(--m);font-weight:600}
-.fact .bar{grid-column:1/-1;height:6px;background:#ead9bf;border-radius:4px;overflow:hidden}
-.fact .bar b{display:block;height:100%;background:var(--red);width:var(--w);transform-origin:left}
+.fact .fbar{grid-column:1/-1;height:6px;background:#ead9bf;border-radius:4px;overflow:hidden}
+.fact .fbar b{display:block;height:100%;background:var(--red);width:var(--w);transform-origin:left}
 .fact .tip{font-weight:600;font-size:11px;color:var(--red);margin-left:6px}
 .facts .note{font-size:11px;color:var(--mute);margin-top:6px}
 .lc-fore{margin-top:14px;font-weight:700;font-size:16px}
@@ -146,55 +132,95 @@ button{cursor:pointer;border:0;background:none}
 .lc-foot{display:flex;justify-content:space-between;gap:8px;border-top:3px solid var(--choc);padding:8px 16px;background:var(--kraft)}
 
 .r-side{display:grid;gap:16px;align-content:start}
-.r-side h2{font-size:clamp(44px,5vw,72px)}
+.r-side h2{font-size:clamp(48px,6vw,84px)}
 .r-side h2 em{font-style:normal;color:var(--yellow)}
 .r-side .sub{font-size:16px;opacity:.9;max-width:460px}
-.moodline{color:var(--cream);opacity:.75;text-transform:none;letter-spacing:0;font-size:12px}
 .sharebox .btn{border-color:var(--cream);box-shadow:0 5px 0 var(--cream)}
 .sharebox .btn:hover{box-shadow:0 7px 0 var(--cream)}
 .sharebox .btn:active{box-shadow:0 1px 0 var(--cream)}
 .sharebox .link{display:block;margin:6px auto 0;color:var(--cream)}
 .jcard{background:var(--cream);color:var(--choc);border:2px solid var(--choc);border-radius:20px;padding:20px;display:grid;gap:10px;box-shadow:inset 0 0 0 5px var(--cream),inset 0 0 0 7px var(--red)}
-.jcard h3{font-size:clamp(30px,3.2vw,42px)}
+.jcard h3{font-size:clamp(34px,3.6vw,48px)}
 .jcard h3 em{font-style:normal;color:var(--red)}
 .jcard p{font-size:15px}
 .r-foot{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
 .r-foot .link{color:var(--cream)}
 .r-foot small{opacity:.6;font-size:12px}
 
-/* result: label cards in tabs */
+
+/* ---------- first screen ---------- */
+.stagegrid{max-width:1180px}
+@media (min-width:900px){.stagegrid{grid-template-columns:1.05fr .95fr;gap:56px}}
+#jar{width:min(80vw,560px)}
+.jarbox{isolation:isolate}
+#jar{position:relative;z-index:1}
+.plate{position:absolute;bottom:4%;left:50%;width:64%;height:70px;transform:translateX(-50%);border-radius:50%;background:#fff8ee;border:2px solid var(--choc);box-shadow:inset 0 -10px 0 #ecd9b8,0 8px 0 rgba(30,20,18,.15);z-index:0}
+.shadow{display:none}
+.sticker{position:absolute;top:10%;right:6%;transform:rotate(9deg);background:var(--yellow);border:2px solid var(--choc);border-radius:50%;width:112px;height:112px;display:grid;place-items:center;text-align:center;font-family:var(--d);font-weight:900;font-size:22px;line-height:.9;text-transform:uppercase;box-shadow:0 5px 0 var(--choc)}
+.sticker small{display:block;font-family:var(--m);font-size:10px;font-weight:600;letter-spacing:.06em;margin-top:4px}
+@media (max-width:899px){.sticker{width:78px;height:78px;font-size:16px;top:4%;right:4%}.sticker small{font-size:8px}.plate{height:40px}}
+.panel h1{font-size:clamp(48px,5.2vw,82px);line-height:.86}
+.panel h1 em{font-style:normal;color:var(--red)}
+.panel .lede{font-size:clamp(16px,1.4vw,18px);max-width:440px}
+.namefield label span{font-weight:500;color:var(--mute)}
+.namefield input{font-size:26px;min-height:54px}
+.groups{margin-top:14px;display:grid;gap:10px}
+.grp{display:flex;align-items:center;gap:14px;text-align:left;padding:12px 16px 12px 12px;border:2px solid var(--choc);border-radius:16px;background:#fff;box-shadow:0 5px 0 var(--choc);transition:transform .14s cubic-bezier(.2,.8,.2,1),box-shadow .14s,background .15s}
+.grp .gi{flex:none;width:46px;height:46px;border-radius:12px;background:var(--cream);border:2px solid var(--choc);display:grid;place-items:center;color:var(--red)}
+.grp .gi .ic{width:24px;height:24px}
+.grp b{display:block;font-family:var(--d);font-weight:900;font-size:25px;line-height:.92;text-transform:uppercase;letter-spacing:.01em}
+.grp small{display:block;margin-top:3px;font-size:13px;color:var(--mute);font-weight:500}
+.grp > span:nth-child(2){flex:1}
+.grp .go{flex:none;width:22px;height:22px;transition:transform .2s}
+.grp:hover{background:#fff7ea;transform:translateY(-2px);box-shadow:0 7px 0 var(--choc)}.grp:hover .go{transform:translateX(4px)}
+.grp:hover .gi{background:var(--red);color:var(--cream)}
+.grp:active{transform:translateY(4px);box-shadow:0 1px 0 var(--choc)}
+@media (max-width:899px){#jar{width:min(56vw,260px);max-height:29svh}.panel{padding:18px 16px 16px}.panel h1{font-size:48px}.panel .lede{font-size:15px;margin-top:8px}.namefield{margin-top:10px}.namefield input{min-height:48px;font-size:22px}.groups{gap:8px;margin-top:10px}.grp{padding:8px 12px 8px 8px}.grp .gi{width:38px;height:38px}.grp b{font-size:20px}.grp small{font-size:12px}.hint{margin-top:6px}}
+/* ---------- the quiz panel ---------- */
+.qtop{display:flex;align-items:center;gap:14px}
+.count{font-family:var(--d);font-weight:900;line-height:.8;white-space:nowrap}
+.count b{font-size:46px;color:var(--red)}.count span{font-size:22px;color:var(--mute)}
+.jambar{position:relative;flex:1;height:16px;border:2px solid var(--choc);border-radius:99px;background:#fff;overflow:hidden}
+.jambar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--red);border-right:2px solid var(--choc);border-radius:0 99px 99px 0;transition:width .7s cubic-bezier(.2,.8,.2,1),background .5s}
+.jambar i::after{content:"";position:absolute;left:8px;right:8px;top:3px;height:3px;border-radius:3px;background:rgba(255,255,255,.55)}
+.back{width:40px;height:40px;border:2px solid var(--choc);border-radius:12px;display:grid;place-items:center;background:#fff;box-shadow:0 3px 0 var(--choc);padding:0}
+.back .ic{width:18px;height:18px}
+.back:active{transform:translateY(2px);box-shadow:0 1px 0 var(--choc)}
+.qbody{margin-top:16px}
+.qkind{color:var(--red)}
+.q h2{margin-top:6px;font-size:clamp(38px,4.8vw,62px);line-height:.88}
+.chips{margin-top:18px;display:grid;grid-template-columns:1fr;gap:9px}
+.chip{position:relative;display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 14px 10px 10px;text-align:left;border:2px solid var(--choc);border-radius:14px;background:#fff;font-weight:700;font-size:16px;line-height:1.2;box-shadow:0 4px 0 var(--choc);transition:transform .12s,box-shadow .12s,background .2s,color .2s}
+.chip .k{flex:none;width:32px;height:32px;border-radius:9px;border:2px solid var(--choc);display:grid;place-items:center;font-family:var(--d);font-weight:900;font-size:18px;background:var(--cream);transition:background .2s,color .2s}
+.chip .ok{margin-left:auto;width:22px;height:22px;opacity:0;transform:scale(.4);transition:opacity .2s,transform .3s cubic-bezier(.3,1.6,.5,1)}
+.chip:hover{background:#fff7ea;transform:translateY(-1px)}
+.chip:hover .k{background:var(--yellow)}
+.chip.picked{background:var(--red);color:var(--cream);transform:translateY(4px);box-shadow:0 0 0 var(--choc)}
+.chip.picked .k{background:var(--cream);color:var(--red)}
+.chip.picked .ok{opacity:1;transform:scale(1)}
+.chips.locked .chip:not(.picked){opacity:.45}
+@media (min-width:900px){.q{padding:34px}.q h2{font-size:clamp(44px,4.4vw,64px)}.chip{font-size:17px;min-height:60px}}
+@media (max-width:899px){.count b{font-size:38px}.q h2{font-size:34px}.chip{min-height:50px;font-size:15px}}
+/* ---------- result: label cards in tabs ---------- */
 .r-cards{display:grid;gap:14px;align-content:start;justify-items:center;min-width:0}
-.tabs{display:flex;gap:8px;background:rgba(255,244,226,.08);border:1.5px solid rgba(255,244,226,.2);border-radius:999px;padding:5px}
-.tabb{padding:9px 14px;border-radius:999px;font-weight:700;font-size:13px;color:var(--cream);white-space:nowrap}
+.tabs{display:flex;gap:6px;background:rgba(255,244,226,.08);border:1.5px solid rgba(255,244,226,.22);border-radius:999px;padding:5px}
+.tabb{padding:9px 14px;border-radius:999px;font-weight:700;font-size:13px;color:var(--cream);white-space:nowrap;transition:background .2s,color .2s}
 .tabb.on{background:var(--cream);color:var(--choc)}
 .deck{display:grid;width:100%;max-width:560px}
-.deck .wc{grid-area:1/1;margin:0}
-.wc img{display:block;width:100%;border-radius:22px;aspect-ratio:1080/1350;background:#2a1d19;box-shadow:0 30px 60px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.06)}
-.deck .wc.off{visibility:hidden;pointer-events:none}
-canvas.sandwich{display:block;width:100%;height:auto;margin:8px 0 2px}
+.deck .labelcard{grid-area:1/1}
+.deck .labelcard.off{visibility:hidden;pointer-events:none}
+canvas.sandwich{display:block;width:100%;height:auto;margin:6px 0 0}
 canvas.memeart{display:block;width:100%;height:auto;margin:10px 0 12px;border:3px solid var(--choc);border-radius:14px}
-.lc-meme{font-size:clamp(40px,7vw,60px);color:var(--red)}
-.srcpill{display:inline-block;margin-top:8px;background:var(--yellow);border:2px solid var(--choc);border-radius:8px;padding:4px 10px;color:var(--choc)}
-@media (max-width:959px){.deck{display:flex;max-width:none;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:10px 18px 26px;margin:0 -18px;scrollbar-width:none}.deck::-webkit-scrollbar{display:none}.deck .wc{flex:0 0 86%;scroll-snap-align:center}.deck .wc.off{visibility:visible;pointer-events:auto}}
-/* result v3 */
-.r-wrap2{width:100%;max-width:1180px;margin:0 auto;padding:calc(max(12px,env(safe-area-inset-top)) + 66px) 18px max(24px,env(safe-area-inset-bottom));display:grid;gap:18px}
-.r-head h2{font-size:clamp(46px,6vw,80px)}.r-head h2 em{font-style:normal;color:var(--yellow)}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:26px}
-.bc{margin:0;display:grid;gap:10px;justify-items:center}
-.bc img{width:100%;max-width:520px;border-radius:18px;box-shadow:0 0 0 4px var(--cream),16px 20px 0 rgba(0,0,0,.4);display:block;background:#2a1d19;aspect-ratio:1080/1350}
-.bc:nth-child(1) img{transform:rotate(-1.5deg)}.bc:nth-child(2) img{transform:rotate(1.5deg)}
-.bc figcaption{color:var(--cream);opacity:.8}
+.srcpill{display:inline-block;margin:10px 0 0 6px;background:var(--yellow);border:2px solid var(--choc);border-radius:8px;padding:4px 10px;color:var(--choc);vertical-align:middle}
 .swipehint{display:none;color:var(--yellow);text-align:center}
-@media (max-width:959px){.swipehint{display:block}}
-@media (max-width:899px){.cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:0 -18px;padding:6px 18px 14px;scrollbar-width:none}.cards::-webkit-scrollbar{display:none}.bc{flex:0 0 84%;scroll-snap-align:center}.bc img{transform:none!important}.swipehint{display:block}}
-.r-side2{display:grid;gap:16px;max-width:720px;width:100%;justify-self:center}
-@media (min-width:900px){.r-side2{max-width:none;grid-template-columns:1fr 1.3fr;align-items:start;gap:26px}}
-.r-side2 .r-foot{grid-column:1/-1}
+@media (max-width:959px){.deck{display:flex;max-width:none;overflow-x:auto;scroll-snap-type:x mandatory;gap:20px;padding:14px 22px 26px;margin:0 -18px;scrollbar-width:none}.deck::-webkit-scrollbar{display:none}.deck{align-items:flex-start}.deck .labelcard{flex:0 0 86%;scroll-snap-align:center}#lcBatch{display:none}.deck .labelcard.off{visibility:visible;pointer-events:auto}.swipehint{display:block}.tabs{display:none}}
+.fact .mood{display:inline-block;width:10px;height:10px;border-radius:3px;border:1.5px solid var(--choc);margin-right:7px;vertical-align:-1px}
+
 /* sheets */
 .sheet{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center;background:rgba(30,20,18,.6)}
 @media (min-width:720px){.sheet{align-items:center}.sheet .in{border-radius:22px!important}}
 .sheet .in{width:100%;max-width:480px;max-height:92svh;overflow:auto;background:var(--cream);color:var(--choc);border:2px solid var(--choc);border-radius:22px 22px 0 0;padding:20px 20px max(22px,env(safe-area-inset-bottom));display:grid;gap:10px}
-.sheet h3{font-size:40px}
+.sheet h3{font-size:44px}
 .opt{display:flex;align-items:center;gap:14px;min-height:58px;padding:10px 14px;border:2px solid var(--choc);border-radius:14px;background:#fff;text-align:left;font-weight:700;font-size:16px;color:var(--choc);text-decoration:none;box-shadow:0 4px 0 var(--choc)}
 .opt:active{transform:translateY(3px);box-shadow:0 1px 0 var(--choc)}
 .opt .sq{width:34px;height:34px;border-radius:10px;flex:none;display:grid;place-items:center;color:#fff;font-family:var(--d);font-weight:900;font-size:17px;text-transform:uppercase}
@@ -217,32 +243,38 @@ canvas.memeart{display:block;width:100%;height:auto;margin:10px 0 12px;border:3p
     <div class="jarbox">
       <canvas id="jar" aria-label="a 3D jam jar with your brand's name on the label. drag to spin it"></canvas>
       <img class="jarFallback" src="assets/jammie-jar.svg" alt="" hidden>
-      <div class="shadow" aria-hidden="true"></div>
+      <div class="plate" aria-hidden="true"></div><div class="sticker" aria-hidden="true">2026<small>unwrapped</small></div>
     </div>
     <div id="panelWrap">
       <!-- step 0: name -->
       <form class="panel" id="p0" autocomplete="off">
-        <span class="tab mono">a 20-second game · 2 bet cards</span>
+        <span class="tab mono">5 taps · 20 seconds · 2 bet cards</span>
         <div class="chal" id="chal" hidden><span id="chalTxt"></span></div>
         <h1 class="hd" id="h0">who’s unwrapping <em>2026?</em></h1>
-        <p class="lede" id="lede0">5 quick taps about your year. every answer goes in the jar. out comes <b>the sandwich your 2026 turned into</b> and <b>the 2026 meme you basically were.</b></p>
+        <p class="lede">every answer is a scoop of jam. out comes your year as a sandwich, and as a meme.</p>
         <div class="namefield">
-          <label for="brand">your brand, page or name <span style="font-weight:500;color:var(--mute)">(optional, goes on the jar)</span></label>
+          <label for="brand">your brand, page or name <span>(optional)</span></label>
           <input id="brand" maxlength="22" placeholder="e.g. kaapi club" enterkeyhint="done" spellcheck="false">
         </div>
-        <div class="groups" role="group" aria-label="who are you">
-          <button class="grp" type="submit" data-g="biz"><b>business owner</b><small>D2C, e-commerce, startup, small brand</small><span class="ar" aria-hidden="true">→</span></button>
-          <button class="grp" type="submit" data-g="cre"><b>creator or influencer</b><small>you post, they watch</small><span class="ar" aria-hidden="true">→</span></button>
-          <button class="grp" type="submit" data-g="agy"><b>agency, freelancer or marketing team</b><small>you run ads for brands</small><span class="ar" aria-hidden="true">→</span></button>
+        <div class="groups" role="group" aria-label="pick who you are">
+          <button class="grp" type="submit" data-g="biz"><span class="gi"><svg aria-hidden="true" class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5" /> <path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244" /> <path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05" /> </svg></span><span><b>business owner</b><small>D2C, e-commerce, startup, small brand</small></span><svg aria-hidden="true" class="ic go" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></button>
+          <button class="grp" type="submit" data-g="cre"><span class="gi"><svg aria-hidden="true" class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12.296 3.464 3.02 3.956" /> <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" /> <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> <path d="m6.18 5.276 3.1 3.899" /> </svg></span><span><b>creator or influencer</b><small>you post, they watch</small></span><svg aria-hidden="true" class="ic go" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></button>
+          <button class="grp" type="submit" data-g="agy"><span class="gi"><svg aria-hidden="true" class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" /> <path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14" /> <path d="M8 6v8" /> </svg></span><span><b>agency, freelancer or marketing team</b><small>you run ads for brands</small></span><svg aria-hidden="true" class="ic go" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></button>
         </div>
         <p class="hint">no sign-up. nothing saved.</p>
       </form>
       <!-- steps 1-5: questions -->
       <section class="panel q" id="pq" hidden aria-live="polite">
-        <span class="tab mono" id="qtab">question 1 of 5</span>
-        <div class="qhead"><div class="pips" id="pips"></div><button class="back" id="qback" type="button">back</button></div>
-        <h2 class="hd" id="qtitle"></h2>
-        <div class="chips" id="chips" role="group"></div>
+        <div class="qtop">
+          <div class="count"><b id="qn">01</b><span>/05</span></div>
+          <div class="jambar" aria-hidden="true"><i id="jamfill"></i></div>
+          <button class="back" id="qback" type="button" aria-label="back"><svg aria-hidden="true" class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M9 14 4 9l5-5" /> <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11" /> </svg></button>
+        </div>
+        <div class="qbody" id="qbody">
+          <span class="mono qkind" id="qkind"></span>
+          <h2 class="hd" id="qtitle"></h2>
+          <div class="chips" id="chips" role="group"></div>
+        </div>
       </section>
     </div>
   </div>
@@ -257,22 +289,47 @@ canvas.memeart{display:block;width:100%;height:auto;margin:10px 0 12px;border:3p
         <button class="tabb" role="tab" aria-selected="false" data-t="1">02 · if you were a meme</button>
       </div>
       <div class="deck" id="deck">
-        <figure class="wc" id="cardS"><img id="imgA" alt=""></figure>
-        <figure class="wc off" id="cardM"><img id="imgB" alt=""></figure>
+        <article class="labelcard" id="cardS" aria-label="bet card 1: how weird was your 2026">
+          <div class="lc-top"><span class="mono">bet card 01 · your sandwich</span><span class="mono" id="lcBatch">no. 0001</span></div>
+          <div class="lc-body">
+            <h3 class="hd lc-brand" id="lcBrand"></h3>
+            <p class="lc-flav">2026 tasted like: <b id="lcFlav"></b></p>
+            <canvas class="sandwich" id="sandMini" width="900" height="400" aria-hidden="true"></canvas>
+            <div class="stamp" id="lcType"></div>
+            <p class="lc-flex" id="lcFlex"></p>
+            <div class="facts">
+              <div class="ft">year facts</div>
+              <div class="sv"><span>serving: one year</span><span>2026</span></div>
+              <div id="facts"></div>
+            </div>
+            <div class="lc-draft"><span class="mono" style="color:var(--red)">jammie’s tip for 2027</span><p id="lcTip"></p></div>
+          </div>
+          <div class="lc-foot"><span class="mono">best before: never</span><span class="mono lcUrl"></span></div>
+        </article>
+        <article class="labelcard" id="cardM" aria-label="bet card 2: if you were a meme">
+          <div class="lc-top"><span class="mono">bet card 02 · your meme</span><span class="mono">2026</span></div>
+          <div class="lc-body">
+            <p class="lc-flav" id="lcMemeFor"></p>
+            <canvas class="memeart" id="memeMini" width="760" height="760" role="img" aria-label=""></canvas>
+            <div class="stamp" id="lcMeme"></div>
+            <span class="srcpill mono" id="lcSrc"></span>
+            <p class="lc-fore" id="lcWhy"></p>
+          </div>
+          <div class="lc-foot"><span class="mono">best before: never</span><span class="mono lcUrl"></span></div>
+        </article>
       </div>
       <div class="swipehint mono" id="swipehint">swipe for card 2 →</div>
     </div>
     <div class="r-side">
-      <span class="mono" style="color:var(--yellow)" id="rKick">2 bet cards, fresh out of the jar</span>
-      <h2 class="hd" id="r-h">your 2026, <em>unwrapped.</em></h2>
-      <p class="sub" id="rSub">post them and tag your people. the link drops them straight into the game.</p>
-      <p class="moodline mono" id="moodline"></p>
+      <span class="mono" style="color:var(--yellow)" id="rKick">your 2026, jarred</span>
+      <h2 class="hd" id="r-h">post it. <em>tag your people.</em></h2>
+      <p class="sub" id="rSub">see what their 2026 turned into. the link drops them straight into the game.</p>
       <div class="sharebox">
         <button class="btn full" id="shareBtn">share both cards <span class="ar" aria-hidden="true">↗</span></button>
         <button class="link" id="moreBtn">more ways to share</button>
       </div>
       <div class="jcard">
-        <span class="mono" style="color:var(--red)">5 taps told us a lot. imagine your whole brand.</span>
+        <span class="mono" style="color:var(--red)">5 scoops told us a lot. imagine your whole brand.</span>
         <h3 class="hd">jammie reads your brand, <em>every morning.</em></h3>
         <p>your website, store, ads and reviews, turned into fresh ad, post and email drafts. your team approves what ships.</p>
         <a class="btn full wl" href="#" target="_blank" rel="noopener">join jammie’s waitlist <span class="ar" aria-hidden="true">→</span></a>

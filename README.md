@@ -1,6 +1,6 @@
 # jam your 2026 · made with jammie
 
-Who's unwrapping 2026? Pick your group: business owner, creator/influencer, or agency/freelancer/marketing team. Type your name if you like; it goes on a 3D jam jar. Then answer 5 quick taps about your year. Each answer flies into the jar (anime.js) and the jam fills up. Out come two **bet cards** in a year-in-review style:
+Who's unwrapping 2026? Pick your group: business owner, creator/influencer, or agency/freelancer/marketing team. Type your name if you like; it goes on a 3D jam jar. Then answer 5 quick taps about your year. Each answer is a scoop of jam: a wooden spoon brings a dollop and tips it into the jar, and the jam rises. Out come two **bet cards**, printed like jar labels:
 
 1. **How weird was your 2026?** Your year's moods (happy, chill, oops, crazy, sad) become a real sandwich combo. It ranges from strawberries & whipped cream (a great year) to pickle & chocolate or tuna & banana (a weird one). The card shows the sandwich, a weird-o-meter and your mood mix.
 2. **If you were a meme.** One of 2026's trending memes, picked to match your mood. It's redrawn in our own style with your name on it. The pool mixes Google India's top memes of 2026 (67, Nihilist Penguin, Ravi Kishan's "money follows"/"jaldi the late", the iPhone-for-a-kidney joke, "Krrish ka gana sunega?") with global ones ("kinda chic", -maxxing, Punch the monkey, the clapping cat, saxophones getting louder…).
@@ -24,13 +24,10 @@ Live: https://jam-your-2027.vercel.app
 
 ## Built with
 - [three.js](https://github.com/mrdoob/three.js) for the 3D jar (toon-shaded, outlined)
-- [anime.js](https://github.com/juliangarnier/anime) for the answers flying into the jar
 - [GSAP + SplitText](https://github.com/greensock/GSAP) for motion
 - Canvas for the cards and meme art
 - Fonts, all open licence (SIL OFL) and self-hosted:
-  - Bricolage Grotesque (Mathieu Triay)
-  - Instrument Serif (Instrument)
-  - Big Shoulders Display (Chicago Design), on the jar lid
+  - Big Shoulders Display (Chicago Design)
   - Schibsted Grotesk (Schibsted)
   - Cascadia Mono (Microsoft)
   - Anton (for the meme captions)
