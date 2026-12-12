@@ -2,359 +2,210 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>jam your 2027 · made with jammie</title>
-<meta name="claude:search" content="A playful web app where you pick what you do, share where your work is in 2026 and what you want to grow next, then watch a jam jar fall and spread into a swipeable, Wrapped-style story of five cards. Ends with a downloadable 1080 by 1920 story image, a caption and a short intro to Jammie. Strawberry red and cream with tall condensed lowercase type.">
-<meta name="description" content="tell us where you are, dream a little bigger, and see your story come to life. made with jammie.">
-<meta property="og:title" content="jam your 2027 · made with jammie">
-<meta property="og:description" content="your journey deserves to spread. takes around 2 minutes, no sign-up.">
-<style>
-@font-face{font-family:'Sofia Sans Extra Condensed';font-weight:800;font-style:normal;font-display:swap;src:url(assets/fonts/sofia-sans-extra-condensed-latin-800-normal.woff2) format('woff2')}
-@font-face{font-family:'Sofia Sans Extra Condensed';font-weight:900;font-style:normal;font-display:swap;src:url(assets/fonts/sofia-sans-extra-condensed-latin-900-normal.woff2) format('woff2')}
-@font-face{font-family:'Hanken Grotesk';font-weight:400;font-style:normal;font-display:swap;src:url(assets/fonts/hanken-grotesk-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:'Hanken Grotesk';font-weight:500;font-style:normal;font-display:swap;src:url(assets/fonts/hanken-grotesk-latin-500-normal.woff2) format('woff2')}
-@font-face{font-family:'Hanken Grotesk';font-weight:600;font-style:normal;font-display:swap;src:url(assets/fonts/hanken-grotesk-latin-600-normal.woff2) format('woff2')}
-@font-face{font-family:'Hanken Grotesk';font-weight:700;font-style:normal;font-display:swap;src:url(assets/fonts/hanken-grotesk-latin-700-normal.woff2) format('woff2')}
-@font-face{font-family:'Hanken Grotesk';font-weight:500;font-style:italic;font-display:swap;src:url(assets/fonts/hanken-grotesk-latin-500-italic.woff2) format('woff2')}
-@font-face{font-family:'JetBrains Mono';font-weight:500;font-style:normal;font-display:swap;src:url(assets/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
-</style>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>stop the scroll · made with jammie</title>
+<meta name="description" content="two ads. one stops the scroll. 5 rounds, 20 seconds. can you spot it?">
+<meta property="og:title" content="can you spot the ad that stops the scroll?">
+<meta property="og:description" content="5 rounds · 20 seconds · no sign-up. made with jammie.">
+<meta property="og:image" content="https://jam-your-2027.vercel.app/assets/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#d7192f">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <script src="config.js"></script>
 <style>
-:root{--red:#d7192f;--deep:#8e111f;--cream:#fff4e2;--choc:#1e1412;--pink:#ffb3c4;--rose:#ff8fa3;--mute:#6e5a4c;--d:'Sofia Sans Extra Condensed','Arial Narrow','Helvetica Neue',sans-serif;--b:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--m:'JetBrains Mono',ui-monospace,Menlo,monospace;color-scheme:light}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--cream);color:var(--choc);font:16px/1.55 var(--b);overflow-x:clip}
-h1,h2,h3{font-family:var(--d);font-weight:900;line-height:.95;margin:0;letter-spacing:.005em}
-a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--choc);outline-offset:3px}
+@font-face{font-family:'Sofia Sans Extra Condensed';font-weight:800;font-display:swap;src:url(assets/fonts/sofia-sans-extra-condensed-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Sofia Sans Extra Condensed';font-weight:900;font-display:swap;src:url(assets/fonts/sofia-sans-extra-condensed-latin-900-normal.woff2) format('woff2')}
+@font-face{font-family:'Hanken Grotesk';font-weight:400;font-display:swap;src:url(assets/fonts/hanken-grotesk-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Hanken Grotesk';font-weight:500;font-display:swap;src:url(assets/fonts/hanken-grotesk-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Hanken Grotesk';font-weight:600;font-display:swap;src:url(assets/fonts/hanken-grotesk-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Hanken Grotesk';font-weight:700;font-display:swap;src:url(assets/fonts/hanken-grotesk-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Hanken Grotesk';font-weight:500;font-style:italic;font-display:swap;src:url(assets/fonts/hanken-grotesk-latin-500-italic.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-weight:500;font-display:swap;src:url(assets/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{--red:#d7192f;--deep:#8e111f;--cream:#fff4e2;--choc:#1e1412;--pink:#ffb3c4;--rose:#ff8fa3;--mute:#7b6a5e;--d:'Sofia Sans Extra Condensed','Arial Narrow',sans-serif;--b:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;--m:'JetBrains Mono',ui-monospace,monospace;color-scheme:light}
+*{box-sizing:border-box;margin:0;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:var(--red);color:var(--cream);font:16px/1.45 var(--b);overflow:hidden;overscroll-behavior:none}
+button,input,a{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
 [hidden]{display:none!important}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.stripes{background-image:repeating-linear-gradient(115deg,transparent 0 110px,rgba(142,17,31,.22) 110px 220px)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.d{font-family:var(--d);font-weight:900;line-height:.86;letter-spacing:-.005em}
+.m{font-family:var(--m);font-weight:500;font-size:11px;letter-spacing:.02em}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;overflow:hidden}
+.col{width:100%;max-width:480px;height:100%;display:flex;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) 20px max(16px,env(safe-area-inset-bottom))}
+.stripes{background-color:var(--red);background-image:repeating-linear-gradient(118deg,transparent 0 84px,rgba(120,8,22,.20) 84px 168px)}
+.grain::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;position:relative;z-index:2}
+.word{font-family:var(--d);font-weight:900;font-size:26px;line-height:1}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:7px 12px;font-weight:700;font-size:12px;white-space:nowrap}
+.pill.dark{background:var(--choc);color:var(--cream)}
+.pill.line{border:1.5px solid currentColor}
+.cta{text-decoration:none;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:62px;border-radius:99px;background:var(--choc);color:var(--cream);font-weight:700;font-size:19px;box-shadow:0 10px 0 -2px rgba(30,20,18,.35);transition:transform .15s}
+.cta:active{transform:translateY(3px) scale(.99)}
+.cta .arr{display:inline-block;transition:transform .2s}
+.cta:hover .arr{transform:translateX(4px)}
+.link{font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px;padding:10px;min-height:44px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:var(--red);color:var(--cream)}
-.mark{font-family:var(--d);font-weight:900;font-size:26px;line-height:1;text-decoration:none;display:flex;align-items:baseline;gap:8px;white-space:nowrap}
-.mark small{font-family:var(--b);font-weight:600;font-size:12px;opacity:.85}
-.pill{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:99px;border:0;background:var(--choc);color:var(--cream);font-weight:600;font-size:14px;cursor:pointer;text-decoration:none;white-space:nowrap}
-.pill.ghost{background:transparent;border:2px solid currentColor}
-@media(max-width:430px){.madewith{display:none}}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 24px;border-radius:99px;border:0;background:var(--choc);color:var(--cream);font-weight:700;font-size:17px;cursor:pointer;text-decoration:none;text-align:center}
-.btn.red{background:var(--red)}
-.btn.cream{background:var(--cream);color:var(--choc)}
-.btn.line{background:transparent;color:inherit;border:2px solid currentColor}
-.btn:hover{filter:brightness(1.08)}
-.btn[disabled]{opacity:.45;cursor:not-allowed}
-.toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,160px);visibility:hidden;background:var(--choc);color:var(--cream);padding:12px 20px;border-radius:99px;font-weight:600;z-index:90;transition:transform .3s;max-width:92vw;text-align:center}
-.toast.on{transform:translate(-50%,0);visibility:visible}
+#land .col{justify-content:space-between}
+.stage{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:0}
+#jarCanvas,#jarCanvas2{width:min(62vw,250px);aspect-ratio:1;display:block;touch-action:pan-y;cursor:grab}
+.jarFallback{width:min(46vw,190px)}
+.challenge{background:var(--cream);color:var(--choc);border-radius:16px;padding:10px 14px;font-weight:700;font-size:14px;display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.challenge b{color:var(--red)}
+h1.hero{font-size:clamp(58px,17vw,92px);text-align:left;width:100%}
+h1.hero em{font-style:normal;color:var(--pink)}
+.sub{margin-top:12px;font-weight:600;font-size:15px;opacity:.92;width:100%}
+.sub span{display:inline-block;margin-right:12px}
+.go{display:grid;gap:4px;justify-items:center;margin-top:16px}
+.curve{position:absolute;left:-15%;right:-15%;bottom:-70px;height:120px;background:var(--cream);border-radius:50%;z-index:0}
 </style>
-<header class="bar">
-  <a class="mark" href="#" id="home">jam your 2027 <small>jammie</small></a>
-  <span class="pill ghost madewith" style="cursor:default">made with jammie</span>
-</header>
-
-<style>
-.hero{background:var(--red);color:var(--cream);min-height:calc(100svh - 60px);display:grid;align-content:center;position:relative;overflow:hidden;padding:28px 18px 0}
-.hero .in{max-width:1100px;margin:0 auto;width:100%;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:24px;align-items:center;position:relative;z-index:1}
-@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr);text-align:center}.hero .jarwrap{order:-1}}
-.hero h1{font-size:clamp(60px,11vw,140px);line-height:.86}
-.hero p{font-size:clamp(17px,2.2vw,21px);font-weight:500;max-width:30ch;margin:18px 0 24px}
-@media(max-width:760px){.hero p{margin-inline:auto}}
-.hero .note{font-size:14px;opacity:.85;margin-top:12px}
-.jarwrap{display:grid;place-items:center}
-.jarimg{width:min(240px,46vw);height:auto;aspect-ratio:3/4;object-fit:contain;filter:drop-shadow(0 22px 30px rgba(60,0,10,.35));animation:bob 4s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-10px) rotate(2deg)}}
-.hero .curve{height:64px;background:var(--cream);border-radius:50% 50% 0 0/100% 100% 0 0;margin:40px -12% 0;position:relative;z-index:1}
-</style>
-<section class="hero stripes" id="welcome" aria-labelledby="h-welcome">
-  <div class="in">
-    <div>
-      <h1 id="h-welcome">your journey deserves to spread.</h1>
-      <p>tell us where you are, dream a little bigger, and see your story come to life.</p>
-      <button class="btn cream" id="start">let’s get spreading →</button>
-      <div class="note">takes around 2 minutes · no sign-up needed</div>
+<section id="land" class="screen stripes grain" aria-labelledby="h-land">
+  <div class="curve" aria-hidden="true"></div>
+  <div class="col">
+    <div class="top"><span class="word">stop the scroll</span><span class="pill dark">made with jammie</span></div>
+    <div class="stage">
+      <canvas id="jarCanvas" aria-label="a 3D jammie jar you can spin"></canvas>
+      <img class="jarFallback" src="assets/jammie-jar.svg" alt="" hidden>
     </div>
-    <div class="jarwrap"><img class="jarimg jar" alt="a jammie jar (placeholder illustration)"></div>
-  </div>
-  <div class="curve"></div>
-</section>
-
-<style>
-.wrap{max-width:1100px;margin:0 auto;padding:28px 16px 64px}
-.steps{display:flex;gap:6px;margin:0 0 22px;padding:0;list-style:none;flex-wrap:wrap}
-.steps li{flex:1 1 0;min-width:70px;font-size:13px;font-weight:600;color:var(--mute)}
-.steps li::before{content:"";display:block;height:6px;border-radius:9px;background:#ecdcc4;margin-bottom:6px}
-.steps li.done::before,.steps li.now::before{background:var(--red)}
-.steps li.now{color:var(--choc)}
-.h2{font-size:clamp(44px,7vw,76px)}
-.sub{font-size:18px;color:var(--mute);margin:10px 0 22px}
-.search{width:100%;max-width:460px;font-size:16px;padding:14px 18px;border:2px solid var(--choc);border-radius:99px;background:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:18px}
-.prof{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:104px;padding:14px;border-radius:20px;border:2px solid var(--choc);background:#fff;cursor:pointer;text-align:left;font-weight:600;font-size:15px;line-height:1.2}
-.prof svg,.prof i{width:28px;height:28px;color:var(--red);stroke-width:2.2}
-.prof:hover{background:#fffaf2}
-.prof[aria-pressed=true]{background:var(--choc);color:var(--cream)}
-.prof[aria-pressed=true] svg{color:var(--pink)}
-.other{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.other input{flex:1 1 240px}
-.navrow{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:24px}
-.nice{font-family:var(--d);font-weight:900;font-size:34px;color:var(--red);min-height:40px;margin-top:16px}
-</style>
-<section id="profScreen" class="wrap" hidden aria-labelledby="h-prof">
-  <ol class="steps" aria-label="progress"></ol>
-  <h2 class="h2" id="h-prof">first, what do you do?</h2>
-  <p class="sub">pick the one that feels closest. you can change this later.</p>
-  <label class="sr" for="profSearch">search professions</label>
-  <input class="search" id="profSearch" type="search" placeholder="search, e.g. photo, shop, code" autocomplete="off">
-  <div class="grid" id="profGrid" role="group" aria-label="professions"></div>
-  <p id="noProf" class="sub" hidden>nothing matches. try “other”.</p>
-  <div class="other" id="otherBox" hidden><label for="profOther" style="font-weight:600">what do you call it?</label><input class="field" id="profOther" type="text" maxlength="40" placeholder="e.g. tattoo artist"></div>
-  <div class="nice" id="nice" aria-live="polite"></div>
-  <div class="navrow"><button class="btn line" data-go="welcome">← back</button><button class="btn red" id="profNext" disabled>continue →</button></div>
-</section>
-
-<style>
-.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
-@media(max-width:999px){.stage{grid-template-columns:minmax(0,1fr)}.stage[data-step="1"] .card2,.stage[data-step="2"] .card1{display:none}}
-@media(min-width:1000px){.only-m{display:none!important}}
-.card{background:#fff;border:2px solid var(--choc);border-radius:28px;padding:22px 20px;display:grid;gap:18px}
-.card1{box-shadow:8px 8px 0 var(--red)}.card2{box-shadow:8px 8px 0 var(--pink)}
-.eyebrow{font-family:var(--m);font-size:13px;color:var(--red)}
-.card h3{font-size:46px}
-.card .lead{margin:-8px 0 0;color:var(--mute)}
-.f{display:grid;gap:6px}
-.f>label,.f>.lab{font-weight:700;font-size:15px}
-.f .help{font-size:13px;color:var(--mute);margin:0}
-.field{width:100%;font-size:16px;padding:12px 14px;border:2px solid var(--choc);border-radius:14px;background:#fff;min-height:48px}
-textarea.field{min-height:72px;resize:vertical}
-.field[aria-invalid=true]{border-color:var(--red);background:#fff5f6}
-.err{color:var(--red);font-size:13px;font-weight:600;margin:0}
-.numrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.numrow .field{flex:1 1 150px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:44px;padding:8px 14px;border-radius:99px;border:2px solid var(--choc);background:transparent;cursor:pointer;font-weight:600;font-size:15px}
-.chip[aria-pressed=true]{background:var(--choc);color:var(--cream)}
-.chip.two[aria-pressed=true]{background:var(--pink);color:var(--choc)}
-.chip.sm{min-height:40px;font-size:13px;padding:6px 12px}
-.more{background:none;border:0;padding:6px 0;font-weight:700;color:var(--red);cursor:pointer;text-align:left;min-height:44px}
-.linkbox{display:grid;gap:10px;padding:14px;border-radius:18px;background:var(--cream)}
-.review{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.found{display:grid;gap:10px;padding:14px;border-radius:16px;background:#fff;border:2px dashed var(--choc)}
-.found h4{margin:0;font-size:16px}
-.fitem{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start}
-.fitem input[type=checkbox]{width:22px;height:22px;margin-top:12px;accent-color:var(--red)}
-.src{font-family:var(--m);font-size:11px;color:var(--mute)}
-.calc{padding:12px 14px;border-radius:14px;background:var(--cream);font-weight:600}
-.ready{margin-top:30px;text-align:center;display:grid;gap:14px;justify-items:center}
-.ready h3{font-size:clamp(40px,6vw,64px)}
-</style>
-<section id="stageScreen" class="wrap" hidden aria-label="your answers">
-  <ol class="steps" aria-label="progress"></ol>
-  <div class="navrow" style="margin:0 0 18px"><button class="pill ghost" data-go="prof">← change what you do: <span id="profName"></span></button></div>
-  <div class="stage" id="stage" data-step="1">
-    <form class="card card1" id="s1" novalidate aria-labelledby="h-s1">
-      <div class="eyebrow">section 1 · 2026: where you are</div>
-      <h3 id="h-s1">your 2026, so far.</h3>
-      <p class="lead">tell us a little about what you do. add only what you’re comfortable sharing.</p>
-      <div class="f"><label for="q-name">name or brand name <span class="help">(optional)</span></label><input class="field" id="q-name" data-k="name" maxlength="40" autocomplete="off"></div>
-      <div class="linkbox">
-        <div class="f"><label for="q-link" id="linkLabel">a link that shows your work</label>
-          <input class="field" id="q-link" data-k="link" type="url" inputmode="url" autocomplete="off" placeholder="https://">
-          <p class="help">optional. we’ll use publicly available information from this link to make your overview more relevant.</p>
-          <p class="err" id="linkErr" hidden></p>
-        </div>
-        <div class="review"><button type="button" class="pill" id="reviewBtn">review my link ✦</button><button type="button" class="pill ghost" id="clearLink">remove link</button></div>
-        <p class="help" id="reviewNote"></p>
-        <div id="reviewOut" aria-live="polite"></div>
+    <div style="position:relative;z-index:2">
+      <div class="challenge" id="chal" hidden><span id="chalTxt"></span></div>
+      <h1 class="hero d" id="h-land">two ads.<br>one stops the scroll. <em>can you tell?</em></h1>
+      <p class="sub"><span>5 rounds</span><span>20 seconds</span><span>no sign-up</span></p>
+      <div class="go">
+        <button class="cta" id="play"><span id="playTxt">play</span> <span class="arr" aria-hidden="true">→</span></button>
+        <button class="link" id="whatJ" style="color:var(--choc)">what’s jammie?</button>
       </div>
-      <div id="qs" class="f" style="gap:16px"></div>
-      <div class="f"><label for="q-desc">your work in a line, or a milestone you’re proud of <span class="help">(optional)</span></label><textarea class="field" id="q-desc" data-k="desc" maxlength="140" placeholder="e.g. shot my first published photo this year"></textarea></div>
-      <button type="button" class="btn red only-m" data-step="2">next: what’s next →</button>
-    </form>
-
-    <form class="card card2" id="s2" novalidate aria-labelledby="h-s2">
-      <div class="eyebrow">section 2 · what’s next: where you want to go</div>
-      <h3 id="h-s2">what do you want to spread next?</h3>
-      <p class="lead">choose a goal. you can make it as specific as you like.</p>
-      <div class="f"><span class="lab" id="lg1">your main goal</span><div class="chips" id="goals1" role="group" aria-labelledby="lg1"></div><p class="err" id="goalErr" hidden>pick one goal to continue (or “other”).</p>
-        <input class="field" id="goalOther" data-k="goalOther" maxlength="50" placeholder="your goal, in a few words" hidden aria-label="your own goal"></div>
-      <div class="f"><span class="lab" id="lg2">a second goal <span class="help">(optional)</span></span><div class="chips" id="goals2" role="group" aria-labelledby="lg2"></div></div>
-      <div class="f" style="gap:14px"><span class="lab" style="font-family:var(--d);font-size:30px;font-weight:900">what would progress look like for you?</span>
-        <div class="f"><label for="q-target">a target number <span class="help">(optional)</span></label>
-          <div class="numrow"><input class="field" id="q-target" data-k="target" data-num="1" inputmode="decimal" placeholder="e.g. 10000">
-          <select class="field" id="q-unit" data-k="unit" aria-label="unit" style="flex:0 1 170px"></select></div>
-          <select class="field" id="q-tcur" data-k="tcur" aria-label="currency" hidden></select>
-          <input class="field" id="q-unitOther" data-k="unitOther" maxlength="24" placeholder="unit, e.g. bookings" hidden aria-label="your own unit">
-          <p class="err" id="err-target" hidden></p></div>
-        <div class="f"><span class="lab" id="ltf">by when <span class="help">(optional)</span></span><div class="chips" id="tf" role="group" aria-labelledby="ltf"></div>
-          <input class="field" id="q-tfOther" data-k="tfOther" maxlength="30" placeholder="e.g. by diwali" hidden aria-label="your own timeframe"></div>
-        <div id="calc" class="calc" hidden aria-live="polite"></div>
-        <div class="f"><label for="q-why">why it matters <span class="help">(optional)</span></label><input class="field" id="q-why" data-k="why" maxlength="90" placeholder="e.g. i want my work to pay for my next lens"></div>
-        <div class="f"><span class="lab" id="lch">the biggest challenge in the way <span class="help">(optional)</span></span><div class="chips" id="chal" role="group" aria-labelledby="lch"></div></div>
-      </div>
-      <button type="button" class="btn line only-m" data-step="1">← back to your 2026</button>
-    </form>
-  </div>
-  <div class="ready" id="readyBox">
-    <h3>ready to see your journey spread?</h3>
-    <button class="btn red" id="spreadBtn">let’s spread it →</button>
-    <button class="more" id="clearAll" type="button">clear my answers</button>
+    </div>
   </div>
 </section>
 
 <style>
-.jarstage{position:fixed;inset:0;z-index:60;background:var(--cream);overflow:hidden;touch-action:none;display:grid;place-items:center}
-.jarstage .fall{position:absolute;left:50%;top:22%;width:min(200px,42vw);margin-left:calc(min(200px,42vw)/-2);transform:translateY(-120vh)}
-.jarstage .fall img{width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;display:block;filter:drop-shadow(0 18px 24px rgba(60,0,10,.3))}
-.jarstage.go .fall{animation:fall 1s cubic-bezier(.55,0,.75,.4) forwards,land .5s .95s ease-out forwards,tip .7s 1.5s cubic-bezier(.5,0,.3,1.4) forwards}
-@keyframes fall{to{transform:translateY(0)}}
-@keyframes land{0%{transform:translateY(0) scale(1.08,.9)}60%{transform:translateY(-22px) scale(.97,1.03)}100%{transform:translateY(0) scale(1)}}
-@keyframes tip{from{transform:translateY(0) rotate(0)}to{transform:translateY(40px) translateX(-18%) rotate(-74deg)}}
-.puddle{position:absolute;left:50%;top:calc(22% + min(200px,42vw)*.95);width:min(420px,90vw);margin-left:calc(min(420px,90vw)/-2.6);transform:scale(0);transform-origin:12% 40%;color:var(--red)}
-.jarstage.go .puddle{animation:pud 1.1s 2s cubic-bezier(.2,.9,.3,1.2) forwards}
-@keyframes pud{to{transform:scale(1)}}
-.flood{position:absolute;left:50%;bottom:-40vmax;width:20vmax;height:20vmax;margin-left:-10vmax;border-radius:50%;background:var(--red);transform:scale(0);transition:transform .9s cubic-bezier(.6,0,.2,1)}
-.jarstage.spread .flood{transform:scale(14)}
-.swipe{position:absolute;left:0;right:0;bottom:max(28px,env(safe-area-inset-bottom));display:grid;justify-items:center;gap:10px;opacity:0;transition:opacity .4s;padding:0 16px;text-align:center}
-.swipe.on{opacity:1}
-.swipe b{font-family:var(--d);font-weight:900;font-size:34px}
-.swipe .arrow{font-size:28px;animation:up 1.2s ease-in-out infinite}
-@keyframes up{50%{transform:translateY(-10px)}}
-.skip{position:absolute;top:14px;right:14px;z-index:2}
-.sound{position:absolute;top:14px;left:14px;z-index:2}
-.rm .fall{transform:none;animation:fade .4s forwards}.rm .puddle{transform:scale(1)}
-@keyframes fade{from{opacity:0}to{opacity:1}}
-</style>
-<div class="jarstage" id="jarStage" hidden role="dialog" aria-modal="true" aria-label="your story is spreading">
-  <button class="pill sound" id="soundBtn" aria-pressed="false">sound: off</button>
-  <button class="pill skip" id="skipAnim">skip animation →</button>
-  <div class="fall"><img class="jar" alt="a jammie jar"></div>
-  <svg class="puddle" viewBox="0 0 420 160" aria-hidden="true"><path fill="currentColor" d="M40 60c30-40 120-50 190-40s160 20 170 60-40 60-120 64-110-14-160-6-100 10-110-22 0-30 30-56z"/><circle cx="380" cy="128" r="12" fill="currentColor"/><circle cx="30" cy="120" r="8" fill="currentColor"/></svg>
-  <div class="flood" aria-hidden="true"></div>
-  <div class="swipe" id="swipeCue"><span class="arrow" aria-hidden="true">↑</span><b>swipe up to spread your story</b><button class="btn red" id="spreadJam">spread the jam</button></div>
-</div>
-
-<style>
-.story{background:var(--red);color:var(--cream);padding:22px 0 10px}
-.story .head{max-width:1100px;margin:0 auto;padding:0 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#game{background:var(--cream);color:var(--choc)}
+.hud{display:flex;align-items:center;gap:10px}
 .dots{display:flex;gap:6px}
-.dots button{width:34px;height:8px;border-radius:9px;border:0;background:rgba(255,244,226,.35);cursor:pointer;padding:0}
-.dots button[aria-current=true]{background:var(--cream)}
-.reel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px max(16px,calc(50% - 230px));scrollbar-width:none;outline:none}
-.reel::-webkit-scrollbar{display:none}
-.sc{flex:0 0 min(460px,88vw);scroll-snap-align:center;aspect-ratio:9/16;max-height:78svh;border-radius:28px;padding:28px 24px;display:flex;flex-direction:column;gap:14px;overflow:hidden;position:relative}
-.sc .k{font-family:var(--m);font-size:13px;opacity:.8}
-.sc h3{font-size:clamp(48px,9vw,74px);line-height:.9}
-.sc .big{font-family:var(--d);font-weight:900;font-size:clamp(40px,8vw,60px);line-height:.95}
-.sc p{margin:0;font-size:18px}
-.sc .foot{margin-top:auto;font-size:13px;opacity:.75}
-.c1{background:var(--choc);color:var(--cream)}.c1 h3 em{color:var(--pink);font-style:normal}
-.c2{background:var(--cream);color:var(--choc)}
-.c3{background:var(--pink);color:var(--choc)}
-.c4{background:var(--cream);color:var(--choc);border:3px solid var(--choc)}
-.c5{background:var(--deep);color:var(--cream)}
-.stat{display:grid;gap:2px;padding:12px 0;border-bottom:2px solid currentColor}
-.stat .v{font-family:var(--d);font-weight:900;font-size:clamp(46px,9vw,64px);line-height:1;color:var(--red)}
-.stat .l{font-weight:600}
-.goalbox{background:var(--choc);color:var(--cream);border-radius:20px;padding:16px}
-.goalbox .t{font-family:var(--m);font-size:12px;color:var(--pink)}
-.why{width:100%;background:rgba(255,255,255,.55);border:2px dashed var(--choc);border-radius:14px;padding:10px 12px;font-size:17px;min-height:48px}
-.storynav{display:flex;justify-content:center;gap:10px;padding:6px 16px 18px;flex-wrap:wrap}
-.drip{position:absolute;right:-20px;bottom:-30px;width:180px;opacity:.9}
+.dots i{width:22px;height:8px;border-radius:9px;background:#ecdcc4;display:block;transition:background .2s}
+.dots i.hit{background:var(--red)}.dots i.miss{background:var(--choc)}.dots i.now{background:var(--pink)}
+.timer{flex:1;height:8px;border-radius:9px;background:#ecdcc4;overflow:hidden}
+.timer b{display:block;height:100%;width:100%;background:var(--red);transform-origin:left}
+.ask{margin:14px 0 4px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ask h2{font-size:34px}
+.ask .m{color:var(--mute)}
+.brand{font-weight:700;font-size:14px;color:var(--mute);margin-bottom:10px}
+.ads{flex:1;display:grid;grid-template-rows:1fr 1fr;gap:12px;min-height:0}
+.ad{position:relative;text-align:left;background:#fff;border:2px solid var(--choc);border-radius:22px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;overflow:hidden;box-shadow:0 6px 0 var(--choc);transition:transform .12s}
+.ad:active{transform:translateY(3px);box-shadow:0 3px 0 var(--choc)}
+.ad .hd{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px}
+.ad .av{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-family:var(--d);font-weight:900;font-size:15px;color:var(--cream);flex:none}
+.ad .sp{font-weight:500;color:var(--mute);font-size:11px}
+.ad .hook{font-weight:700;font-size:clamp(22px,6.6vw,30px);line-height:1.18;letter-spacing:-.01em;flex:1;display:flex;align-items:center}
+.ad .bar{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;border-top:1.5px dashed #e2d3bd;padding-top:8px;color:var(--mute)}
+.ad .bar b{background:var(--choc);color:var(--cream);border-radius:99px;padding:4px 10px;font-size:11px}
+.ad.pick{border-color:var(--red);box-shadow:0 6px 0 var(--red)}
+.ad.dim{opacity:.38}
+.badge{position:absolute;top:10px;right:10px;background:var(--red);color:var(--cream);border-radius:99px;padding:5px 10px;font-weight:700;font-size:11px}
+.why{min-height:46px;margin-top:10px;font-weight:600;font-size:14px;display:flex;gap:8px;align-items:center}
+.why .tag{font-family:var(--d);font-weight:900;font-size:24px;flex:none}
+.why .tag.ok{color:var(--red)}
 </style>
-<section id="storyScreen" hidden aria-labelledby="h-story">
-  <div class="story stripes">
-    <div class="head"><h2 id="h-story" style="font-size:40px">your story, spread.</h2><div class="dots" id="dots" role="tablist" aria-label="story cards"></div></div>
-    <div class="reel" id="reel" tabindex="0" aria-label="your story cards, use left and right arrow keys"></div>
-    <div class="storynav"><button class="btn cream" id="prevCard">← back</button><button class="btn cream" id="nextCard">continue →</button><button class="btn line" id="editAns">edit my answers</button></div>
-  </div>
-
-  <style>
-  .share{max-width:1100px;margin:0 auto;padding:40px 16px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px;align-items:start}
-  @media(max-width:820px){.share{grid-template-columns:minmax(0,1fr)}}
-  .preview{background:var(--choc);border-radius:26px;padding:10px;max-width:380px;width:100%;justify-self:center}
-  .preview img{display:block;width:100%;aspect-ratio:9/16;border-radius:18px;background:#2a1d1a}
-  .acts{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
-  .toggle{display:flex;gap:10px;align-items:center;font-weight:600;min-height:44px}
-  .toggle input{width:22px;height:22px;accent-color:var(--red)}
-  .apps{display:grid;gap:10px}
-  .app{display:flex;align-items:center;gap:14px;min-height:64px;padding:12px 16px;border-radius:18px;border:2px solid var(--choc);background:#fff;cursor:pointer;text-align:left;font-size:18px}
-  .app:hover{background:#fffaf2}
-  .app .dot{width:36px;height:36px;border-radius:11px;flex:none}
-  .app span{display:grid}.app small{font-size:14px;color:var(--mute)}
-  .golink{margin-top:10px}
-  .dialog{position:fixed;inset:0;background:rgba(30,20,18,.55);display:grid;place-items:center;z-index:80;padding:16px}
-  .dialog>div{background:var(--cream);border-radius:24px;padding:24px;max-width:420px;display:grid;gap:14px}
-  </style>
-  <div class="share" id="share" aria-labelledby="h-share">
-    <div class="preview"><img id="shareImg" alt="preview of the story image you will download"></div>
-    <div style="display:grid;gap:16px">
-      <h2 class="h2" id="h-share">take it with you.</h2>
-      <p class="sub" style="margin:0">this is exactly what gets saved: a 1080 × 1920 image for instagram stories.</p>
-      <label class="toggle" id="moneyToggle" hidden><input type="checkbox" id="incMoney"> include my revenue in the image</label>
-      <button class="btn red" id="igStory" style="font-size:19px;min-height:60px" aria-haspopup="dialog">share my story ↗</button>
-      <p class="help" id="igHint" style="margin:-6px 0 0">pick instagram, whatsapp or facebook and we’ll take you there with your story.</p>
-      <div class="acts">
-        <button class="btn line" id="dl">download my story</button>
-        <button class="btn line" id="shareBtn">share</button>
-        <button class="btn line" id="copyCap">copy my caption</button>
-        <button class="btn line" id="again">make another</button>
-      </div>
-      <div class="f"><label for="caption">your caption (edit it if you like)</label><textarea class="field" id="caption" rows="6"></textarea></div>
-      <p class="help" id="shareMsg" aria-live="polite"></p>
-    </div>
-  </div>
-
-  <style>
-  .cue{text-align:center;font-weight:700;color:var(--red);padding:6px 0 26px}
-  .jm{background:var(--choc);color:var(--cream)}
-  .jm .in{max-width:1100px;margin:0 auto;padding:60px 16px;display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:30px;align-items:center}
-  @media(max-width:760px){.jm .in{grid-template-columns:minmax(0,1fr)}}
-  .jm h2{font-size:clamp(48px,8vw,92px)}
-  .jm h2 em{color:var(--pink);font-style:normal}
-  .jm p{font-size:19px;color:rgba(255,244,226,.85);max-width:56ch}
-  .jm .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
-  .jm .jarimg{width:min(260px,60vw)}
-  .soon{font-family:var(--m);font-size:14px;color:var(--pink)}
-  footer{background:var(--red);color:var(--cream);padding:22px 16px;text-align:center;font-size:14px;display:grid;gap:8px;justify-items:center}
-  footer button{background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;min-height:44px}
-  </style>
-  <div class="cue" id="moreCue">there’s more to the story ↓</div>
-  <div class="jm stripes" id="jammie" aria-labelledby="h-jm">
-    <div class="in">
-      <div class="jarwrap"><img class="jarimg jar" alt="a jammie jar"></div>
-      <div>
-        <h2 id="h-jm">you’ve got a story. <em>let’s help it spread.</em></h2>
-        <p>jammie reads a brand’s store, ads and reviews, then brings fresh marketing ideas already drafted.<br>your team chooses what to keep, change and approve.</p>
-        <div class="cta"><button class="btn red" id="waitlist">join jammie’s waitlist →</button><a class="btn line" id="explore" href="https://jammie.ai/">explore jammie</a></div>
-        <p class="soon" id="soon" hidden>waitlist link coming soon.</p>
-      </div>
-    </div>
+<section id="game" class="screen" hidden aria-label="the game">
+  <div class="col">
+    <div class="hud"><div class="dots" id="dots"></div><div class="timer" aria-hidden="true"><b id="bar"></b></div><span class="m" id="rnd">1/5</span></div>
+    <div class="ask"><h2 class="d">which one stops your scroll?</h2></div>
+    <div class="brand" id="brand"></div>
+    <div class="ads" id="ads"></div>
+    <div class="why" id="why" aria-live="polite"></div>
   </div>
 </section>
 
-<footer>
-  <span>jam your 2027 is an experiment made for jammie’s builder challenge. it isn’t an official jammie product.</span>
-  <span>your answers stay in this browser. nothing is published unless you share it. <a id="privacy" hidden>privacy</a></span>
-  <button id="clearFoot" type="button">clear my answers</button>
-</footer>
-
-<div class="dialog" id="confirm" hidden role="alertdialog" aria-modal="true" aria-labelledby="h-confirm"><div><h3 id="h-confirm" style="font-size:34px">start over?</h3><p style="margin:0">this clears your answers from this browser.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn red" id="confirmYes">yes, start over</button><button class="btn line" id="confirmNo">keep my answers</button></div></div></div>
-<div class="dialog" id="appPick" hidden role="dialog" aria-modal="true" aria-labelledby="h-pick"><div style="max-width:440px;width:100%">
-  <h3 id="h-pick" style="font-size:40px">where to?</h3>
-  <div class="apps">
-    <button class="app" data-app="ig"><span class="dot" style="background:linear-gradient(45deg,#f9a825,#e1306c,#833ab4)"></span><span><b>instagram</b><small>add it to your story</small></span></button>
-    <button class="app" data-app="wa"><span class="dot" style="background:#25d366"></span><span><b>whatsapp</b><small>send it to a chat or your status</small></span></button>
-    <button class="app" data-app="fb"><span class="dot" style="background:#1877f2"></span><span><b>facebook</b><small>share it as a story or post</small></span></button>
+<style>
+#result{overflow-y:auto;overflow-x:hidden;display:block}
+#result .col{height:auto;min-height:100%}
+.you{margin-top:6px;height:118px;display:flex;align-items:flex-end;justify-content:space-between}
+.you .m{opacity:.85}
+.title{font-size:96px;white-space:nowrap;margin:2px 0 6px;color:var(--cream)}
+.line{font-weight:700;font-size:18px}
+.line b{color:var(--pink)}
+.rdots{display:flex;gap:6px;margin:12px 0 6px}
+.rdots i{width:34px;height:10px;border-radius:9px;display:block;background:rgba(255,244,226,.3)}
+.rdots i.hit{background:var(--cream)}
+.flavor{font-style:italic;font-weight:500;opacity:.92}
+.resjar{width:128px;margin-right:-10px}
+#jarCanvas2{width:128px}
+.resjar .jarFallback{width:92px;margin:0 16px 8px 0}
+.namebox{margin-top:16px;display:flex;align-items:center;gap:8px;background:rgba(255,244,226,.14);border-radius:14px;padding:6px 6px 6px 14px}
+.namebox label{font-weight:700;font-size:13px;white-space:nowrap}
+.namebox input{flex:1;background:var(--cream);color:var(--choc);border:0;border-radius:10px;padding:11px 12px;font-size:16px;font-weight:600}
+.share{margin-top:12px}
+.more{display:block;margin:2px auto 0;color:var(--cream)}
+.jcard{margin-top:18px;background:var(--cream);color:var(--choc);border-radius:24px;padding:18px;display:grid;gap:10px;position:relative;overflow:hidden}
+.jcard h3{font-size:40px}
+.jcard h3 em{font-style:normal;color:var(--red)}
+.jcard p{font-size:15px}
+.jcard .cta{background:var(--red);box-shadow:0 8px 0 -2px rgba(142,17,31,.5);font-size:17px;min-height:56px}
+.again{display:block;margin:8px auto 0;color:var(--cream)}
+.foot{opacity:.75;font-size:12px;text-align:center;margin-top:8px}
+</style>
+<section id="result" class="screen stripes grain" hidden aria-labelledby="h-res">
+  <div class="col" style="position:relative">
+    <div class="top"><span class="word">stop the scroll</span><span class="pill dark">made with jammie</span></div>
+    <div class="you"><span class="m">you are a</span><div class="resjar"><canvas id="jarCanvas2" aria-hidden="true"></canvas><img class="jarFallback" src="assets/jammie-jar.svg" alt="" hidden></div></div>
+    <h2 class="title d" id="h-res"></h2>
+    <p class="line" id="rline"></p>
+    <div class="rdots" id="rdots"></div>
+    <p class="flavor" id="flavor"></p>
+    <div class="namebox"><label for="name">put your name on it</label><input id="name" maxlength="18" autocomplete="given-name" placeholder="your name"></div>
+    <button class="cta share" id="shareBtn">share &amp; challenge friends <span class="arr" aria-hidden="true">↗</span></button>
+    <button class="link more" id="moreBtn">more ways to share</button>
+    <div class="jcard">
+      <span class="m" style="color:var(--red)">you just judged 5 ads. jammie writes them.</span>
+      <h3 class="d">fresh scroll-stoppers for your brand, <em>every morning.</em></h3>
+      <p>jammie reads your store, ads and reviews, then drafts new ads, posts and emails. your team picks what ships.</p>
+      <a class="cta" id="waitlist" href="#" target="_blank" rel="noopener">join jammie’s waitlist <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+    <button class="link again" id="again">play again</button>
+    <p class="foot">an experiment made for jammie’s builder challenge · not an official jammie product</p>
   </div>
-  <button class="btn line" id="pickClose">cancel</button>
+</section>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(30,20,18,.5)}
+.sheet .in{width:100%;max-width:480px;background:var(--cream);color:var(--choc);border-radius:26px 26px 0 0;padding:20px 20px max(22px,env(safe-area-inset-bottom));display:grid;gap:10px}
+.sheet h3{font-size:40px}
+.opt{display:flex;align-items:center;gap:14px;min-height:58px;padding:10px 14px;border:2px solid var(--choc);border-radius:16px;background:#fff;text-align:left;font-weight:700;font-size:16px;text-decoration:none}
+.opt .sq{width:34px;height:34px;border-radius:10px;flex:none;display:grid;place-items:center;color:#fff;font-family:var(--d);font-weight:900;font-size:18px}
+.opt small{display:block;font-weight:500;color:var(--mute);font-size:12px}
+.close{justify-self:center;font-weight:700;padding:10px 20px;min-height:44px}
+.preview{width:46%;justify-self:center;border-radius:12px;box-shadow:0 8px 24px rgba(30,20,18,.25)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,200px);background:var(--choc);color:var(--cream);padding:12px 18px;border-radius:99px;font-weight:700;z-index:60;transition:transform .3s;max-width:90vw;text-align:center}
+.toast.on{transform:translate(-50%,0)}
+</style>
+<div class="sheet" id="jSheet" hidden role="dialog" aria-modal="true" aria-labelledby="h-j"><div class="in">
+  <h3 class="d" id="h-j">what’s jammie?</h3>
+  <p>jammie reads a brand’s store, ads and reviews, then brings fresh ads, posts and emails, already drafted, every morning. your team approves what ships. nothing goes out without your yes.</p>
+  <a class="opt" id="waitlist2" href="#" target="_blank" rel="noopener"><span class="sq" style="background:var(--red)">j</span><span>join jammie’s waitlist<small>for growing D2C brands and their marketing teams</small></span></a>
+  <p class="m" style="color:var(--mute)">stop the scroll is an experiment made for jammie’s builder challenge.</p>
+  <button class="close" data-close>close</button>
+</div></div>
+<div class="sheet" id="sSheet" hidden role="dialog" aria-modal="true" aria-labelledby="h-s"><div class="in">
+  <h3 class="d" id="h-s">challenge your people</h3>
+  <img class="preview" id="preview" alt="your result card">
+  <button class="opt" data-share="ig"><span class="sq" style="background:linear-gradient(45deg,#f9a825,#e1306c,#833ab4)">ig</span><span>instagram story<small>saves the card, opens instagram</small></span></button>
+  <button class="opt" data-share="li"><span class="sq" style="background:#0a66c2">in</span><span>linkedin post<small>caption copied, card saved</small></span></button>
+  <button class="opt" data-share="wa"><span class="sq" style="background:#25d366">wa</span><span>whatsapp<small>send the challenge link</small></span></button>
+  <button class="opt" data-share="copy"><span class="sq" style="background:var(--choc)">↗</span><span>copy challenge link<small id="linkPrev"></small></span></button>
+  <button class="close" data-close>close</button>
 </div></div>
 <div class="toast" id="toast" role="status"></div>
-<canvas id="cv" width="1080" height="1920" hidden></canvas>
+<canvas id="card" width="1080" height="1350" hidden></canvas>
 
-<script src="app.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script type="module" src="app.js"></script>
 </body>
 </html>
