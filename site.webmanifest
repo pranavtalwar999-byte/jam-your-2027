@@ -1,0 +1,13 @@
+{
+  "name": "Jam your 2026",
+  "short_name": "Jam 2026",
+  "description": "Five taps about your year. Get your 2026 as a sandwich and as a meme.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fff5e6",
+  "theme_color": "#d7192f",
+  "icons": [
+    { "src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "assets/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

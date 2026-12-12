@@ -10,6 +10,10 @@ const G = window.gsap;
 if (G && window.SplitText) G.registerPlugin(window.SplitText);
 const MOTION = !!G && !RM;
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+/* copy style: sentence case on screen, proper nouns spelled properly, brand "jammie" kept lowercase as jammie writes it */
+const PROPER = [["ravi kishan", "Ravi Kishan"], ["krrish", "Krrish"], ["google india", "Google India"], ["iphone", "iPhone"], ["elvis presley", "Elvis Presley"], ["elvis", "Elvis"], ["japanese", "Japanese"], ["october", "October"], ["mumbai", "Mumbai"], ["gujarati", "Gujarati"], ["maggi", "Maggi"], ["shopify", "Shopify"], ["meta", "Meta"], ["google", "Google"], ["klaviyo", "Klaviyo"], ["slack", "Slack"], ["linkedin", "LinkedIn"], ["instagram", "Instagram"], ["whatsapp", "WhatsApp"], ["pb&j", "PB&J"], ["pb,", "PB,"], ["q3", "Q3"], ["dm", "DM"], ["ai", "AI"], ["i", "I"], ["i’m", "I’m"], ["i’ll", "I’ll"]];
+const proper = t => PROPER.reduce((a, [k, v]) => a.replace(new RegExp(`(^|[^\\p{L}])${k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?=$|[^\\p{L}])`, "giu"), (m, pre) => pre + v), String(t ?? ""));
+const sc = t => proper(t).replace(/(^|[.?!…]\s+)([“"‘*(]*)(\p{Ll})/gu, (m, a, q, c) => a + q + c.toUpperCase()).replace(/^Jammie\b/, "jammie").replace(/([.?!]\s+)Jammie\b/g, "$1jammie");
 const clean = v => String(v || "").replace(/\s+/g, " ").trim().slice(0, 22);
 const MOODS = ["happy", "chill", "oops", "crazy", "sad"];
 const MOOD_LABEL = { happy: "happy moments", chill: "chill moments", oops: "oops moments", crazy: "crazy moments", sad: "sad moments" };
@@ -111,7 +115,7 @@ if (challenger && !(SANDWICH[challenger.s] && MEMES[challenger.m] && typeof chal
 if (challenger) {
   const nb = clean(challenger.n) || "a friend";
   $("#chal").hidden = false;
-  $("#chalTxt").innerHTML = `<b>${esc(nb)}</b>’s 2026 was a ${esc(SANDWICH[challenger.s].n)} and ${esc(MEMES[challenger.m].n)}. what was yours?`;
+  $("#chalTxt").innerHTML = `<b>${esc(nb)}</b>’s 2026 was ${esc(proper(SANDWICH[challenger.s].n))} and ${esc(proper(MEMES[challenger.m].n))}. What was yours?`;
 }
 
 /* ---------- the 3D jar ---------- */
@@ -137,8 +141,8 @@ function enter(el) {
   if (!MOTION) return;
   const h = el.querySelector(".hd");
   if (h && window.SplitText) G.from(split(h).words, { yPercent: 110, duration: .55, stagger: .03, ease: "expo.out" });
-  G.fromTo(el, { y: 26, opacity: 0, rotate: .6 }, { y: 0, opacity: 1, rotate: 0, duration: .45, ease: "expo.out" });
-  G.from(el.querySelectorAll(".chip"), { y: 18, opacity: 0, duration: .35, stagger: .04, ease: "back.out(2)", delay: .08 });
+  G.fromTo(el, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: .45, ease: "expo.out" });
+  G.from(el.querySelectorAll(".chip, .grp"), { y: 12, opacity: 0, duration: .4, stagger: .04, ease: "expo.out", delay: .08 });
 }
 function leave(el, dir = -1) {
   return new Promise(res => {
@@ -148,16 +152,16 @@ function leave(el, dir = -1) {
 }
 
 /* ---------- the flow: every answer is a scoop of jam ---------- */
-const KIND = ["your best bit", "the low point", "a first", "the lesson", "next time"];
+const KIND = ["Your best bit", "The low point", "A first", "The lesson", "Next time"];
 const CHECK = '<svg aria-hidden="true" class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
 let who = "", named = false, step = 0, picks = [], t0 = 0, busy = false;
 function renderQ() {
   const q = Q[step];
-  $("#qn").textContent = String(step + 1).padStart(2, "0");
+  $("#qn").textContent = String(step + 1).padStart(2, "0"); $("#pq").setAttribute("aria-label", `Question ${step + 1} of ${Q.length}`);
   $("#qkind").textContent = KIND[step] || "";
-  unsplit($("#qtitle")); $("#qtitle").textContent = q.t;
+  unsplit($("#qtitle")); $("#qtitle").textContent = sc(q.t);
   $("#chips").classList.remove("locked");
-  $("#chips").innerHTML = q.o.map((x, i) => `<button class="chip" data-i="${i}"><span class="k">${"abcd"[i]}</span><span>${esc(x.l)}</span>${CHECK}</button>`).join("");
+  $("#chips").innerHTML = q.o.map((x, i) => `<button class="chip" data-i="${i}"><span class="k" aria-hidden="true">${"abcd"[i]}</span><span>${esc(sc(x.l))}</span>${CHECK}</button>`).join("");
   $("#jamfill").style.width = (step / Q.length * 100) + "%";
 }
 function qIn() {
@@ -165,7 +169,7 @@ function qIn() {
   const tl = G.timeline({ defaults: { ease: "expo.out" } });
   tl.fromTo("#qbody", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .45 }, 0);
   if (window.SplitText) tl.from(split($("#qtitle")).words, { yPercent: 110, duration: .55, stagger: .035 }, 0);
-  tl.from("#chips .chip", { y: 16, opacity: 0, duration: .45, stagger: .05, ease: "back.out(1.6)" }, .08);
+  tl.from("#chips .chip", { y: 12, opacity: 0, duration: .45, stagger: .045, ease: "expo.out" }, .08);
   return tl;
 }
 function qOut() { return MOTION ? G.to("#qbody", { opacity: 0, y: -12, duration: .22, ease: "power2.in" }) : Promise.resolve(); }
@@ -227,7 +231,7 @@ async function reveal() {
   const sk = (mix.sc[b] >= mix.sc[a] * 0.5 && mix.sc[b] > 0) ? pairKey(a, b) : a;
   const pool = POOLS[a], mk = pool[Math.floor(Math.random() * pool.length)];
   const tq = Q.findIndex(q => q.tip), ti = Q[tq].o.indexOf(picks[tq]);
-  R = { who, sTitle: named ? `${who}’s sandwich` : "my sandwich", mix, sk, S: SANDWICH[sk], mk, M: MEMES[mk], tip: GROUPS[grp].tips[ti] || "", batch: String(hash(who + sk) % 9000 + 1000), secs: (performance.now() - t0) / 1000 };
+  R = { who, sTitle: named ? `${who}’s sandwich` : "My sandwich", mix, sk, S: SANDWICH[sk], mk, M: MEMES[mk], tip: GROUPS[grp].tips[ti] || "", made: new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }), secs: (performance.now() - t0) / 1000 };
   track("result", { s: sk, m: mk, g: grp });
   jar && (jar.fill(1), jar.open(false), jar.speed(2.4));
   if (MOTION) await G.to("#pq", { opacity: 0, y: -16, duration: .3 }); $("#pq").hidden = true; G && G.set("#pq", { clearProps: "all" });
@@ -236,41 +240,40 @@ async function reveal() {
   const w = $("#wipe");
   if (MOTION) { await new Promise(r => setTimeout(r, 800)); jar && jar.pop(); await G.to(w, { opacity: 1, duration: .28, ease: "power2.in" }); }
   $("#result").hidden = false; document.body.classList.add("lock"); $("#result").scrollTop = 0;
-  setTab(0, true); $("#deck").scrollLeft = 0;
+  setTab(0, true); $("#deck").scrollLeft = 0; requestAnimationFrame(() => window.__dockCheck && window.__dockCheck());
   jar && jar.speed(.45);
   if (!R.marked) { R.marked = true; mark([["#r-h em", { type: "underline", color: "#ffcf3f", strokeWidth: 3.5, padding: 2 }], [".jcard h3 em", { type: "highlight", color: "rgba(255,207,63,.45)", padding: 2 }]], 1500); }
   if (MOTION) {
     G.to(w, { opacity: 0, duration: .55, ease: "power2.out", delay: .05 });
     const tl = G.timeline({ defaults: { ease: "expo.out" } });
-    tl.from(".labelcard", { y: 140, rotate: i => i ? 8 : -9, scale: .86, opacity: 0, duration: .95, stagger: .12 }, 0)
+    tl.from(".labelcard", { y: 90, scale: .96, opacity: 0, duration: .9, stagger: .1 }, 0)
       .from(".lc-top, .lc-foot", { opacity: 0, duration: .4 }, .3);
     if (window.SplitText) tl.from(split($("#lcBrand")).words, { yPercent: 110, duration: .6, stagger: .04 }, .35);
-    tl.from("#lcType", { scale: 2.4, rotate: -18, opacity: 0, duration: .35, ease: "power4.in" }, .75)
-      .to("#cardS", { x: 6, duration: .05, yoyo: true, repeat: 3 }, 1.1)
+    tl.from("#lcType", { scale: 1.5, opacity: 0, duration: .32, ease: "power3.in" }, .75)
       .from("#facts .fbar b", { scaleX: 0, duration: .8, stagger: .07 }, .85)
       .from("#sandMini", { y: 20, opacity: 0, duration: .6 }, .5)
       .from(".lc-draft, .lc-flex", { y: 14, opacity: 0, stagger: .1, duration: .5 }, 1.05)
       .from(".tabs, .swipehint", { y: -10, opacity: 0, duration: .5 }, .6)
-      .from(".r-side > *", { y: 22, opacity: 0, stagger: .07, duration: .6 }, .55);
+      .from(".r-side > *", { y: 16, opacity: 0, stagger: .06, duration: .6 }, .55);
   }
 }
 const MOOD_SHOW = ["happy", "chill", "oops", "crazy", "sad"];
 function fillLabels() {
-  $("#lcBatch").textContent = `no. ${R.batch}`;
+  $("#lcBatch").textContent = `made ${R.made}`;
   unsplit($("#lcBrand")); $("#lcBrand").textContent = R.sTitle;
-  $("#lcFlav").textContent = R.S.n;
-  $("#lcType").textContent = R.S.w >= 8 ? `certified weird · ${R.S.w}/10` : R.S.w >= 5 ? `weird but works · ${R.S.w}/10` : `a classic · ${R.S.w}/10`;
-  $("#lcFlex").textContent = "“" + R.S.v + "” " + R.S.f;
-  $("#facts").innerHTML = MOOD_SHOW.map(m => `<div class="fact"><span><i class="mood" style="background:${MOOD_COL[m]}"></i>${MOOD_LABEL[m]}</span><span class="v">${R.mix.pct[m]}%</span><span class="fbar"><b style="--w:${R.mix.pct[m]}%;background:${MOOD_COL[m] === "#ffcf3f" ? "#e6b400" : MOOD_COL[m]}"></b></span></div>`).join("");
-  $("#lcTip").textContent = R.tip;
+  $("#lcFlav").textContent = proper(R.S.n);
+  $("#lcType").textContent = R.S.w >= 8 ? `Certified weird · ${R.S.w}/10` : R.S.w >= 5 ? `Weird but works · ${R.S.w}/10` : `A classic · ${R.S.w}/10`;
+  $("#lcFlex").textContent = "“" + sc(R.S.v) + "” " + sc(R.S.f);
+  $("#facts").innerHTML = MOOD_SHOW.map(m => `<div class="fact"><span><i class="mood" style="background:${MOOD_COL[m]}"></i>${sc(MOOD_LABEL[m])}</span><span class="v">${R.mix.pct[m]}%</span><span class="fbar"><b style="--w:${R.mix.pct[m]}%;background:${MOOD_COL[m] === "#ffcf3f" ? "#e6b400" : MOOD_COL[m]}"></b></span></div>`).join("");
+  $("#lcTip").textContent = sc(R.tip);
   $$(".lcUrl").forEach(e => e.textContent = CFG.APP_URL.replace(/^https?:\/\//, ""));
-  $("#lcMemeFor").innerHTML = `if <b>${esc(R.who)}</b> was a meme`;
-  $("#lcMeme").textContent = R.M.n;
-  $("#lcSrc").textContent = R.M.r;
+  $("#lcMemeFor").innerHTML = `If <b>${esc(R.who)}</b> was a meme`;
+  $("#lcMeme").textContent = sc(R.M.n);
+  $("#lcSrc").textContent = sc(R.M.r);
   const [a, b] = R.mix.order;
-  $("#lcWhy").textContent = `why you got it: your year was ${R.mix.pct[a]}% ${a}${R.mix.pct[b] ? ` + ${R.mix.pct[b]}% ${b}` : ""}.`;
+  $("#lcWhy").textContent = `Why you got it: your year was ${R.mix.pct[a]}% ${a}${R.mix.pct[b] ? ` + ${R.mix.pct[b]}% ${b}` : ""}.`;
   $("#memeMini").setAttribute("aria-label", `meme: ${R.M.top(R.who)} / ${R.M.bot(R.who)}`);
-  $("#rKick").textContent = challenger ? `${clean(challenger.n)} got ${SANDWICH[challenger.s].n}. you got…` : "your 2026, jarred";
+  $("#rKick").textContent = challenger ? `${clean(challenger.n)} got ${proper(SANDWICH[challenger.s].n)}. You got…` : "Your 2026, jarred";
   // mini art on the labels
   fontsReady().then(() => {
     const sm = $("#sandMini"), sg = sm.getContext("2d"); sg.clearRect(0, 0, sm.width, sm.height);
@@ -308,7 +311,7 @@ function frame(g, n, title) {
   g.strokeStyle = "#1e1412"; g.lineWidth = 6; rr(g, x0, y0, cw, ch, 30); g.fill(); g.stroke();
   g.save(); rr(g, x0, y0, cw, ch, 30); g.clip();
   g.fillStyle = "#d7192f"; g.fillRect(x0, y0, cw, 72); g.fillStyle = "#1e1412"; g.fillRect(x0, y0 + 72, cw, 6);
-  g.fillStyle = "#fff4e2"; g.font = `600 24px ${MF}`; g.textBaseline = "middle"; g.fillText(`BET CARD ${n}`, x0 + 28, y0 + 37);
+  g.fillStyle = "#fff4e2"; g.font = `600 24px ${MF}`; g.textBaseline = "middle"; g.fillText(`BET CARD ${n}`, x0 + 28, y0 + 38);
   g.textAlign = "right"; g.fillText(title.toUpperCase(), x0 + cw - 28, y0 + 37); g.textAlign = "left";
   g.fillStyle = "#ecd9b8"; g.fillRect(x0, y0 + ch - 64, cw, 64); g.fillStyle = "#1e1412"; g.fillRect(x0, y0 + ch - 70, cw, 6);
   g.font = `600 22px ${MF}`; g.fillText("JAM YOUR 2026 · MADE WITH JAMMIE", x0 + 28, y0 + ch - 32);
@@ -416,7 +419,7 @@ async function drawSandwichCard() {
   let y = F.y0 + 140; g.fillStyle = "#1e1412";
   g.font = `600 28px ${MF}`; g.fillText(`${R.sTitle.toUpperCase()} · 2026 TASTED LIKE`, F.L, y);
   y += 20;
-  const name = R.S.n; let fs = 96; g.font = `600 ${fs}px ${DF}`; let lines = wrap(g, name, F.inner);
+  const name = sc(R.S.n); let fs = 96; g.font = `600 ${fs}px ${DF}`; let lines = wrap(g, name, F.inner);
   while ((lines.length > 2 || lines.some(l => g.measureText(l).width > F.inner)) && fs > 60) { fs -= 6; g.font = `600 ${fs}px ${DF}`; lines = wrap(g, name, F.inner); }
   g.fillStyle = "#d7192f"; lines.forEach(l => { y += fs * .86; g.fillText(l, F.L, y); });
   // the sandwich, with each layer tagged with the mood it stands for
@@ -433,17 +436,17 @@ async function drawSandwichCard() {
   tags.forEach((t, i) => { t.ty = tags.length > 1 ? mid - span / 2 + i * gap : t.y; });
   tags.forEach(t => {
     g.strokeStyle = "#1e1412"; g.lineWidth = 3; g.beginPath(); g.moveTo(cx + bw / 2 - 40, t.y); g.lineTo(tx - 22, t.y); g.lineTo(tx - 8, t.ty); g.stroke();
-    g.fillStyle = "#1e1412"; g.font = `700 28px ${BF}`; g.fillText(ING[t.k].n, tx, t.ty - 2);
+    g.fillStyle = "#1e1412"; g.font = `700 28px ${BF}`; g.fillText(sc(ING[t.k].n), tx, t.ty - 2);
     g.fillStyle = t.m === "happy" ? "#b38600" : MOOD_COL[t.m]; g.font = `600 20px ${MF}`; g.fillText(`= ${MOOD_LABEL[t.m]}`, tx, t.ty + 24);
   });
   y = y + 50 + AREA + 40;
   // weird-o-meter
-  g.fillStyle = "#1e1412"; g.font = `600 40px ${DF}`; g.font = `600 38px ${DF}`; g.fillText("weird-o-meter", F.L, y);
-  const mx = F.L + g.measureText("weird-o-meter").width + 30, mw = F.inner - (mx - F.L);
+  g.fillStyle = "#1e1412"; g.font = `600 40px ${DF}`; g.font = `600 38px ${DF}`; g.fillText("Weird-o-meter", F.L, y);
+  const mx = F.L + g.measureText("Weird-o-meter").width + 30, mw = F.inner - (mx - F.L);
   for (let i = 0; i < 10; i++) { g.fillStyle = i < R.S.w ? (i < 4 ? "#5fbf9f" : i < 7 ? "#ff8a3d" : "#d7192f") : "#ead9bf"; rr(g, mx + i * mw / 10, y - 32, mw / 10 - 8, 34, 8); g.fill(); g.strokeStyle = "#1e1412"; g.lineWidth = 3; g.stroke(); }
   g.fillStyle = "#1e1412"; g.font = `600 24px ${MF}`; g.textAlign = "right"; g.fillText(`${R.S.w}/10`, F.L + F.inner, y + 36); g.textAlign = "left";
-  y += 58; g.font = `700 36px ${BF}`; g.fillText(R.S.v, F.L, y);
-  y += 40; g.font = `italic 500 27px ${DF}`; g.fillStyle = "#5a4638"; wrap(g, R.S.f, F.inner).slice(0, 2).forEach(l => { g.fillText(l, F.L, y); y += 34; });
+  y += 58; g.font = `700 36px ${BF}`; g.fillText(sc(R.S.v), F.L, y);
+  y += 40; g.font = `italic 500 27px ${DF}`; g.fillStyle = "#5a4638"; wrap(g, sc(R.S.f), F.inner).slice(0, 2).forEach(l => { g.fillText(l, F.L, y); y += 34; });
   // mood mix
   y += 16; g.fillStyle = "#1e1412"; g.font = `600 20px ${MF}`; g.fillText("YOUR 2026, BY MOOD", F.L, y); y += 16;
   let bx = F.L; const barW = F.inner;
@@ -451,6 +454,13 @@ async function drawSandwichCard() {
   g.strokeStyle = "#1e1412"; g.lineWidth = 4; g.strokeRect(F.L, y, barW, 34);
   y += 64; g.font = `600 21px ${MF}`; let kx = F.L;
   R.mix.order.filter(m => R.mix.pct[m] > 0).forEach(m => { const t = `${R.mix.pct[m]}% ${m}`; g.fillStyle = MOOD_COL[m]; g.fillRect(kx, y - 16, 16, 16); g.fillStyle = "#1e1412"; g.fillText(t, kx + 24, y); kx += g.measureText(t).width + 54; });
+  // jammie's tip, in the space left at the bottom of the label
+  if (R.tip) { const boxY = y + 30, boxH = F.y0 + F.ch - 100 - boxY; if (boxH > 90) {
+    g.fillStyle = "#ffffff"; rr(g, F.L, boxY, F.inner, boxH, 18); g.fill(); g.setLineDash([10, 8]); g.strokeStyle = "#1e1412"; g.lineWidth = 2.5; g.stroke(); g.setLineDash([]);
+    g.fillStyle = "#d7192f"; g.font = `600 20px ${MF}`; g.fillText("JAMMIE’S TIP FOR 2027", F.L + 26, boxY + 42);
+    g.fillStyle = "#1e1412"; let fz = 30; g.font = `700 ${fz}px ${BF}`; let tl = wrap(g, sc(R.tip), F.inner - 52);
+    while (tl.length * fz * 1.25 > boxH - 70 && fz > 20) { fz -= 2; g.font = `700 ${fz}px ${BF}`; tl = wrap(g, sc(R.tip), F.inner - 52); }
+    tl.forEach((l, i) => g.fillText(l, F.L + 26, boxY + 84 + i * fz * 1.25)); } }
   g.restore();
   await toImg(cv, "A");
 }
@@ -487,7 +497,34 @@ function jarGuy(g, cx, cy, s, o = {}) {
   if (o.sweat) { g.fillStyle = "#6bb7ff"; g.beginPath(); g.ellipse(x + w + 4 * s, y + 50 * s, 7 * s, 11 * s, 0, 0, 7); g.fill(); }
   g.restore();
 }
-function emoji(g, t, x, y, size, rot = 0) { g.save(); g.translate(x, y); g.rotate(rot); g.font = `${size}px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(t, 0, 0); g.restore(); }
+/* card art icons: Lucide (github.com/lucide-icons/lucide, ISC), drawn as vector paths so every phone renders the same picture */
+const ICON = {"leaf": ["M11 20a10 10 0 0 0 10-10 25.9 25.9 0 0 0-1.04-7.281 1 1 0 0 0-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0 0 11 20", "M2 21a5 5 0 0 1 2.911-4.544C7.613 15.212 8.351 15.24 11 13"], "smartphone": ["M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-16a2 2 0 0 1 2 -2Z", "M12 18h.01"], "banknote": ["M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-16a2 2 0 0 1 -2 -2v-8a2 2 0 0 1 2 -2Z", "M10 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z", "M6 12h.01M18 12h.01"], "trophy": ["M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2", "M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2", "M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3", "M4 22h16", "M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z", "M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3"], "sparkle": ["M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"], "music": ["M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19", "M15 16a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z", "M3 19a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z"], "music-2": ["m19 6-5.2-3.9a.5.5 0 0 0-.8.4V18", "M5 18a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z"], "mic": ["M12 19v3", "M19 10v2a7 7 0 0 1-14 0v-2", "M12 2h0a3 3 0 0 1 3 3v7a3 3 0 0 1 -3 3h0a3 3 0 0 1 -3 -3v-7a3 3 0 0 1 3 -3Z"], "coffee": ["M10 2v2", "M14 2v2", "M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1", "M6 2v2"], "sofa": ["M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3", "M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z", "M4 18v2", "M20 18v2", "M12 4v9"], "alarm-clock": ["M4 13a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z", "M12 9v4l2 2", "M5 3 2 6", "m22 6-3-3", "M6.38 18.7 4 21", "M17.64 18.67 20 21"]};
+const ICON_OF = { "🍂": "leaf", "📱": "smartphone", "💸": "banknote", "🏆": "trophy", "✨": "sparkle", "🎵": "music", "🎶": "music-2", "🎤": "mic", "☕": "coffee", "🛋️": "sofa", "⏰": "alarm-clock" };
+function icon(g, name, x, y, size, rot = 0, o = {}) {
+  const ds = ICON[name]; if (!ds) return;
+  const sticker = size >= 100, s = (sticker ? size * .52 : size) / 24;
+  g.save(); g.translate(x, y); g.rotate(rot);
+  if (sticker) { g.fillStyle = "#fff4e2"; g.strokeStyle = "#1e1412"; g.lineWidth = 5; g.beginPath(); g.arc(0, 0, size * .5, 0, 7); g.fill(); g.stroke(); }
+  g.scale(s, s); g.translate(-12, -12);
+  g.lineCap = "round"; g.lineJoin = "round"; g.lineWidth = sticker ? 2 : 2.2; g.strokeStyle = o.ink || (sticker ? "#1e1412" : "rgba(255,244,226,.9)");
+  ds.forEach(d => { const P = new Path2D(d); if (o.fill) { g.fillStyle = o.fill; g.fill(P); } g.stroke(P); });
+  g.restore();
+}
+function sax(g, x, y, s, rot) { // a simple drawn saxophone (no icon for it in Lucide)
+  g.save(); g.translate(x, y); g.rotate(rot); g.scale(s, s); g.lineCap = "round"; g.lineJoin = "round";
+  const body = new Path2D("M-10 -70 L-10 20 Q-10 60 25 60 Q55 60 55 25 L55 5");
+  g.strokeStyle = "#1e1412"; g.lineWidth = 30; g.stroke(body); g.strokeStyle = "#e9b949"; g.lineWidth = 22; g.stroke(body);
+  g.fillStyle = "#e9b949"; g.strokeStyle = "#1e1412"; g.lineWidth = 5; g.beginPath(); g.ellipse(55, -2, 26, 10, 0, 0, 7); g.fill(); g.stroke();
+  g.beginPath(); g.moveTo(-10, -70); g.lineTo(-30, -92); g.stroke();
+  g.fillStyle = "#fff4e2"; [-50, -28, -6, 16].forEach(k => { g.beginPath(); g.arc(-10, k, 5, 0, 7); g.fill(); g.stroke(); });
+  g.restore();
+}
+function emoji(g, t, x, y, size, rot = 0) {
+  if (size < 100) y = 190 + (y % 380); // keep small decorations clear of the top and bottom captions
+  if (t === "🎷") return sax(g, x, y, size / 150, rot);
+  const n = ICON_OF[t]; if (n) return icon(g, n, x, y, size, rot, t === "🍂" ? { ink: "#7a3410", fill: "rgba(226,120,40,.55)" } : t === "💸" ? { ink: "#e9ffe6", fill: "rgba(120,200,120,.35)" } : {});
+}
+function emojiOld(g, t, x, y, size, rot = 0) { g.save(); g.translate(x, y); g.rotate(rot); g.font = `${size}px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(t, 0, 0); g.restore(); }
 function scene(g, k, S) {
   const C = S / 2, sky = (a, b) => { const gr = g.createLinearGradient(0, 0, 0, S); gr.addColorStop(0, a); gr.addColorStop(1, b); g.fillStyle = gr; g.fillRect(0, 0, S, S); };
   const flat = c => { g.fillStyle = c; g.fillRect(0, 0, S, S); };
@@ -568,11 +605,11 @@ async function drawMemeCard() {
   memeText(g, R.M.bot(R.who), S / 2, S - 34, S - 60, 78, false);
   g.restore(); g.strokeStyle = "#1e1412"; g.lineWidth = 6; rr(g, px, py, S, S, 18); g.stroke();
   y = py + S + 76;
-  g.fillStyle = "#d7192f"; const fs = fit(g, R.M.n, 600, DF, 70, F.inner); g.fillText(R.M.n, F.L, y);
+  g.fillStyle = "#d7192f"; const mn = sc(R.M.n), fs = fit(g, mn, 600, DF, 70, F.inner); g.fillText(mn, F.L, y);
   y += 52; g.font = `600 22px ${MF}`; const tag = R.M.r.toUpperCase(); const tw = g.measureText(tag).width + 28;
   g.fillStyle = "#ffcf3f"; rr(g, F.L, y - 30, tw, 42, 10); g.fill(); g.strokeStyle = "#1e1412"; g.lineWidth = 3; g.stroke(); g.fillStyle = "#1e1412"; g.fillText(tag, F.L + 14, y - 2);
   y += 58; g.font = `400 27px ${BF}`; const [a, b] = R.mix.order;
-  g.fillText(`why you got it: your year was ${R.mix.pct[a]}% ${a}${R.mix.pct[b] ? ` + ${R.mix.pct[b]}% ${b}` : ""}.`, F.L, y);
+  g.fillText(`Why you got it: your year was ${R.mix.pct[a]}% ${a}${R.mix.pct[b] ? ` + ${R.mix.pct[b]}% ${b}` : ""}.`, F.L, y);
   g.restore();
   await toImg(cv, "B");
 }
@@ -586,7 +623,7 @@ async function toImg(cv, k) {
 
 /* ---------- share: one button; everything else in a sheet ---------- */
 const challengeLink = () => `${CFG.APP_URL}/?c=${b64.enc({ n: R.who, s: R.sk, m: R.mk })}`;
-const caption = () => `${R.who}’s 2026 was a ${R.S.n} (weird-o-meter ${R.S.w}/10) and basically ${R.M.n}. what was yours? 6 taps → ${challengeLink()}  (made with @jammie)`;
+const caption = () => `${named ? R.who + "’s" : "My"} 2026 was ${proper(R.S.n)} (weird-o-meter ${R.S.w}/10) and basically ${proper(R.M.n)}. What was yours? 5 taps: ${challengeLink()} · made with jammie`;
 function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("on"), 2800); }
 const both = () => [files.A, files.B].filter(Boolean);
 function canShare(f) { try { return !!(f.length && navigator.canShare && navigator.canShare({ files: f })); } catch (_) { return false; } }
@@ -594,7 +631,7 @@ $("#shareBtn").addEventListener("click", async () => {
   track("share_tap");
   const f = both();
   if (canShare(f)) {
-    try { await navigator.share({ files: f, text: caption() }); track("share_done", { via: "native" }); toast("posted? now watch them try."); }
+    try { await navigator.share({ files: f, text: caption() }); track("share_done", { via: "native" }); toast("Posted. Now watch them try."); }
     catch (e) { if (e && e.name !== "AbortError") openSheet("#sSheet"); }
     return;
   }
@@ -602,42 +639,60 @@ $("#shareBtn").addEventListener("click", async () => {
 });
 $("#moreBtn").addEventListener("click", () => { track("share_more"); openSheet("#sSheet"); });
 async function saveAll() { for (const f of both()) { const a = document.createElement("a"); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); await new Promise(r => setTimeout(r, 300)); } }
-async function copy(t) { try { await navigator.clipboard.writeText(t); return true; } catch (_) { return false; } }
+async function copy(t) {
+  try { await navigator.clipboard.writeText(t); return true; } catch (_) {}
+  try { const ta = document.createElement("textarea"); ta.value = t; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;opacity:0;top:0"; document.body.appendChild(ta); ta.select(); const ok = document.execCommand("copy"); ta.remove(); return ok; } catch (_) { return false; }
+}
 $("#sSheet").addEventListener("click", async e => {
   const b = e.target.closest("[data-share]"); if (!b) return;
   const how = b.dataset.share; track("share_done", { via: how });
   if (how === "li") {
     await saveAll(); const ok = await copy(caption());
-    toast(ok ? "cards saved + caption copied. paste it on linkedin." : "cards saved. opening linkedin.");
+    toast(ok ? "Cards saved and caption copied. Paste it on LinkedIn." : "Cards saved. Opening LinkedIn.");
     setTimeout(() => window.open("https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(challengeLink()), "_blank", "noopener"), 900);
   } else if (how === "ig") {
     if (canShare(both())) { try { await navigator.share({ files: both() }); return; } catch (_) {} }
-    await saveAll(); await copy(challengeLink()); toast("cards saved + link copied. post them with a link sticker.");
+    await saveAll(); await copy(challengeLink()); toast("Cards saved and link copied. Post them with a link sticker.");
     if (/android|iphone|ipad/i.test(navigator.userAgent)) setTimeout(() => { location.href = "instagram://story-camera"; }, 1000);
   } else if (how === "wa") {
     window.open("https://wa.me/?text=" + encodeURIComponent(caption()), "_blank", "noopener");
   } else if (how === "copy") {
-    toast((await copy(challengeLink())) ? "challenge link copied." : challengeLink());
-  } else if (how === "dl") { await saveAll(); toast("both cards saved."); }
+    toast((await copy(challengeLink())) ? "Challenge link copied." : "Couldn’t copy here. Use “Share both cards” instead.");
+  } else if (how === "dl") { await saveAll(); toast("Both cards saved."); }
 });
 
 /* ---------- sheets ---------- */
-let lastFocus = null;
-function openSheet(sel) { lastFocus = document.activeElement; const s = $(sel); s.hidden = false; if (MOTION) G.from(sel + " .in", { y: 60, opacity: 0, duration: .4, ease: "expo.out" }); s.querySelector("button,a").focus(); }
-function closeSheet(s) { s.hidden = true; lastFocus && lastFocus.focus(); }
-$$(".sheet").forEach(s => { s.addEventListener("click", e => { if (e.target === s || e.target.closest("[data-close]")) closeSheet(s); }); s.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(s); }); });
+let lastFocus = null, trap = null;
+function openSheet(sel) {
+  lastFocus = document.activeElement; const s = $(sel); s.hidden = false; document.documentElement.classList.add("modal");
+  if (MOTION) { G.fromTo(s, { opacity: 0 }, { opacity: 1, duration: .25 }); G.from(sel + " .in", { y: 40, opacity: 0, duration: .45, ease: "expo.out" }); }
+  if (window.focusTrap) { trap = focusTrap.createFocusTrap(s.querySelector(".in"), { escapeDeactivates: true, clickOutsideDeactivates: true, returnFocusOnDeactivate: false, onDeactivate: () => closeSheet(s, true) }); trap.activate(); }
+  else s.querySelector("button,a").focus();
+}
+function closeSheet(s, fromTrap) {
+  if (s.hidden) return; if (trap && !fromTrap) { const t = trap; trap = null; t.deactivate(); }
+  s.hidden = true; document.documentElement.classList.remove("modal"); lastFocus && lastFocus.focus();
+}
+$$(".sheet").forEach(s => { s.addEventListener("click", e => { if (e.target === s || e.target.closest("[data-close]")) closeSheet(s); }); s.addEventListener("keydown", e => { if (e.key === "Escape" && !window.focusTrap) closeSheet(s); }); });
 $("#whatJ").addEventListener("click", () => { track("what_jammie"); openSheet("#jSheet"); });
 
 /* ---------- waitlist + again ---------- */
 $$(".wl").forEach(a => { a.href = CFG.WAITLIST_URL; a.addEventListener("click", () => track("waitlist")); });
 $("#again").addEventListener("click", () => {
   track("replay");
-  $("#result").hidden = true; document.body.classList.remove("lock");
+  $("#result").hidden = true; document.body.classList.remove("lock"); $("#dock") && $("#dock").classList.remove("on");
   nameIn.value = ""; typed = false; jamHex = "#d7192f"; jar && (jar.setLabel("your 2026"), jar.fill(.15), jar.color("#d7192f"), jar.open(false));
   enter($("#p0")); nameIn.focus();
 });
+const dock = $("#dock");
+if (dock && "IntersectionObserver" in window) {
+  const io = new IntersectionObserver(([en]) => { dock.classList.toggle("on", !en.isIntersecting && !$("#result").hidden); }, { root: $("#result"), threshold: 0 });
+  io.observe($("#shareBtn"));
+  window.__dockCheck = () => { io.unobserve($("#shareBtn")); io.observe($("#shareBtn")); };
+  $("#dockShare").addEventListener("click", () => $("#shareBtn").click());
+}
 const deck = $("#deck");
-deck.addEventListener("scroll", () => { const second = deck.scrollLeft > deck.clientWidth * .3; $("#swipehint").textContent = second ? "← card 1" : "swipe for card 2 →"; }, { passive: true });
+deck.addEventListener("scroll", () => { const second = deck.scrollLeft > deck.clientWidth * .3; $("#swipehint").textContent = second ? "← Card 1" : "Swipe for card 2 →"; }, { passive: true });
 
 /* ---------- hand-drawn marks (rough-notation) ---------- */
 let RN = null; const rnReady = import("./vendor/rough-notation.esm.js").then(m => { RN = m; }).catch(() => {});
@@ -652,11 +707,11 @@ function intro() {
   if (!MOTION) return;
   const tl = G.timeline({ defaults: { ease: "expo.out" } });
   tl.from(".bar > *", { y: -40, opacity: 0, stagger: .08, duration: .6 }, 0)
-    .from("#jar, .jarFallback", { y: -innerHeight * .5, rotate: -14, duration: 1.1, ease: "bounce.out" }, .1)
-    .from(".shadow", { scaleX: .2, opacity: 0, duration: 1 }, .3)
-    .fromTo("#p0", { y: 40, opacity: 0, rotate: 1.2 }, { y: 0, opacity: 1, rotate: 0, duration: .8 }, .25);
+    .from("#jar, .jarFallback", { y: 36, opacity: 0, duration: 1.1, ease: "expo.out" }, .1)
+    .from(".plate, .sticker", { scale: .9, opacity: 0, duration: .8, stagger: .1, ease: "expo.out" }, .3)
+    .fromTo("#p0", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .8 }, .2);
   if (window.SplitText) tl.from(split($("#h0")).words, { yPercent: 110, duration: .7, stagger: .04 }, .4);
-  tl.from("#p0 .tab, #p0 .chal", { y: -12, opacity: 0, duration: .5 }, .55).from(".namefield, .hint, .lede", { y: 12, opacity: 0, stagger: .06, duration: .5 }, .6);
+  tl.from("#p0 .chal", { y: -12, opacity: 0, duration: .5 }, .55).from(".lede, .namefield, .grp, .hint", { y: 12, opacity: 0, stagger: .05, duration: .5 }, .55);
 }
 document.fonts ? document.fonts.ready.then(intro) : intro();
 mark([["#h0 em", { type: "circle", padding: [6, 14], strokeWidth: 3 }], [".rn1", { type: "underline", color: "#e0a800", strokeWidth: 3, padding: 1 }], [".rn2", { type: "underline", color: "#e0a800", strokeWidth: 3, padding: 1 }]], 1500);

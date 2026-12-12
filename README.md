@@ -32,3 +32,17 @@ Live: https://jam-your-2027.vercel.app
   - Cascadia Mono (Microsoft) for small labels
   - Anton for the meme captions
 - [rough-notation](https://github.com/rough-stuff/rough-notation) for the hand-drawn circles and underlines
+- [modern-normalize](https://github.com/sindresorhus/modern-normalize) as the CSS baseline, so every browser starts from the same place
+- [Open Props](https://github.com/argyleink/open-props) easing curves for every transition
+- [Lucide](https://github.com/lucide-icons/lucide) icons, one family across the buttons, the share sheet and the meme art (no emoji, so cards look the same on every phone)
+- [Simple Icons](https://github.com/simple-icons/simple-icons) for the Instagram and WhatsApp marks in the share sheet
+- [focus-trap](https://github.com/focus-trap/focus-trap) + [tabbable](https://github.com/focus-trap/tabbable) so the dialogs work by keyboard: focus stays inside, Esc closes, focus comes back
+
+## Design notes (why it doesn't look machine-made)
+- **One design system:** colour, type, spacing, radius and shadow tokens in one stylesheet. Fluid type scale (utopia.fyi method), so headings resize smoothly from phone to desktop.
+- **Print, not plastic:** soft layered paper shadows and a light paper grain instead of hard black offsets, glows or gradients. The result cards are printed like jar labels, with a nutrition-label "year facts" box.
+- **Real type rules:** sentence case, curly quotes and apostrophes, balanced headlines, no orphans, tabular numbers for percentages and counters, proper nouns spelled properly (Ravi Kishan, Google India, iPhone, Shopify).
+- **Calm motion:** short ease-out fades and rises; no bouncing, shaking or spinning. All motion switches off for people who ask their phone for reduced motion.
+- **Hand-made art:** the sandwiches, the jar character and the meme scenes are drawn in code by us; the 3D jar lid label is sized to the lid's real proportions so the type is never stretched.
+- **Honest copy:** no invented numbers. The card shows the date it was made, not a fake serial number; percentages come from your own answers.
+- **Small product details:** a share bar that stays at the bottom of the phone screen until the main share button is in view, a link-copy fallback for older browsers, an app manifest and home-screen icon, keyboard focus rings, 44 px+ tap targets.
