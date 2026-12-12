@@ -14,20 +14,19 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <script src="config.js"></script>
 <style>
-/* fonts: Big Shoulders Display (Chicago Design / Patric King), Schibsted Grotesk (Schibsted), Cascadia Mono (Microsoft). all SIL OFL, self-hosted */
-@font-face{font-family:'Big Shoulders Display';font-weight:800;font-display:swap;src:url(assets/fonts/big-shoulders-display-latin-800-normal.woff2) format('woff2')}
-@font-face{font-family:'Big Shoulders Display';font-weight:900;font-display:swap;src:url(assets/fonts/big-shoulders-display-latin-900-normal.woff2) format('woff2')}
-@font-face{font-family:'Schibsted Grotesk';font-weight:400;font-display:swap;src:url(assets/fonts/schibsted-grotesk-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:'Schibsted Grotesk';font-weight:500;font-display:swap;src:url(assets/fonts/schibsted-grotesk-latin-500-normal.woff2) format('woff2')}
-@font-face{font-family:'Schibsted Grotesk';font-weight:600;font-display:swap;src:url(assets/fonts/schibsted-grotesk-latin-600-normal.woff2) format('woff2')}
-@font-face{font-family:'Schibsted Grotesk';font-weight:700;font-display:swap;src:url(assets/fonts/schibsted-grotesk-latin-700-normal.woff2) format('woff2')}
-@font-face{font-family:'Schibsted Grotesk';font-weight:800;font-display:swap;src:url(assets/fonts/schibsted-grotesk-latin-800-normal.woff2) format('woff2')}
-@font-face{font-family:'Schibsted Grotesk';font-weight:500;font-style:italic;font-display:swap;src:url(assets/fonts/schibsted-grotesk-latin-500-italic.woff2) format('woff2')}
+/* fonts: Fraunces (Undercase Type), Atkinson Hyperlegible (Braille Institute), Cascadia Mono (Microsoft), Anton for meme captions. all SIL OFL via Google Fonts / fontsource, self-hosted */
+@font-face{font-family:'Fraunces';font-weight:500;font-display:swap;src:url(assets/fonts/fraunces-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-weight:600;font-display:swap;src:url(assets/fonts/fraunces-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-weight:700;font-display:swap;src:url(assets/fonts/fraunces-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-weight:500;font-style:italic;font-display:swap;src:url(assets/fonts/fraunces-latin-500-italic.woff2) format('woff2')}
+@font-face{font-family:'Atkinson Hyperlegible';font-weight:400;font-display:swap;src:url(assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Atkinson Hyperlegible';font-weight:700;font-display:swap;src:url(assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Atkinson Hyperlegible';font-weight:400;font-style:italic;font-display:swap;src:url(assets/fonts/atkinson-hyperlegible-latin-400-italic.woff2) format('woff2')}
 @font-face{font-family:'Anton';font-weight:400;font-display:swap;src:url(assets/fonts/anton-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'Cascadia Mono';font-weight:400;font-display:swap;src:url(assets/fonts/cascadia-mono-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'Cascadia Mono';font-weight:600;font-display:swap;src:url(assets/fonts/cascadia-mono-latin-600-normal.woff2) format('woff2')}
 :root{--red:#d7192f;--deep:#8e111f;--cream:#fff4e2;--kraft:#ecd9b8;--choc:#1e1412;--mute:#7a6556;--yellow:#ffcf3f;
---d:'Big Shoulders Display','Arial Narrow',sans-serif;--b:'Schibsted Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;--m:'Cascadia Mono',ui-monospace,monospace;color-scheme:light}
+--d:'Fraunces',Georgia,'Times New Roman',serif;--b:'Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',sans-serif;--m:'Cascadia Mono',ui-monospace,monospace;color-scheme:light}
 *{box-sizing:border-box;margin:0;min-width:0;-webkit-tap-highlight-color:transparent}
 html{background:var(--cream);overflow-x:hidden;overflow-x:clip}
 body{background:var(--cream);color:var(--choc);font:16px/1.45 var(--b);overflow-x:hidden}
@@ -216,6 +215,40 @@ canvas.memeart{display:block;width:100%;height:auto;margin:10px 0 12px;border:3p
 @media (max-width:959px){.deck{display:flex;max-width:none;overflow-x:auto;scroll-snap-type:x mandatory;gap:20px;padding:14px 22px 26px;margin:0 -18px;scrollbar-width:none}.deck::-webkit-scrollbar{display:none}.deck{align-items:flex-start}.deck .labelcard{flex:0 0 86%;scroll-snap-align:center}#lcBatch{display:none}.deck .labelcard.off{visibility:visible;pointer-events:auto}.swipehint{display:block}.tabs{display:none}}
 .fact .mood{display:inline-block;width:10px;height:10px;border-radius:3px;border:1.5px solid var(--choc);margin-right:7px;vertical-align:-1px}
 
+/* ---------- calm type: soft serif headings, hyper-legible text, no shouting caps ---------- */
+body{font-size:17px;line-height:1.5}
+.hd{font-family:var(--d);font-weight:600;text-transform:none;line-height:1.02;letter-spacing:-.02em}
+.hd em{font-style:italic;font-weight:500;color:var(--red)}
+.mono{letter-spacing:.06em}
+.logo{font-family:var(--d);font-weight:700;font-size:20px;text-transform:none;letter-spacing:-.01em}
+.btn{font-family:var(--b);font-weight:700;font-size:18px;text-transform:none;letter-spacing:0}
+.panel h1{font-size:clamp(40px,4.4vw,66px);line-height:1}
+.panel .lede{font-size:18px;line-height:1.45;color:#3a2a22}
+.namefield input{font-family:var(--b);font-weight:700;font-size:20px;text-transform:none;letter-spacing:0}
+.namefield input::placeholder{color:#c2ad8e;font-weight:400}
+.grp b{font-family:var(--d);font-weight:600;font-size:20px;line-height:1.1;text-transform:none;letter-spacing:-.01em}
+.grp small{font-size:14px}
+.sticker{font-family:var(--d);font-weight:700;font-size:20px;text-transform:none}
+.count{font-family:var(--d);font-weight:600}
+.count b{font-size:36px}.count span{font-size:18px}
+.q h2{font-size:clamp(28px,2.8vw,40px);line-height:1.08}
+.chip{font-weight:400;font-size:17px}
+.chip .k{font-family:var(--m);font-weight:600;font-size:13px;text-transform:uppercase}
+.chip.picked{font-weight:700}
+.lc-brand{font-size:clamp(36px,5.4vw,56px);line-height:1}
+.lc-flav{font-size:16px}
+.stamp{font-family:var(--d);font-weight:600;font-style:italic;text-transform:none;font-size:24px;line-height:1.1;border-width:2.5px;border-radius:999px;padding:6px 16px;transform:rotate(-2deg)}
+.facts .ft{font-family:var(--d);font-weight:700;font-size:24px;text-transform:none}
+.fact{font-weight:400;font-size:15px}
+.lc-flex{font-size:15px}
+.r-side h2{font-size:clamp(36px,3.8vw,56px);line-height:1.02}
+.r-side h2 em{color:var(--yellow)}
+.jcard h3{font-size:clamp(26px,2.4vw,34px);line-height:1.05}
+.sheet h3{font-size:32px}
+.opt .sq{font-family:var(--m);font-weight:600;font-size:13px;text-transform:uppercase}
+.tabb{font-size:14px}
+@media (max-width:899px){.stamp{font-size:19px;white-space:nowrap}.panel h1{font-size:36px}.panel .lede{font-size:16px}.grp b{font-size:17px}.grp small{font-size:12.5px}.q h2{font-size:27px}.chip{font-size:16px}.count b{font-size:30px}}
+
 /* sheets */
 .sheet{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center;background:rgba(30,20,18,.6)}
 @media (min-width:720px){.sheet{align-items:center}.sheet .in{border-radius:22px!important}}
@@ -251,7 +284,7 @@ canvas.memeart{display:block;width:100%;height:auto;margin:10px 0 12px;border:3p
         <span class="tab mono">5 taps · 20 seconds · 2 bet cards</span>
         <div class="chal" id="chal" hidden><span id="chalTxt"></span></div>
         <h1 class="hd" id="h0">who’s unwrapping <em>2026?</em></h1>
-        <p class="lede">every answer is a scoop of jam. out comes your year as a sandwich, and as a meme.</p>
+        <p class="lede">every answer is a scoop of jam. out comes your year as <span class="rn1">a sandwich</span>, and as <span class="rn2">a meme</span>.</p>
         <div class="namefield">
           <label for="brand">your brand, page or name <span>(optional)</span></label>
           <input id="brand" maxlength="22" placeholder="e.g. kaapi club" enterkeyhint="done" spellcheck="false">

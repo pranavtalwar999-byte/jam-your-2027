@@ -46,10 +46,10 @@ const SNACK = ["#ffcf3f", "#ff8a3d", "#5fbf9f", "#e1306c", "#6b8cff"];
 /* ---------- bet card 01: the sandwich (real combos people actually eat) ---------- */
 // ingredients: c = colour, k = how it's drawn
 const ING = {
-  pickle: { n: "pickle", c: "#7fa83a", k: "chunks" }, choc: { n: "chocolate", c: "#5a2e1c", k: "spread" }, pb: { n: "peanut butter", c: "#c98a3e", k: "spread" },
+  pickle: { n: "pickle", c: "#7fa83a", k: "coins" }, choc: { n: "chocolate", c: "#7a3f22", k: "spread" }, pb: { n: "peanut butter", c: "#c98a3e", k: "spread" },
   banana: { n: "banana", c: "#f3d55b", k: "coins" }, bacon: { n: "bacon", c: "#c2453b", k: "wavy" }, cream: { n: "whipped cream", c: "#fff8ef", k: "cream" },
   straw: { n: "strawberries", c: "#e0243a", k: "coins" }, cuc: { n: "cucumber", c: "#9ccc65", k: "coins" }, butter: { n: "butter", c: "#ffe58a", k: "spread" },
-  cheese: { n: "cheese", c: "#ffc533", k: "slice" }, maggi: { n: "maggi noodles", c: "#f2c14e", k: "noodles" }, mayo: { n: "mayo", c: "#fff3cf", k: "spread" },
+  cheese: { n: "cheese", c: "#ffc93c", k: "slice" }, maggi: { n: "maggi noodles", c: "#f2c14e", k: "noodles" }, mayo: { n: "mayo", c: "#fff3cf", k: "spread" },
   jam: { n: "jam", c: "#d7192f", k: "spread" }, mustard: { n: "mustard", c: "#e6b800", k: "drizzle" }, kimchi: { n: "kimchi", c: "#e0452b", k: "chunks" },
   tuna: { n: "tuna", c: "#d9b89a", k: "chunks" }, tomato: { n: "tomato", c: "#e8492f", k: "coins" }, egg: { n: "fried egg", c: "#fffaf0", k: "egg" },
   ketchup: { n: "ketchup", c: "#c8102e", k: "drizzle" }, chutney: { n: "green chutney", c: "#3f9b3a", k: "spread" }, potato: { n: "spiced potato", c: "#e7b64a", k: "slice" }
@@ -150,7 +150,7 @@ function leave(el, dir = -1) {
 /* ---------- the flow: every answer is a scoop of jam ---------- */
 const KIND = ["your best bit", "the low point", "a first", "the lesson", "next time"];
 const CHECK = '<svg aria-hidden="true" class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
-let who = "", step = 0, picks = [], t0 = 0, busy = false;
+let who = "", named = false, step = 0, picks = [], t0 = 0, busy = false;
 function renderQ() {
   const q = Q[step];
   $("#qn").textContent = String(step + 1).padStart(2, "0");
@@ -174,7 +174,7 @@ $("#p0").addEventListener("submit", async e => {
   const g = (e.submitter && e.submitter.dataset.g) || null;
   if (!g) { $(".grp").focus(); return; }
   grp = g; Q = GROUPS[g].Q;
-  who = clean(nameIn.value) || GROUPS[g].def;
+  named = !!clean(nameIn.value); who = clean(nameIn.value) || GROUPS[g].def;
   jar && (jar.setLabel(who), jar.open(true), jar.speed(.15));
   picks = []; step = 0; t0 = performance.now(); jamHex = "#d7192f";
   track("start", { g }); nameIn.blur();
@@ -227,7 +227,7 @@ async function reveal() {
   const sk = (mix.sc[b] >= mix.sc[a] * 0.5 && mix.sc[b] > 0) ? pairKey(a, b) : a;
   const pool = POOLS[a], mk = pool[Math.floor(Math.random() * pool.length)];
   const tq = Q.findIndex(q => q.tip), ti = Q[tq].o.indexOf(picks[tq]);
-  R = { who, mix, sk, S: SANDWICH[sk], mk, M: MEMES[mk], tip: GROUPS[grp].tips[ti] || "", batch: String(hash(who + sk) % 9000 + 1000), secs: (performance.now() - t0) / 1000 };
+  R = { who, sTitle: named ? `${who}’s sandwich` : "my sandwich", mix, sk, S: SANDWICH[sk], mk, M: MEMES[mk], tip: GROUPS[grp].tips[ti] || "", batch: String(hash(who + sk) % 9000 + 1000), secs: (performance.now() - t0) / 1000 };
   track("result", { s: sk, m: mk, g: grp });
   jar && (jar.fill(1), jar.open(false), jar.speed(2.4));
   if (MOTION) await G.to("#pq", { opacity: 0, y: -16, duration: .3 }); $("#pq").hidden = true; G && G.set("#pq", { clearProps: "all" });
@@ -238,6 +238,7 @@ async function reveal() {
   $("#result").hidden = false; document.body.classList.add("lock"); $("#result").scrollTop = 0;
   setTab(0, true); $("#deck").scrollLeft = 0;
   jar && jar.speed(.45);
+  if (!R.marked) { R.marked = true; mark([["#r-h em", { type: "underline", color: "#ffcf3f", strokeWidth: 3.5, padding: 2 }], [".jcard h3 em", { type: "highlight", color: "rgba(255,207,63,.45)", padding: 2 }]], 1500); }
   if (MOTION) {
     G.to(w, { opacity: 0, duration: .55, ease: "power2.out", delay: .05 });
     const tl = G.timeline({ defaults: { ease: "expo.out" } });
@@ -256,7 +257,7 @@ async function reveal() {
 const MOOD_SHOW = ["happy", "chill", "oops", "crazy", "sad"];
 function fillLabels() {
   $("#lcBatch").textContent = `no. ${R.batch}`;
-  unsplit($("#lcBrand")); $("#lcBrand").textContent = R.who;
+  unsplit($("#lcBrand")); $("#lcBrand").textContent = R.sTitle;
   $("#lcFlav").textContent = R.S.n;
   $("#lcType").textContent = R.S.w >= 8 ? `certified weird · ${R.S.w}/10` : R.S.w >= 5 ? `weird but works · ${R.S.w}/10` : `a classic · ${R.S.w}/10`;
   $("#lcFlex").textContent = "“" + R.S.v + "” " + R.S.f;
@@ -290,8 +291,8 @@ function setTab(i, quiet) {
 $$(".tabb").forEach(b => b.addEventListener("click", () => setTab(+b.dataset.t)));
 
 /* ---------- drawing helpers ---------- */
-const DF = "'Big Shoulders Display'", BF = "'Schibsted Grotesk'", MF = "'Cascadia Mono'", AF = "'Anton'";
-const fontsReady = () => Promise.all(["900 100px 'Big Shoulders Display'", "600 30px 'Schibsted Grotesk'", "700 30px 'Schibsted Grotesk'", "800 30px 'Schibsted Grotesk'", "italic 500 30px 'Schibsted Grotesk'", "600 24px 'Cascadia Mono'", "400 60px 'Anton'"].map(f => document.fonts.load(f))).catch(() => {});
+const DF = "'Fraunces'", BF = "'Atkinson Hyperlegible'", MF = "'Cascadia Mono'", AF = "'Anton'";
+const fontsReady = () => Promise.all(["600 100px 'Fraunces'", "italic 500 40px 'Fraunces'", "400 30px 'Atkinson Hyperlegible'", "700 30px 'Atkinson Hyperlegible'", "italic 400 30px 'Atkinson Hyperlegible'", "600 24px 'Cascadia Mono'", "400 60px 'Anton'"].map(f => document.fonts.load(f))).catch(() => {});
 function rr(g, x, y, w, h, r) { g.beginPath(); g.roundRect ? g.roundRect(x, y, w, h, r) : g.rect(x, y, w, h); }
 function fit(g, t, w8, fam, max, maxW) { let fs = max; g.font = `${w8} ${fs}px ${fam}`; while (g.measureText(t).width > maxW && fs > 18) { fs -= 3; g.font = `${w8} ${fs}px ${fam}`; } return fs; }
 function wrap(g, t, maxW) { const w = t.split(" "), out = []; let l = ""; for (const x of w) { const s = l ? l + " " + x : x; if (g.measureText(s).width > maxW && l) { out.push(l); l = x; } else l = s; } if (l) out.push(l); return out; }
@@ -317,45 +318,106 @@ function frame(g, n, title) {
 }
 
 /* ---------- card 01: the sandwich ---------- */
-function drawLayer(g, ing, cx, y, w, h) {
-  const I = ING[ing], x = cx - w / 2;
-  g.save(); g.fillStyle = I.c; g.strokeStyle = "#1e1412"; g.lineWidth = 4;
-  if (I.k === "spread" || I.k === "slice") { rr(g, x - (I.k === "slice" ? 14 : 0), y, w + (I.k === "slice" ? 28 : 0), h, 10); g.fill(); g.stroke(); if (I.k === "spread") { g.fillStyle = "rgba(255,255,255,.25)"; for (let i = 0; i < 5; i++) { g.beginPath(); g.ellipse(x + 40 + i * (w - 80) / 4, y + h * .4, 22, 5, 0, 0, 7); g.fill(); } } }
-  else if (I.k === "coins" || I.k === "chunks" || I.k === "egg") {
-    const n = I.k === "egg" ? 1 : 6, rw = I.k === "egg" ? w * .4 : w / n * .62;
-    for (let i = 0; i < n; i++) { const px = I.k === "egg" ? cx : x + (i + .5) * w / n; g.fillStyle = I.c; g.beginPath(); if (I.k === "chunks") { g.roundRect ? g.roundRect(px - rw / 2, y + 4, rw, h - 6, 8) : g.rect(px - rw / 2, y + 4, rw, h - 6); } else g.ellipse(px, y + h / 2, rw / (I.k === "egg" ? 1 : 1.05), h / 2 + 4, 0, 0, 7); g.fill(); g.stroke();
-      if (I.k === "egg") { g.fillStyle = "#ffb703"; g.beginPath(); g.arc(px, y + h / 2, h * .38, 0, 7); g.fill(); g.stroke(); }
-      if (ing === "straw") { g.fillStyle = "#fff4e2"; for (let k = 0; k < 4; k++) { g.beginPath(); g.arc(px - 10 + (k % 2) * 18, y + h / 2 - 6 + (k > 1 ? 12 : 0), 2.5, 0, 7); g.fill(); } }
-      if (ing === "cuc" || ing === "banana") { g.strokeStyle = "rgba(30,20,18,.35)"; g.lineWidth = 2; g.beginPath(); g.ellipse(px, y + h / 2, rw * .55, h * .28, 0, 0, 7); g.stroke(); g.strokeStyle = "#1e1412"; g.lineWidth = 4; } }
-  } else if (I.k === "wavy" || I.k === "noodles") {
-    g.lineWidth = I.k === "wavy" ? h * .7 : 7; g.strokeStyle = I.c; g.lineCap = "round";
-    const rows = I.k === "wavy" ? 1 : 3;
-    for (let r = 0; r < rows; r++) { g.beginPath(); for (let i = 0; i <= 40; i++) { const px = x - 10 + i * (w + 20) / 40, py = y + h / 2 + (rows > 1 ? (r - 1) * h * .3 : 0) + Math.sin(i * .9 + r) * h * (I.k === "wavy" ? .18 : .2); i ? g.lineTo(px, py) : g.moveTo(px, py); } g.stroke(); }
-    if (I.k === "wavy") { g.lineWidth = 3; g.strokeStyle = "#1e1412"; g.stroke(); }
-  } else if (I.k === "cream") {
-    g.fillStyle = I.c; g.beginPath(); for (let i = 0; i <= 8; i++) { const px = x + i * w / 8; g.arc(px, y + h * .55, h * .55, Math.PI, 0); } g.lineTo(x + w, y + h); g.lineTo(x, y + h); g.closePath(); g.fill(); g.stroke();
-  } else if (I.k === "drizzle") {
-    g.strokeStyle = I.c; g.lineWidth = 10; g.lineCap = "round"; g.beginPath(); for (let i = 0; i <= 30; i++) { const px = x + 10 + i * (w - 20) / 30, py = y + h / 2 + Math.sin(i * 1.3) * h * .35; i ? g.lineTo(px, py) : g.moveTo(px, py); } g.stroke();
+/* ---------- illustrated sandwich parts: soft ink, warm shading, nothing blocky ---------- */
+const INK = "#3b2418";
+function shade(hex, k) { const n = parseInt(hex.slice(1), 16), r = n >> 16, gg = (n >> 8) & 255, b = n & 255, f = v => Math.max(0, Math.min(255, Math.round(k < 0 ? v * (1 + k) : v + (255 - v) * k))); return `rgb(${f(r)},${f(gg)},${f(b)})`; }
+function rrp(g, x, y, w, h, r) { g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, r); else g.rect(x, y, w, h); }
+function drawBread(g, cx, y, w, h, top) {
+  const x = cx - w / 2;
+  g.save(); g.lineJoin = "round"; g.lineWidth = 4; g.strokeStyle = INK;
+  const grd = g.createLinearGradient(0, y, 0, y + h); grd.addColorStop(0, top ? "#d98a3d" : "#e7a75c"); grd.addColorStop(1, top ? "#eab06a" : "#c97a35");
+  rrp(g, x, y, w, h, top ? [h * .7, h * .7, 16, 16] : [14, 14, h * .45, h * .45]); g.fillStyle = grd; g.fill(); g.stroke();
+  // soft crumb
+  g.fillStyle = "#f8e2b4"; rrp(g, x + 12, y + (top ? h * .28 : 10), w - 24, h * (top ? .5 : .55), top ? [h * .4, h * .4, 10, 10] : [10, 10, h * .3, h * .3]); g.fill();
+  g.fillStyle = "rgba(201,140,70,.35)"; for (let i = 0; i < 14; i++) { g.beginPath(); g.ellipse(x + 30 + (i * 53) % (w - 60), y + h * (top ? .4 : .32) + ((i * 7) % 3) * h * .1, 3 + (i % 3), 2, 0, 0, 7); g.fill(); }
+  if (top) { // gloss + a few seeds
+    g.strokeStyle = "rgba(255,255,255,.55)"; g.lineWidth = 6; g.lineCap = "round"; g.beginPath(); g.moveTo(x + w * .1, y + h * .42); g.quadraticCurveTo(x + w * .2, y + h * .14, x + w * .38, y + h * .1); g.stroke();
+    g.fillStyle = "#fff3d6"; g.strokeStyle = INK; g.lineWidth = 1.5; for (let i = 0; i < 7; i++) { g.save(); g.translate(cx - w * .32 + i * w * .1, y + h * .12 + (i % 2) * 6); g.rotate((i % 3 - 1) * .5); g.beginPath(); g.ellipse(0, 0, 6, 3, 0, 0, 7); g.fill(); g.stroke(); g.restore(); }
   }
   g.restore();
 }
-function drawBread(g, cx, y, w, h, top) {
-  g.save(); g.fillStyle = "#e9b872"; g.strokeStyle = "#1e1412"; g.lineWidth = 5;
-  if (top) { g.beginPath(); g.moveTo(cx - w / 2, y + h); g.lineTo(cx - w / 2, y + h * .55); g.bezierCurveTo(cx - w / 2, y - h * .25, cx + w / 2, y - h * .25, cx + w / 2, y + h * .55); g.lineTo(cx + w / 2, y + h); g.closePath(); }
-  else rr(g, cx - w / 2, y, w, h, 16);
-  g.fill(); g.stroke();
-  g.fillStyle = "#f6d9a3"; if (top) { g.beginPath(); g.ellipse(cx, y + h * .5, w * .4, h * .28, 0, 0, 7); g.fill(); } else { rr(g, cx - w / 2 + 14, y + 10, w - 28, h - 22, 10); g.fill(); }
-  g.fillStyle = "rgba(138,90,40,.55)"; for (let i = 0; i < 7; i++) { g.beginPath(); g.ellipse(cx - w * .3 + i * w * .1, y + h * (top ? .35 : .5) + (i % 2) * 8, 4, 2.5, .4, 0, 7); g.fill(); }
+function drawLayer(g, ing, cx, y, w, h) {
+  const I = ING[ing], x = cx - w / 2, c = I.c;
+  g.save(); g.lineJoin = "round"; g.lineCap = "round"; g.lineWidth = 3.5; g.strokeStyle = INK;
+  const k = I.k;
+  if (k === "spread") {
+    // a melty layer with drips and a glossy streak
+    g.beginPath(); g.moveTo(x - 6, y + h * .25);
+    for (let i = 0; i <= 20; i++) g.lineTo(x - 6 + i * (w + 12) / 20, y + h * .22 + Math.sin(i * 1.1) * h * .06);
+    g.lineTo(x + w + 6, y + h * .75);
+    const drips = [.82, .6, .35, .15];
+    let px = x + w + 6;
+    drips.forEach(d => { const dx = x + w * d; g.lineTo(dx + 18, y + h * .75); g.bezierCurveTo(dx + 16, y + h * 1.25, dx - 16, y + h * 1.25, dx - 18, y + h * .75); });
+    g.lineTo(x - 6, y + h * .75); g.closePath();
+    const gr = g.createLinearGradient(0, y, 0, y + h); gr.addColorStop(0, shade(c, .18)); gr.addColorStop(1, shade(c, -.12)); g.fillStyle = gr; g.fill(); g.stroke();
+    g.strokeStyle = "rgba(255,255,255,.5)"; g.lineWidth = 5; g.beginPath(); g.moveTo(x + w * .12, y + h * .38); g.quadraticCurveTo(x + w * .3, y + h * .3, x + w * .5, y + h * .38); g.stroke();
+  } else if (k === "slice") { // cheese / potato patty
+    const isCheese = ing === "cheese";
+    g.beginPath(); g.moveTo(x - 18, y + h * .2); g.lineTo(x + w + 18, y + h * .2); g.lineTo(x + w + 18, y + h * .7);
+    if (isCheese) { g.lineTo(x + w * .85, y + h * .7); g.lineTo(x + w * .8, y + h * 1.15); g.lineTo(x + w * .74, y + h * .7); g.lineTo(x + w * .22, y + h * .7); g.lineTo(x + w * .16, y + h * 1.05); g.lineTo(x + w * .1, y + h * .7); }
+    g.lineTo(x - 18, y + h * .7); g.closePath();
+    g.fillStyle = isCheese ? "#ffc93c" : "#e9b44c"; g.fill(); g.stroke();
+    g.fillStyle = isCheese ? "#f2b01e" : "#7aa84a";
+    for (let i = 0; i < 6; i++) { g.beginPath(); g.ellipse(x + 50 + i * (w - 100) / 5, y + h * .45 + (i % 2) * 6, isCheese ? 8 : 3, isCheese ? 5 : 3, 0, 0, 7); g.fill(); }
+  } else if (k === "coins") {
+    const n = 5, sw = w / n;
+    for (let i = 0; i < n; i++) {
+      const px = x + sw * (i + .5), py = y + h * .5, rx = sw * .58, ry = h * .46;
+      g.save(); g.translate(px, py);
+      if (ing === "straw") {
+        g.fillStyle = "#e23b4a"; g.beginPath(); g.moveTo(0, ry); g.bezierCurveTo(-rx * 1.1, ry * .2, -rx * .9, -ry, 0, -ry * .7); g.bezierCurveTo(rx * .9, -ry, rx * 1.1, ry * .2, 0, ry); g.fill(); g.stroke();
+        g.fillStyle = "#ff9aa5"; g.beginPath(); g.ellipse(0, -ry * .1, rx * .38, ry * .5, 0, 0, 7); g.fill();
+        g.fillStyle = "#ffe08a"; for (let s2 = 0; s2 < 6; s2++) { g.beginPath(); g.ellipse(Math.cos(s2) * rx * .6, Math.sin(s2 * 1.7) * ry * .45, 2, 3, 0, 0, 7); g.fill(); }
+      } else {
+        const P = { pickle: ["#6f9e35", "#a9cf5f", "#d6eb9c"], banana: ["#f3d265", "#fbe9a3", "#fff6d2"], cuc: ["#3f7f34", "#bfe28f", "#e6f5c8"], tomato: ["#d6332a", "#ef5a44", "#f9a08a"] }[ing] || [c, shade(c, .3), shade(c, .6)];
+        g.fillStyle = P[0]; g.beginPath(); g.ellipse(0, 0, rx, ry, 0, 0, 7); g.fill(); g.stroke();
+        g.fillStyle = P[1]; g.beginPath(); g.ellipse(0, 0, rx * .8, ry * .78, 0, 0, 7); g.fill();
+        g.fillStyle = P[2];
+        if (ing === "tomato") { for (let s2 = 0; s2 < 3; s2++) { const a = s2 / 3 * Math.PI * 2; g.beginPath(); g.ellipse(Math.cos(a) * rx * .38, Math.sin(a) * ry * .38, rx * .2, ry * .2, a, 0, 7); g.fill(); } }
+        else if (ing === "pickle") { for (let s2 = 0; s2 < 8; s2++) { const a = s2 / 8 * Math.PI * 2; g.beginPath(); g.ellipse(Math.cos(a) * rx * .45, Math.sin(a) * ry * .45, 3, 4, a, 0, 7); g.fill(); } g.strokeStyle = "rgba(59,36,24,.35)"; g.lineWidth = 1.5; for (let s2 = 0; s2 < 14; s2++) { const a = s2 / 14 * Math.PI * 2; g.beginPath(); g.moveTo(Math.cos(a) * rx * .82, Math.sin(a) * ry * .82); g.lineTo(Math.cos(a) * rx * .95, Math.sin(a) * ry * .95); g.stroke(); } }
+        else { g.beginPath(); g.ellipse(0, 0, rx * .3, ry * .3, 0, 0, 7); g.fill(); if (ing === "banana") { g.fillStyle = "#b98a3a"; for (let s2 = 0; s2 < 3; s2++) { g.beginPath(); g.arc(Math.cos(s2 * 2.1) * rx * .12, Math.sin(s2 * 2.1) * ry * .12, 2.2, 0, 7); g.fill(); } } }
+      }
+      g.restore();
+    }
+  } else if (k === "chunks") {
+    const cols = ing === "kimchi" ? ["#e04a2a", "#f07a3a", "#f6d6b0"] : ["#e8c7a5", "#d9a982", "#f3dcc4"];
+    for (let i = 0; i < 9; i++) {
+      const px = x + 20 + i * (w - 40) / 8, py = y + h * (.35 + (i % 3) * .15), r = h * (.28 + (i % 2) * .08);
+      g.fillStyle = cols[i % 3]; g.beginPath();
+      for (let a = 0; a <= 8; a++) { const t = a / 8 * Math.PI * 2, rr2 = r * (.8 + .25 * Math.sin(t * 3 + i)); a ? g.lineTo(px + Math.cos(t) * rr2 * 1.3, py + Math.sin(t) * rr2) : g.moveTo(px + Math.cos(t) * rr2 * 1.3, py + Math.sin(t) * rr2); }
+      g.closePath(); g.fill(); g.stroke();
+    }
+  } else if (k === "egg") {
+    g.fillStyle = "#fffaf0"; g.beginPath();
+    for (let a = 0; a <= 24; a++) { const t = a / 24 * Math.PI * 2, r = 1 + .08 * Math.sin(t * 5); const px = cx + Math.cos(t) * w * .42 * r, py = y + h * .5 + Math.sin(t) * h * .42 * r; a ? g.lineTo(px, py) : g.moveTo(px, py); }
+    g.closePath(); g.fill(); g.stroke();
+    const yg = g.createRadialGradient(cx - h * .1, y + h * .4, 2, cx, y + h * .5, h * .4); yg.addColorStop(0, "#ffd75a"); yg.addColorStop(1, "#f6a313");
+    g.fillStyle = yg; g.beginPath(); g.arc(cx, y + h * .5, h * .36, 0, 7); g.fill(); g.stroke();
+    g.fillStyle = "rgba(255,255,255,.75)"; g.beginPath(); g.ellipse(cx - h * .12, y + h * .38, h * .1, h * .06, -.5, 0, 7); g.fill();
+  } else if (k === "cream") {
+    g.fillStyle = "#fffaf3";
+    for (let i = 0; i < 7; i++) { const px = x + 30 + i * (w - 60) / 6, py = y + h * .55; g.beginPath(); g.arc(px, py, h * .42, Math.PI, 0); g.arc(px, py - h * .1, h * .25, 0, Math.PI, true); g.closePath(); g.fill(); g.stroke(); }
+    g.fillRect(x + 6, y + h * .5, w - 12, h * .35); g.beginPath(); g.moveTo(x + 6, y + h * .85); g.lineTo(x + w - 6, y + h * .85); g.stroke();
+  } else if (k === "drizzle") {
+    const pts = []; for (let i = 0; i <= 26; i++) pts.push([x + 10 + i * (w - 20) / 26, y + h * .5 + (i % 2 ? -1 : 1) * h * .3]);
+    const line = (col, lw) => { g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke(); };
+    line(INK, 15); line(c, 10); line("rgba(255,255,255,.4)", 3);
+  } else if (k === "wavy") { // bacon
+    const strip = (yy, col, lw) => { g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); for (let i = 0; i <= 40; i++) { const px = x - 10 + i * (w + 20) / 40, py = yy + Math.sin(i * .7) * h * .14; i ? g.lineTo(px, py) : g.moveTo(px, py); } g.stroke(); };
+    strip(y + h * .5, INK, h * .72); strip(y + h * .5, "#c2453b", h * .62); strip(y + h * .5, "#f3b9a2", h * .14);
+  } else if (k === "noodles") {
+    for (let r = 0; r < 4; r++) { const yy = y + h * (.25 + r * .17); g.strokeStyle = INK; g.lineWidth = 8; const path = () => { g.beginPath(); for (let i = 0; i <= 50; i++) { const px = x - 6 + i * (w + 12) / 50, py = yy + Math.sin(i * .9 + r * 1.7) * h * .09; i ? g.lineTo(px, py) : g.moveTo(px, py); } }; path(); g.stroke(); g.strokeStyle = "#f5cd5c"; g.lineWidth = 5; path(); g.stroke(); }
+  }
   g.restore();
 }
 async function drawSandwichCard() {
   await fontsReady();
   const cv = $("#cardA"), g = cv.getContext("2d"); const F = frame(g, "01", "how weird was your 2026?");
   let y = F.y0 + 140; g.fillStyle = "#1e1412";
-  g.font = `600 30px ${MF}`; g.fillText(`${R.who.toUpperCase()}’S 2026 WAS A`, F.L, y);
+  g.font = `600 28px ${MF}`; g.fillText(`${R.sTitle.toUpperCase()} · 2026 TASTED LIKE`, F.L, y);
   y += 20;
-  const name = R.S.n.toUpperCase(); let fs = 118; g.font = `900 ${fs}px ${DF}`; let lines = wrap(g, name, F.inner);
-  while ((lines.length > 2 || lines.some(l => g.measureText(l).width > F.inner)) && fs > 60) { fs -= 6; g.font = `900 ${fs}px ${DF}`; lines = wrap(g, name, F.inner); }
+  const name = R.S.n; let fs = 96; g.font = `600 ${fs}px ${DF}`; let lines = wrap(g, name, F.inner);
+  while ((lines.length > 2 || lines.some(l => g.measureText(l).width > F.inner)) && fs > 60) { fs -= 6; g.font = `600 ${fs}px ${DF}`; lines = wrap(g, name, F.inner); }
   g.fillStyle = "#d7192f"; lines.forEach(l => { y += fs * .86; g.fillText(l, F.L, y); });
   // the sandwich, with each layer tagged with the mood it stands for
   const ings = R.S.i, moods = R.mix.order.filter(m => R.mix.pct[m] > 0);
@@ -371,17 +433,17 @@ async function drawSandwichCard() {
   tags.forEach((t, i) => { t.ty = tags.length > 1 ? mid - span / 2 + i * gap : t.y; });
   tags.forEach(t => {
     g.strokeStyle = "#1e1412"; g.lineWidth = 3; g.beginPath(); g.moveTo(cx + bw / 2 - 40, t.y); g.lineTo(tx - 22, t.y); g.lineTo(tx - 8, t.ty); g.stroke();
-    g.fillStyle = "#1e1412"; g.font = `800 28px ${BF}`; g.fillText(ING[t.k].n, tx, t.ty - 2);
+    g.fillStyle = "#1e1412"; g.font = `700 28px ${BF}`; g.fillText(ING[t.k].n, tx, t.ty - 2);
     g.fillStyle = t.m === "happy" ? "#b38600" : MOOD_COL[t.m]; g.font = `600 20px ${MF}`; g.fillText(`= ${MOOD_LABEL[t.m]}`, tx, t.ty + 24);
   });
   y = y + 50 + AREA + 40;
   // weird-o-meter
-  g.fillStyle = "#1e1412"; g.font = `900 40px ${DF}`; g.fillText("WEIRD-O-METER", F.L, y);
-  const mx = F.L + 280, mw = F.inner - 280;
+  g.fillStyle = "#1e1412"; g.font = `600 40px ${DF}`; g.font = `600 38px ${DF}`; g.fillText("weird-o-meter", F.L, y);
+  const mx = F.L + g.measureText("weird-o-meter").width + 30, mw = F.inner - (mx - F.L);
   for (let i = 0; i < 10; i++) { g.fillStyle = i < R.S.w ? (i < 4 ? "#5fbf9f" : i < 7 ? "#ff8a3d" : "#d7192f") : "#ead9bf"; rr(g, mx + i * mw / 10, y - 32, mw / 10 - 8, 34, 8); g.fill(); g.strokeStyle = "#1e1412"; g.lineWidth = 3; g.stroke(); }
   g.fillStyle = "#1e1412"; g.font = `600 24px ${MF}`; g.textAlign = "right"; g.fillText(`${R.S.w}/10`, F.L + F.inner, y + 36); g.textAlign = "left";
-  y += 58; g.font = `800 36px ${BF}`; g.fillText(R.S.v, F.L, y);
-  y += 40; g.font = `italic 500 27px ${BF}`; g.fillStyle = "#5a4638"; wrap(g, R.S.f, F.inner).slice(0, 2).forEach(l => { g.fillText(l, F.L, y); y += 34; });
+  y += 58; g.font = `700 36px ${BF}`; g.fillText(R.S.v, F.L, y);
+  y += 40; g.font = `italic 500 27px ${DF}`; g.fillStyle = "#5a4638"; wrap(g, R.S.f, F.inner).slice(0, 2).forEach(l => { g.fillText(l, F.L, y); y += 34; });
   // mood mix
   y += 16; g.fillStyle = "#1e1412"; g.font = `600 20px ${MF}`; g.fillText("YOUR 2026, BY MOOD", F.L, y); y += 16;
   let bx = F.L; const barW = F.inner;
@@ -506,10 +568,10 @@ async function drawMemeCard() {
   memeText(g, R.M.bot(R.who), S / 2, S - 34, S - 60, 78, false);
   g.restore(); g.strokeStyle = "#1e1412"; g.lineWidth = 6; rr(g, px, py, S, S, 18); g.stroke();
   y = py + S + 76;
-  g.fillStyle = "#d7192f"; const fs = fit(g, R.M.n.toUpperCase(), 900, DF, 76, F.inner); g.fillText(R.M.n.toUpperCase(), F.L, y);
+  g.fillStyle = "#d7192f"; const fs = fit(g, R.M.n, 600, DF, 70, F.inner); g.fillText(R.M.n, F.L, y);
   y += 52; g.font = `600 22px ${MF}`; const tag = R.M.r.toUpperCase(); const tw = g.measureText(tag).width + 28;
   g.fillStyle = "#ffcf3f"; rr(g, F.L, y - 30, tw, 42, 10); g.fill(); g.strokeStyle = "#1e1412"; g.lineWidth = 3; g.stroke(); g.fillStyle = "#1e1412"; g.fillText(tag, F.L + 14, y - 2);
-  y += 58; g.font = `600 27px ${BF}`; const [a, b] = R.mix.order;
+  y += 58; g.font = `400 27px ${BF}`; const [a, b] = R.mix.order;
   g.fillText(`why you got it: your year was ${R.mix.pct[a]}% ${a}${R.mix.pct[b] ? ` + ${R.mix.pct[b]}% ${b}` : ""}.`, F.L, y);
   g.restore();
   await toImg(cv, "B");
@@ -577,6 +639,14 @@ $("#again").addEventListener("click", () => {
 const deck = $("#deck");
 deck.addEventListener("scroll", () => { const second = deck.scrollLeft > deck.clientWidth * .3; $("#swipehint").textContent = second ? "← card 1" : "swipe for card 2 →"; }, { passive: true });
 
+/* ---------- hand-drawn marks (rough-notation) ---------- */
+let RN = null; const rnReady = import("./vendor/rough-notation.esm.js").then(m => { RN = m; }).catch(() => {});
+function mark(list, delay = 0) {
+  rnReady.then(() => { if (!RN) return; setTimeout(() => {
+    const anns = list.map(([sel, o]) => { const el = typeof sel === "string" ? $(sel) : sel; return el && RN.annotate(el, Object.assign({ color: "#d7192f", strokeWidth: 2.5, padding: 4, animationDuration: RM ? 0 : 700, iterations: 2 }, o)); }).filter(Boolean);
+    anns.length && RN.annotationGroup(anns).show();
+  }, RM ? 0 : delay); });
+}
 /* ---------- intro ---------- */
 function intro() {
   if (!MOTION) return;
@@ -589,5 +659,6 @@ function intro() {
   tl.from("#p0 .tab, #p0 .chal", { y: -12, opacity: 0, duration: .5 }, .55).from(".namefield, .hint, .lede", { y: 12, opacity: 0, stagger: .06, duration: .5 }, .6);
 }
 document.fonts ? document.fonts.ready.then(intro) : intro();
+mark([["#h0 em", { type: "circle", padding: [6, 14], strokeWidth: 3 }], [".rn1", { type: "underline", color: "#e0a800", strokeWidth: 3, padding: 1 }], [".rn2", { type: "underline", color: "#e0a800", strokeWidth: 3, padding: 1 }]], 1500);
 track("land");
 window.__jam = { state: () => ({ who, grp, step, R: R && { sk: R.sk, mk: R.mk, mix: R.mix.pct, secs: R.secs, tip: R.tip } }), challengeLink: () => R && challengeLink(), _force: (sk, mk) => { if (R) { R.sk = sk; R.S = SANDWICH[sk]; R.mk = mk; R.M = MEMES[mk]; return Promise.all([drawSandwichCard(), drawMemeCard()]); } } };

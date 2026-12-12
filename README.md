@@ -26,8 +26,9 @@ Live: https://jam-your-2027.vercel.app
 - [three.js](https://github.com/mrdoob/three.js) for the 3D jar (toon-shaded, outlined)
 - [GSAP + SplitText](https://github.com/greensock/GSAP) for motion
 - Canvas for the cards and meme art
-- Fonts, all open licence (SIL OFL) and self-hosted:
-  - Big Shoulders Display (Chicago Design)
-  - Schibsted Grotesk (Schibsted)
-  - Cascadia Mono (Microsoft)
-  - Anton (for the meme captions)
+- Fonts, all open licence (SIL OFL), from Google Fonts via [fontsource](https://github.com/fontsource/fontsource), self-hosted:
+  - Fraunces (Undercase Type) for headings
+  - Atkinson Hyperlegible (Braille Institute) for text
+  - Cascadia Mono (Microsoft) for small labels
+  - Anton for the meme captions
+- [rough-notation](https://github.com/rough-stuff/rough-notation) for the hand-drawn circles and underlines
