@@ -23,5 +23,5 @@ window.SPREAD_CONFIG = {
   PRIVACY_URL: "",
 
   // Public address of this app, printed small on the shared image and in the caption. "" = leave it off.
-  APP_URL: ""
+  APP_URL: "https://jam-your-2027.vercel.app"
 };
