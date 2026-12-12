@@ -22,178 +22,322 @@
 @font-face{font-family:'Hanken Grotesk';font-weight:700;font-display:swap;src:url(assets/fonts/hanken-grotesk-latin-700-normal.woff2) format('woff2')}
 @font-face{font-family:'Hanken Grotesk';font-weight:500;font-style:italic;font-display:swap;src:url(assets/fonts/hanken-grotesk-latin-500-italic.woff2) format('woff2')}
 @font-face{font-family:'JetBrains Mono';font-weight:500;font-display:swap;src:url(assets/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
-:root{--red:#d7192f;--deep:#8e111f;--cream:#fff4e2;--choc:#1e1412;--pink:#ffb3c4;--rose:#ff8fa3;--mute:#7b6a5e;--d:'Sofia Sans Extra Condensed','Arial Narrow',sans-serif;--b:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;--m:'JetBrains Mono',ui-monospace,monospace;color-scheme:light}
+:root{--red:#d7192f;--deep:#8e111f;--cream:#fff4e2;--choc:#1e1412;--pink:#ffb3c4;--rose:#ff8fa3;--mute:#7b6a5e;--night:#0c0908;
+--purple:#5b2a86;--blue:#2456c8;--orange:#e8902a;--green:#2f7d4a;
+--d:'Sofia Sans Extra Condensed','Arial Narrow',sans-serif;--b:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;--m:'JetBrains Mono',ui-monospace,monospace;color-scheme:light}
 *{box-sizing:border-box;margin:0;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
-body{background:var(--red);color:var(--cream);font:16px/1.45 var(--b);overflow:hidden;overscroll-behavior:none}
+html{background:var(--red);overflow-x:hidden;overflow-x:clip}
+body{background:var(--red);color:var(--cream);font:16px/1.45 var(--b);overflow-x:hidden}
+body.lock{overflow:hidden}
 button,input,a{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
 :focus-visible{outline:3px solid var(--cream);outline-offset:3px}
 [hidden]{display:none!important}
-.d{font-family:var(--d);font-weight:900;line-height:.86;letter-spacing:-.005em}
 .m{font-family:var(--m);font-weight:500;font-size:11px;letter-spacing:.02em}
-.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;overflow:hidden}
-.col{width:100%;max-width:480px;height:100%;display:flex;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) 20px max(16px,env(safe-area-inset-bottom))}
-.stripes{background-color:var(--red);background-image:repeating-linear-gradient(118deg,transparent 0 84px,rgba(120,8,22,.20) 84px 168px)}
-.grain::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px;position:relative;z-index:2}
-.word{font-family:var(--d);font-weight:900;font-size:26px;line-height:1}
-.pill{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:7px 12px;font-weight:700;font-size:12px;white-space:nowrap}
-.pill.dark{background:var(--choc);color:var(--cream)}
-.pill.line{border:1.5px solid currentColor}
-.cta{text-decoration:none;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:62px;border-radius:99px;background:var(--choc);color:var(--cream);font-weight:700;font-size:19px;box-shadow:0 10px 0 -2px rgba(30,20,18,.35);transition:transform .15s}
-.cta:active{transform:translateY(3px) scale(.99)}
-.cta .arr{display:inline-block;transition:transform .2s}
-.cta:hover .arr{transform:translateX(4px)}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 20px}
+.x3d{color:var(--cream);text-shadow:1px 1px 0 #c9b9a3,2px 2px 0 #b5a38c,3px 3px 0 var(--deep),4px 4px 0 var(--deep),5px 5px 0 var(--deep),6px 6px 0 var(--deep),7px 7px 0 #6d0c18,8px 8px 0 #6d0c18,9px 10px 14px rgba(0,0,0,.45)}
+
+.nav{position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:6px;background:var(--cream);color:var(--choc);border-radius:99px;padding:5px 5px 5px 6px;box-shadow:0 6px 24px rgba(30,20,18,.25)}
+.nav img{width:30px;height:30px;border-radius:50%;display:block}
+.nav .nm{font-family:var(--d);font-weight:900;font-size:19px;padding:0 6px 0 2px;white-space:nowrap}
+.nav a.lk{font-weight:600;font-size:12px;padding:8px;text-decoration:none;white-space:nowrap}
+.nav .go{background:var(--choc);color:var(--cream);border-radius:99px;padding:8px 14px;font-weight:700;font-size:12px;white-space:nowrap}
+@media (max-width:380px){.nav .nm{display:none}}
+
+.jam-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:64px;padding:0 34px;border-radius:99px;background:var(--red);color:var(--cream);font-family:var(--d);font-weight:900;font-size:30px;line-height:1;text-decoration:none;box-shadow:inset 0 -6px 0 var(--deep),0 10px 24px rgba(142,17,31,.35);transition:transform .15s,box-shadow .15s;overflow:hidden}
+.jam-btn:hover{transform:translateY(-2px)}
+.jam-btn:active{transform:translateY(2px);box-shadow:inset 0 -2px 0 var(--deep),0 4px 10px rgba(142,17,31,.3)}
+.jam-btn .roll{display:grid;height:1.05em;overflow:hidden}
+.jam-btn .roll span{display:block;height:1.05em;transition:transform .35s cubic-bezier(.7,0,.2,1)}
+.jam-btn:hover .roll span{transform:translateY(-100%)}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;border-radius:99px;background:var(--choc);color:var(--cream);font-weight:700;font-size:18px;text-decoration:none;box-shadow:inset 0 -5px 0 #000;transition:transform .15s}
+.cta:active{transform:translateY(2px)}
 .link{font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px;padding:10px;min-height:44px}
+
+/* hero */
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding-top:calc(max(12px,env(safe-area-inset-top)) + 64px)}
+.tiles{position:absolute;inset:-12%;display:grid;grid-template-columns:repeat(6,1fr);gap:26px;transform:rotate(-8deg) skewX(-6deg);pointer-events:none}
+.tiles i{display:block;aspect-ratio:1/1.15;border-radius:28px;background:rgba(142,17,31,.32)}
+.tiles i:nth-child(3n){background:rgba(142,17,31,.18)}
+.tiles i:nth-child(5n+2){background:transparent}
+.kicker{position:relative;z-index:4;text-align:center;padding:0 20px}
+.kicker h2{font-family:var(--d);font-weight:900;font-size:clamp(28px,4.2vw,52px);line-height:.95}
+.kicker p{margin-top:8px;font-weight:500;font-size:clamp(14px,1.4vw,17px);opacity:.95}
+.chal{display:inline-flex;gap:8px;align-items:center;background:var(--cream);color:var(--choc);border-radius:99px;padding:8px 16px;font-weight:700;font-size:14px;margin-bottom:12px}
+.chal b{color:var(--red)}
+.markwrap{position:absolute;left:0;right:0;bottom:0;z-index:1;display:flex;justify-content:center;padding:0 3vw}
+.mark{font-family:var(--d);font-weight:900;color:var(--cream);line-height:.8;text-align:center;white-space:nowrap;letter-spacing:-.01em}
+.mark .ln{display:block}
+.mark .sp{display:none}
+#heroJar{position:absolute;z-index:3;cursor:grab;touch-action:pan-y}
+.heroFallback{position:absolute;z-index:3}
+.curve{position:absolute;left:-20%;right:-20%;bottom:-30vh;height:44vh;background:var(--cream);border-radius:50% 50% 0 0/100% 100% 0 0;z-index:2}
+.herobar{position:absolute;left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom));z-index:4;display:flex;flex-direction:column;align-items:center;gap:12px;color:var(--choc)}
+.herobar .down{font-weight:600;font-size:13px;color:var(--choc);text-decoration:none;display:flex;gap:6px;align-items:center;padding:6px}
+.herobar .down i{display:inline-block;font-style:normal;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(4px)}}
+@media (max-width:719px){
+  .markwrap{bottom:calc(9vh + 40px)}
+  #heroJar,.heroFallback{width:min(48vw,210px);height:min(48vw,210px);left:50%;top:calc(max(12px,env(safe-area-inset-top)) + 160px);transform:translateX(-50%)}
+  .tiles{grid-template-columns:repeat(3,1fr)}
+}
+@media (min-width:720px){
+  .mark .ln{display:inline}
+  .mark .sp{display:inline}
+  .markwrap{bottom:calc(11vh + 30px)}
+  #heroJar,.heroFallback{width:min(24vw,320px);height:min(24vw,320px);right:4vw;top:16vh}
+}
+
+/* runway */
+.runway{position:relative;height:520vh;background:var(--night)}
+.rw-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--night)}
+.stars{position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 12% 22%,#fff9 50%,transparent 51%),radial-gradient(1px 1px at 72% 12%,#fff8 50%,transparent 51%),radial-gradient(1.5px 1.5px at 88% 46%,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 33% 64%,#fff6 50%,transparent 51%),radial-gradient(1px 1px at 58% 32%,#fff7 50%,transparent 51%),radial-gradient(1.5px 1.5px at 6% 78%,#fff6 50%,transparent 51%),radial-gradient(1px 1px at 93% 84%,#fff6 50%,transparent 51%),radial-gradient(1px 1px at 46% 8%,#fff8 50%,transparent 51%);background-size:420px 420px}
+.persp{position:absolute;inset:0;perspective:520px;perspective-origin:50% 16%;pointer-events:none}
+.road{position:absolute;left:50%;bottom:-6vh;width:min(70vw,760px);height:260vh;transform:translateX(-50%) rotateX(76deg);transform-origin:50% 100%;background-color:var(--red);transition:background-color .7s;background-image:linear-gradient(0deg,transparent 0 55%,rgba(255,244,226,.6) 55% 100%);background-size:4px 120px;background-repeat:repeat-y;background-position:50% 0;-webkit-mask-image:linear-gradient(0deg,#000 0 50%,transparent 96%);mask-image:linear-gradient(0deg,#000 0 50%,transparent 96%)}
+.road::before,.road::after{content:"";position:absolute;top:0;bottom:0;width:3px;background:rgba(255,244,226,.35)}
+.road::before{left:6%}.road::after{right:6%}
+@media (max-width:719px){.road{width:120vw}}
+.ruler{position:absolute;top:0;bottom:0;width:90px;font-family:var(--m);font-size:11px;color:rgba(255,244,226,.42);pointer-events:none}
+.ruler.l{left:14px}.ruler.r{right:14px;text-align:right}
+.ruler span{position:absolute;left:0;right:0;white-space:nowrap}
+.ruler.l span::after,.ruler.r span::before{content:"";display:inline-block;width:18px;height:1px;background:currentColor;vertical-align:middle;margin:0 6px}
+.odo{position:absolute;left:18px;bottom:max(18px,env(safe-area-inset-bottom));font-family:var(--m);font-size:12px;color:rgba(255,244,226,.8)}
+.odo b{color:var(--cream);font-weight:500}
+.idx{position:absolute;right:18px;top:50%;transform:translateY(-50%);display:grid;gap:8px;font-family:var(--m);font-size:11px;color:rgba(255,244,226,.45);text-align:right}
+.idx span::after{content:"";display:inline-block;width:7px;height:7px;border:1px solid currentColor;border-radius:50%;margin-left:8px;vertical-align:middle}
+.idx span.on{color:var(--cream)}.idx span.on::after{background:var(--cream)}
+@media (max-width:719px){.idx{display:none}.ruler{width:56px;font-size:10px}}
+.beat{position:absolute;left:0;right:0;top:24%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 22px;opacity:0;will-change:transform,opacity;pointer-events:none}
+.beat .w{font-family:var(--d);font-weight:900;font-size:clamp(100px,19vw,250px);line-height:.8;transform:rotate(-6deg)}
+.beat p{margin-top:26px;max-width:540px;font-weight:600;font-size:clamp(17px,1.8vw,22px);color:var(--cream);text-shadow:0 2px 12px rgba(0,0,0,.7)}
+.beat.final{top:20%}
+.beat.final .w{font-size:clamp(66px,11vw,160px);transform:rotate(-4deg)}
+.beat.final .jam-btn{margin-top:26px;pointer-events:auto}
+.feed{position:absolute;left:50%;top:62%;width:0;height:0;pointer-events:none}
+.mini{position:absolute;left:-120px;top:-60px;width:240px;background:#fff;color:var(--choc);border-radius:16px;padding:12px 14px;box-shadow:0 14px 30px rgba(0,0,0,.45);opacity:0;will-change:transform,opacity}
+.mini .h{display:flex;gap:8px;align-items:center;font-weight:700;font-size:11px}
+.mini .h i{width:18px;height:18px;border-radius:50%;display:block}
+.mini .h small{font-weight:500;color:var(--mute);font-size:10px;margin-left:auto}
+.mini p{margin-top:8px;font-weight:700;font-size:14px;line-height:1.2}
+.runway.static{height:auto}
+.runway.static .rw-stage{position:relative;height:auto;padding:100px 0 80px}
+.runway.static .beat{position:relative;top:auto;opacity:1;margin:0 0 70px}
+.runway.static .persp,.runway.static .feed,.runway.static .idx,.runway.static .ruler,.runway.static .odo{display:none}
+
+/* jammie section */
+.jam{background:var(--cream);color:var(--choc);padding:90px 0 70px;position:relative}
+.jam::before{left:0!important;right:0!important;border-radius:50% 50% 0 0/100% 100% 0 0}
+.jam .actions{margin-top:40px!important}
+.jam::before{content:"";position:absolute;left:-10%;right:-10%;top:-60px;height:120px;background:var(--cream);border-radius:50% 50% 0 0/100% 100% 0 0}
+.jam h2{position:relative;font-family:var(--d);font-weight:900;font-size:clamp(64px,10vw,150px);line-height:.82;color:var(--red)}
+.jam h2 em{font-style:normal;color:var(--choc)}
+.jam .lede{position:relative;margin-top:18px;max-width:640px;font-size:clamp(16px,1.6vw,20px)}
+.jam .lede b{font-weight:700}
+.bento{margin-top:34px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tile{position:relative;border-radius:22px;padding:18px;min-height:230px;display:flex;flex-direction:column;justify-content:flex-end;color:var(--cream);text-decoration:none;overflow:hidden;transition:transform .25s}
+.tile:hover{transform:translateY(-4px) rotate(-.6deg)}
+.tile .n{position:absolute;top:16px;left:18px;font-family:var(--m);font-size:11px;opacity:.85}
+.tile .ar{position:absolute;top:12px;right:12px;width:32px;height:32px;border:1.5px solid currentColor;border-radius:50%;display:grid;place-items:center;font-size:15px}
+.tile h3{font-family:var(--d);font-weight:900;font-size:clamp(46px,4.6vw,66px);line-height:.85}
+.tile p{margin-top:8px;font-size:14px;font-weight:500;line-height:1.35}
+@media (max-width:900px){.bento{grid-template-columns:1fr 1fr}.tile{min-height:180px}}
+@media (max-width:460px){.tile{min-height:165px;padding:14px}.tile p{font-size:13px}}
+.jam .actions{margin-top:30px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.foot{background:var(--choc);color:rgba(255,244,226,.8);padding:26px 0 max(26px,env(safe-area-inset-bottom));font-size:13px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+.foot a{color:var(--cream)}
+
+/* overlays */
+.over{position:fixed;inset:0;z-index:60;overflow:hidden}
+#game{background:var(--night);color:var(--cream)}
+#game .persp{perspective-origin:50% 26%}
+#game .road{height:200vh;width:min(80vw,980px);bottom:-14vh}
+.g-col{position:relative;z-index:2;height:100%;width:100%;max-width:1060px;margin:0 auto;display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) 18px max(14px,env(safe-area-inset-bottom))}
+.hud{display:flex;align-items:center;gap:10px}
+.dots{display:flex;gap:6px}
+.dots i{width:22px;height:8px;border-radius:9px;background:rgba(255,244,226,.2);display:block;transition:background .2s}
+.dots i.hit{background:var(--cream)}.dots i.miss{background:#5a4a44}.dots i.now{background:var(--pink)}
+.timer{flex:1;height:8px;border-radius:9px;background:rgba(255,244,226,.15);overflow:hidden}
+.timer b{display:block;height:100%;width:100%;background:var(--cream);transform-origin:left}
+.rnd{font-family:var(--m);font-size:12px;opacity:.85}
+#gJar{width:52px;height:52px;flex:none}
+.ask{margin:8px 0 2px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.ask h2{font-family:var(--d);font-weight:900;font-size:clamp(34px,5vw,60px);line-height:.88}
+.ask .brand{font-weight:700;font-size:14px;opacity:.8;white-space:nowrap}
+@media (max-width:519px){.ask{flex-direction:column;align-items:flex-start;gap:4px}}
+.rword{position:absolute;left:0;right:0;top:38%;text-align:center;font-family:var(--d);font-weight:900;font-size:clamp(90px,16vw,210px);line-height:.8;z-index:1;opacity:0;pointer-events:none}
+.ads{flex:1;display:grid;grid-template-rows:1fr 1fr;gap:12px;min-height:0;margin-top:12px;position:relative;z-index:2}
+@media (min-width:820px){.ads{flex:none;grid-template-rows:none;grid-template-columns:1fr 1fr;gap:24px;margin:auto 0}}
+.ad{position:relative;text-align:left;background:#fff;color:var(--choc);border-radius:22px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.5);transition:transform .15s,box-shadow .2s,opacity .2s;height:100%}
+@media (min-width:820px){.ad{height:auto;min-height:min(46vh,360px);padding:20px 22px}.ad:hover{transform:translateY(-6px) rotate(-.5deg)}}
+.ad:active{transform:scale(.98)}
+.ad .hd{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px}
+.ad .av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-family:var(--d);font-weight:900;font-size:16px;color:var(--cream);flex:none}
+.ad .sp{font-weight:500;color:var(--mute);font-size:11px}
+.ad .key{margin-left:auto;font-family:var(--m);font-size:11px;color:var(--mute);border:1px solid #e2d3bd;border-radius:6px;padding:2px 7px}
+@media (max-width:819px){.ad .key{display:none}}
+.ad .hook{font-weight:700;font-size:clamp(22px,6.4vw,30px);line-height:1.17;letter-spacing:-.01em;flex:1;display:flex;align-items:center}
+@media (min-width:820px){.ad .hook{font-size:clamp(26px,2.6vw,36px)}}
+.ad .bar{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;border-top:1.5px dashed #e2d3bd;padding-top:8px;color:var(--mute)}
+.ad .bar b{background:var(--choc);color:var(--cream);border-radius:99px;padding:4px 10px;font-size:11px}
+.ad.pick{box-shadow:0 0 0 5px var(--cream),0 18px 40px rgba(0,0,0,.5)}
+.ad.dim{opacity:.35;filter:grayscale(.6)}
+.badge{position:absolute;top:12px;right:12px;background:var(--red);color:var(--cream);border-radius:99px;padding:5px 10px;font-weight:700;font-size:11px}
+.why{min-height:50px;margin-top:12px;font-weight:600;font-size:15px;display:flex;gap:10px;align-items:center;position:relative;z-index:2}
+.why .tag{font-family:var(--d);font-weight:900;font-size:28px;flex:none}
+.why .tag.ok{color:var(--pink)}
+@media (min-width:820px){.why{justify-content:center;font-size:17px;margin-bottom:4vh}}
+
+#result{background:var(--red);overflow-y:auto;overflow-x:hidden}
+#result .tiles{position:fixed}
+.r-col{position:relative;z-index:2;width:100%;max-width:1160px;margin:0 auto;padding:calc(max(12px,env(safe-area-inset-top)) + 64px) 20px max(24px,env(safe-area-inset-bottom))}
+.r-grid{display:grid;gap:22px}
+@media (min-width:900px){.r-grid{grid-template-columns:1.1fr .9fr;align-items:center;gap:48px}}
+.r-you{display:flex;align-items:flex-end;justify-content:space-between}
+#rJar{width:120px;height:120px;margin-right:-10px;display:block}
+.rFallback{width:90px}
+.title{font-family:var(--d);font-weight:900;font-size:96px;line-height:.84;white-space:nowrap;margin:4px 0 8px}
+.line{font-weight:700;font-size:clamp(18px,1.8vw,22px)}.line b{color:var(--pink)}
+.rdots{display:flex;gap:6px;margin:12px 0 8px}
+.rdots i{width:34px;height:10px;border-radius:9px;display:block;background:rgba(255,244,226,.3)}.rdots i.hit{background:var(--cream)}
+.flavor{font-style:italic;font-weight:500;opacity:.95}
+.namebox{margin-top:16px;display:flex;align-items:center;gap:8px;background:rgba(30,20,18,.18);border-radius:16px;padding:6px 6px 6px 14px;max-width:480px}
+.namebox label{font-weight:700;font-size:13px;white-space:nowrap}
+.namebox input{flex:1;background:var(--cream);color:var(--choc);border:0;border-radius:11px;padding:11px 12px;font-size:16px;font-weight:600}
+.sharebox{margin-top:12px;max-width:480px}
+.sharebox .more{display:block;margin:2px auto 0;color:var(--cream)}
+.cardview{display:flex;justify-content:center}
+.cardview img{width:min(100%,380px);border-radius:18px;transform:rotate(3deg);box-shadow:0 24px 50px rgba(30,20,18,.45)}
+@media (max-width:899px){.cardview{display:none}}
+.jcard{margin-top:30px;background:var(--cream);color:var(--choc);border-radius:26px;padding:22px;display:grid;gap:12px}
+@media (min-width:900px){.jcard{grid-template-columns:1.3fr 1fr;align-items:center;padding:30px 34px;gap:12px 40px}.jcard .m{grid-column:1/-1}}
+.jcard h3{font-family:var(--d);font-weight:900;font-size:clamp(40px,4.4vw,64px);line-height:.86}
+.jcard h3 em{font-style:normal;color:var(--red)}
+.jcard p{font-size:15px}
+.jcard .cta{background:var(--red);box-shadow:inset 0 -5px 0 var(--deep);font-size:17px}
+.r-foot{display:flex;align-items:center;gap:4px 10px;margin-top:10px;flex-wrap:wrap}
+.r-foot .link{color:var(--cream)}
+.r-foot small{opacity:.75;font-size:12px;margin-left:auto}
+
+.sheet{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center;background:rgba(30,20,18,.55)}
+@media (min-width:720px){.sheet{align-items:center}.sheet .in{border-radius:26px!important}}
+.sheet .in{width:100%;max-width:480px;max-height:92svh;overflow:auto;background:var(--cream);color:var(--choc);border-radius:26px 26px 0 0;padding:20px 20px max(22px,env(safe-area-inset-bottom));display:grid;gap:10px}
+.sheet h3{font-family:var(--d);font-weight:900;font-size:42px;line-height:.9}
+.opt{display:flex;align-items:center;gap:14px;min-height:58px;padding:10px 14px;border:2px solid var(--choc);border-radius:16px;background:#fff;text-align:left;font-weight:700;font-size:16px;text-decoration:none;color:var(--choc)}
+.opt .sq{width:34px;height:34px;border-radius:10px;flex:none;display:grid;place-items:center;color:#fff;font-family:var(--d);font-weight:900;font-size:18px}
+.opt small{display:block;font-weight:500;color:var(--mute);font-size:12px}
+.close{justify-self:center;font-weight:700;padding:10px 20px;min-height:44px}
+.preview{width:46%;justify-self:center;border-radius:12px;box-shadow:0 8px 24px rgba(30,20,18,.25)}
+@media (min-width:720px){.preview{display:none}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,200px);background:var(--choc);color:var(--cream);padding:12px 18px;border-radius:99px;font-weight:700;z-index:90;transition:transform .3s;max-width:90vw;text-align:center}
+.toast.on{transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
-<style>
-#land .col{justify-content:space-between}
-.stage{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:0}
-#jarCanvas,#jarCanvas2{width:min(62vw,250px);aspect-ratio:1;display:block;touch-action:pan-y;cursor:grab}
-.jarFallback{width:min(46vw,190px)}
-.challenge{background:var(--cream);color:var(--choc);border-radius:16px;padding:10px 14px;font-weight:700;font-size:14px;display:flex;gap:10px;align-items:center;margin-bottom:6px}
-.challenge b{color:var(--red)}
-h1.hero{font-size:clamp(58px,17vw,92px);text-align:left;width:100%}
-h1.hero em{font-style:normal;color:var(--pink)}
-.sub{margin-top:12px;font-weight:600;font-size:15px;opacity:.92;width:100%}
-.sub span{display:inline-block;margin-right:12px}
-.go{display:grid;gap:4px;justify-items:center;margin-top:16px}
-.curve{position:absolute;left:-15%;right:-15%;bottom:-70px;height:120px;background:var(--cream);border-radius:50%;z-index:0}
-</style>
-<section id="land" class="screen stripes grain" aria-labelledby="h-land">
-  <div class="curve" aria-hidden="true"></div>
-  <div class="col">
-    <div class="top"><span class="word">stop the scroll</span><span class="pill dark">made with jammie</span></div>
-    <div class="stage">
-      <canvas id="jarCanvas" aria-label="a 3D jammie jar you can spin"></canvas>
-      <img class="jarFallback" src="assets/jammie-jar.svg" alt="" hidden>
+<nav class="nav" aria-label="stop the scroll">
+  <img src="assets/favicon.svg" alt=""><span class="nm">stop the scroll</span>
+  <a class="lk" href="#jammie">what’s jammie?</a>
+  <button class="go" id="navPlay">play →</button>
+</nav>
+
+<main id="page">
+  <section class="hero" id="top" aria-labelledby="h-hero">
+    <div class="tiles" aria-hidden="true"></div>
+    <div class="kicker">
+      <div class="chal" id="chal" hidden><span id="chalTxt"></span></div>
+      <h2 id="h-hero">two ads. one stops the scroll. can you tell?</h2>
+      <p id="heroSub">keep scrolling, or just play. 5 rounds · 20 seconds · no sign-up.</p>
     </div>
-    <div style="position:relative;z-index:2">
-      <div class="challenge" id="chal" hidden><span id="chalTxt"></span></div>
-      <h1 class="hero d" id="h-land">two ads.<br>one stops the scroll. <em>can you tell?</em></h1>
-      <p class="sub"><span>5 rounds</span><span>20 seconds</span><span>no sign-up</span></p>
-      <div class="go">
-        <button class="cta" id="play"><span id="playTxt">play</span> <span class="arr" aria-hidden="true">→</span></button>
-        <button class="link" id="whatJ" style="color:var(--choc)">what’s jammie?</button>
+    <canvas id="heroJar" aria-label="a 3D jammie jar. drag to spin it"></canvas>
+    <img class="heroFallback" src="assets/jammie-jar.svg" alt="" hidden>
+    <div class="markwrap"><h1 class="mark" id="mark"><span class="ln">stop</span><span class="sp"> </span><span class="ln">the scroll</span></h1></div>
+    <div class="curve" aria-hidden="true"></div>
+    <div class="herobar">
+      <button class="jam-btn" id="play"><span class="roll"><span id="playTxt">let’s play</span><span>20 seconds →</span></span></button>
+      <a class="down" href="#runway">or keep scrolling <i aria-hidden="true">↓</i></a>
+    </div>
+  </section>
+
+  <section class="runway" id="runway" aria-label="the scroll">
+    <div class="rw-stage">
+      <div class="stars" aria-hidden="true"></div>
+      <div class="persp" aria-hidden="true"><div class="road" id="road"></div></div>
+      <div class="ruler l" aria-hidden="true"></div>
+      <div class="ruler r" aria-hidden="true"></div>
+      <div class="feed" aria-hidden="true" id="feed"></div>
+      <div class="beat" data-c="#d7192f"><div class="w x3d">scroll.</div><p>ads fly past your thumb all day.</p></div>
+      <div class="beat" data-c="#5b2a86"><div class="w x3d">flick.</div><p>most get one flick and they’re gone.</p></div>
+      <div class="beat" data-c="#2456c8"><div class="w x3d">flick.</div><p>“premium quality.” “for every occasion.” flick, flick.</p></div>
+      <div class="beat" data-c="#e8902a"><div class="w x3d">stop.</div><p>then one line makes your thumb freeze.</p></div>
+      <div class="beat final" data-c="#d7192f"><div class="w x3d">can you spot it?</div><p>two ads, five rounds. pick the one that stops the scroll.</p><button class="jam-btn" id="play2"><span class="roll"><span>let’s play</span><span>20 seconds →</span></span></button></div>
+      <div class="idx" aria-hidden="true" id="idx"><span>scroll</span><span>flick</span><span>flick</span><span>stop</span><span>play</span></div>
+      <div class="odo" aria-hidden="true">you’ve scrolled <b id="odo">0</b> px</div>
+    </div>
+  </section>
+
+  <section class="jam" id="jammie" aria-labelledby="h-jam">
+    <div class="wrap">
+      <h2 id="h-jam">you spot them. <em>jammie writes them.</em></h2>
+      <p class="lede">jammie reads a brand’s website, store, ads and reviews, then brings fresh ideas every morning, already drafted. the team approves them, changes them, or passes. <b>nothing ships without their yes.</b></p>
+      <div class="bento">
+        <a class="tile wl" style="background:var(--red)" href="#" target="_blank" rel="noopener"><span class="n">01</span><span class="ar" aria-hidden="true">→</span><h3>ads</h3><p>fresh ads drafted every morning, before the old one tires.</p></a>
+        <a class="tile wl" style="background:var(--purple)" href="#" target="_blank" rel="noopener"><span class="n">02</span><span class="ar" aria-hidden="true">→</span><h3>social</h3><p>reels, stories and posts, scripted and ready to approve.</p></a>
+        <a class="tile wl" style="background:var(--blue)" href="#" target="_blank" rel="noopener"><span class="n">03</span><span class="ar" aria-hidden="true">→</span><h3>emails</h3><p>welcome, cart and win-back emails, written and ready.</p></a>
+        <a class="tile wl" style="background:var(--choc)" href="#" target="_blank" rel="noopener"><span class="n">04</span><span class="ar" aria-hidden="true">→</span><h3>waitlist</h3><p>run a D2C brand? get on jammie’s waitlist.</p></a>
+      </div>
+      <div class="actions">
+        <a class="jam-btn wl" href="#" target="_blank" rel="noopener"><span class="roll"><span>join jammie’s waitlist</span><span>jammie.ai →</span></span></a>
+        <button class="link" id="play3" style="color:var(--choc)">or play first</button>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+  <footer class="foot"><div class="wrap"><span>stop the scroll · an experiment made for jammie’s builder challenge. not an official jammie product.</span><a href="https://jammie.ai/" target="_blank" rel="noopener">jammie.ai ↗</a></div></footer>
+</main>
 
-<style>
-#game{background:var(--cream);color:var(--choc)}
-.hud{display:flex;align-items:center;gap:10px}
-.dots{display:flex;gap:6px}
-.dots i{width:22px;height:8px;border-radius:9px;background:#ecdcc4;display:block;transition:background .2s}
-.dots i.hit{background:var(--red)}.dots i.miss{background:var(--choc)}.dots i.now{background:var(--pink)}
-.timer{flex:1;height:8px;border-radius:9px;background:#ecdcc4;overflow:hidden}
-.timer b{display:block;height:100%;width:100%;background:var(--red);transform-origin:left}
-.ask{margin:14px 0 4px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.ask h2{font-size:34px}
-.ask .m{color:var(--mute)}
-.brand{font-weight:700;font-size:14px;color:var(--mute);margin-bottom:10px}
-.ads{flex:1;display:grid;grid-template-rows:1fr 1fr;gap:12px;min-height:0}
-.ad{position:relative;text-align:left;background:#fff;border:2px solid var(--choc);border-radius:22px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;overflow:hidden;box-shadow:0 6px 0 var(--choc);transition:transform .12s}
-.ad:active{transform:translateY(3px);box-shadow:0 3px 0 var(--choc)}
-.ad .hd{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px}
-.ad .av{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-family:var(--d);font-weight:900;font-size:15px;color:var(--cream);flex:none}
-.ad .sp{font-weight:500;color:var(--mute);font-size:11px}
-.ad .hook{font-weight:700;font-size:clamp(22px,6.6vw,30px);line-height:1.18;letter-spacing:-.01em;flex:1;display:flex;align-items:center}
-.ad .bar{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;border-top:1.5px dashed #e2d3bd;padding-top:8px;color:var(--mute)}
-.ad .bar b{background:var(--choc);color:var(--cream);border-radius:99px;padding:4px 10px;font-size:11px}
-.ad.pick{border-color:var(--red);box-shadow:0 6px 0 var(--red)}
-.ad.dim{opacity:.38}
-.badge{position:absolute;top:10px;right:10px;background:var(--red);color:var(--cream);border-radius:99px;padding:5px 10px;font-weight:700;font-size:11px}
-.why{min-height:46px;margin-top:10px;font-weight:600;font-size:14px;display:flex;gap:8px;align-items:center}
-.why .tag{font-family:var(--d);font-weight:900;font-size:24px;flex:none}
-.why .tag.ok{color:var(--red)}
-</style>
-<section id="game" class="screen" hidden aria-label="the game">
-  <div class="col">
-    <div class="hud"><div class="dots" id="dots"></div><div class="timer" aria-hidden="true"><b id="bar"></b></div><span class="m" id="rnd">1/5</span></div>
-    <div class="ask"><h2 class="d">which one stops your scroll?</h2></div>
-    <div class="brand" id="brand"></div>
+<section id="game" class="over" hidden aria-label="the game">
+  <div class="stars" aria-hidden="true"></div>
+  <div class="persp" aria-hidden="true"><div class="road" id="groad"></div></div>
+  <div class="rword x3d" id="rword" aria-hidden="true"></div>
+  <div class="g-col">
+    <div class="hud"><canvas id="gJar" aria-hidden="true"></canvas><div class="dots" id="dots"></div><div class="timer" aria-hidden="true"><b id="bar"></b></div><span class="rnd" id="rnd">1/5</span></div>
+    <div class="ask"><h2>which one stops your scroll?</h2><span class="brand" id="brand"></span></div>
     <div class="ads" id="ads"></div>
     <div class="why" id="why" aria-live="polite"></div>
   </div>
 </section>
 
-<style>
-#result{overflow-y:auto;overflow-x:hidden;display:block}
-#result .col{height:auto;min-height:100%}
-.you{margin-top:6px;height:118px;display:flex;align-items:flex-end;justify-content:space-between}
-.you .m{opacity:.85}
-.title{font-size:96px;white-space:nowrap;margin:2px 0 6px;color:var(--cream)}
-.line{font-weight:700;font-size:18px}
-.line b{color:var(--pink)}
-.rdots{display:flex;gap:6px;margin:12px 0 6px}
-.rdots i{width:34px;height:10px;border-radius:9px;display:block;background:rgba(255,244,226,.3)}
-.rdots i.hit{background:var(--cream)}
-.flavor{font-style:italic;font-weight:500;opacity:.92}
-.resjar{width:128px;margin-right:-10px}
-#jarCanvas2{width:128px}
-.resjar .jarFallback{width:92px;margin:0 16px 8px 0}
-.namebox{margin-top:16px;display:flex;align-items:center;gap:8px;background:rgba(255,244,226,.14);border-radius:14px;padding:6px 6px 6px 14px}
-.namebox label{font-weight:700;font-size:13px;white-space:nowrap}
-.namebox input{flex:1;background:var(--cream);color:var(--choc);border:0;border-radius:10px;padding:11px 12px;font-size:16px;font-weight:600}
-.share{margin-top:12px}
-.more{display:block;margin:2px auto 0;color:var(--cream)}
-.jcard{margin-top:18px;background:var(--cream);color:var(--choc);border-radius:24px;padding:18px;display:grid;gap:10px;position:relative;overflow:hidden}
-.jcard h3{font-size:40px}
-.jcard h3 em{font-style:normal;color:var(--red)}
-.jcard p{font-size:15px}
-.jcard .cta{background:var(--red);box-shadow:0 8px 0 -2px rgba(142,17,31,.5);font-size:17px;min-height:56px}
-.again{display:block;margin:8px auto 0;color:var(--cream)}
-.foot{opacity:.75;font-size:12px;text-align:center;margin-top:8px}
-</style>
-<section id="result" class="screen stripes grain" hidden aria-labelledby="h-res">
-  <div class="col" style="position:relative">
-    <div class="top"><span class="word">stop the scroll</span><span class="pill dark">made with jammie</span></div>
-    <div class="you"><span class="m">you are a</span><div class="resjar"><canvas id="jarCanvas2" aria-hidden="true"></canvas><img class="jarFallback" src="assets/jammie-jar.svg" alt="" hidden></div></div>
-    <h2 class="title d" id="h-res"></h2>
-    <p class="line" id="rline"></p>
-    <div class="rdots" id="rdots"></div>
-    <p class="flavor" id="flavor"></p>
-    <div class="namebox"><label for="name">put your name on it</label><input id="name" maxlength="18" autocomplete="given-name" placeholder="your name"></div>
-    <button class="cta share" id="shareBtn">share &amp; challenge friends <span class="arr" aria-hidden="true">↗</span></button>
-    <button class="link more" id="moreBtn">more ways to share</button>
+<section id="result" class="over" hidden aria-labelledby="h-res">
+  <div class="tiles" aria-hidden="true"></div>
+  <div class="r-col">
+    <div class="r-grid">
+      <div>
+        <div class="r-you"><span class="m">you are a</span><div><canvas id="rJar" aria-hidden="true"></canvas><img class="rFallback" src="assets/jammie-jar.svg" alt="" hidden></div></div>
+        <h2 class="title" id="h-res"></h2>
+        <p class="line" id="rline"></p>
+        <div class="rdots" id="rdots"></div>
+        <p class="flavor" id="flavor"></p>
+        <div class="namebox"><label for="name">put your name on it</label><input id="name" maxlength="18" autocomplete="given-name" placeholder="your name"></div>
+        <div class="sharebox">
+          <button class="cta" id="shareBtn">share &amp; challenge friends <span aria-hidden="true">↗</span></button>
+          <button class="link more" id="moreBtn">more ways to share</button>
+        </div>
+      </div>
+      <div class="cardview"><img id="cardImg" alt="your share card"></div>
+    </div>
     <div class="jcard">
       <span class="m" style="color:var(--red)">you just judged 5 ads. jammie writes them.</span>
-      <h3 class="d">fresh scroll-stoppers for your brand, <em>every morning.</em></h3>
-      <p>jammie reads your store, ads and reviews, then drafts new ads, posts and emails. your team picks what ships.</p>
-      <a class="cta" id="waitlist" href="#" target="_blank" rel="noopener">join jammie’s waitlist <span class="arr" aria-hidden="true">→</span></a>
+      <h3>fresh scroll-stoppers for your brand, <em>every morning.</em></h3>
+      <div><p>jammie reads your store, ads and reviews, then drafts new ads, posts and emails. your team picks what ships.</p>
+      <a class="cta wl" href="#" target="_blank" rel="noopener" style="margin-top:12px">join jammie’s waitlist <span aria-hidden="true">→</span></a></div>
     </div>
-    <button class="link again" id="again">play again</button>
-    <p class="foot">an experiment made for jammie’s builder challenge · not an official jammie product</p>
+    <div class="r-foot"><button class="link" id="again">play again</button><button class="link" id="home">back to the start</button><small>made for jammie’s builder challenge · not an official jammie product</small></div>
   </div>
 </section>
 
-<style>
-.sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(30,20,18,.5)}
-.sheet .in{width:100%;max-width:480px;background:var(--cream);color:var(--choc);border-radius:26px 26px 0 0;padding:20px 20px max(22px,env(safe-area-inset-bottom));display:grid;gap:10px}
-.sheet h3{font-size:40px}
-.opt{display:flex;align-items:center;gap:14px;min-height:58px;padding:10px 14px;border:2px solid var(--choc);border-radius:16px;background:#fff;text-align:left;font-weight:700;font-size:16px;text-decoration:none}
-.opt .sq{width:34px;height:34px;border-radius:10px;flex:none;display:grid;place-items:center;color:#fff;font-family:var(--d);font-weight:900;font-size:18px}
-.opt small{display:block;font-weight:500;color:var(--mute);font-size:12px}
-.close{justify-self:center;font-weight:700;padding:10px 20px;min-height:44px}
-.preview{width:46%;justify-self:center;border-radius:12px;box-shadow:0 8px 24px rgba(30,20,18,.25)}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,200px);background:var(--choc);color:var(--cream);padding:12px 18px;border-radius:99px;font-weight:700;z-index:60;transition:transform .3s;max-width:90vw;text-align:center}
-.toast.on{transform:translate(-50%,0)}
-</style>
-<div class="sheet" id="jSheet" hidden role="dialog" aria-modal="true" aria-labelledby="h-j"><div class="in">
-  <h3 class="d" id="h-j">what’s jammie?</h3>
-  <p>jammie reads a brand’s store, ads and reviews, then brings fresh ads, posts and emails, already drafted, every morning. your team approves what ships. nothing goes out without your yes.</p>
-  <a class="opt" id="waitlist2" href="#" target="_blank" rel="noopener"><span class="sq" style="background:var(--red)">j</span><span>join jammie’s waitlist<small>for growing D2C brands and their marketing teams</small></span></a>
-  <p class="m" style="color:var(--mute)">stop the scroll is an experiment made for jammie’s builder challenge.</p>
-  <button class="close" data-close>close</button>
-</div></div>
 <div class="sheet" id="sSheet" hidden role="dialog" aria-modal="true" aria-labelledby="h-s"><div class="in">
-  <h3 class="d" id="h-s">challenge your people</h3>
+  <h3 id="h-s">challenge your people</h3>
   <img class="preview" id="preview" alt="your result card">
   <button class="opt" data-share="ig"><span class="sq" style="background:linear-gradient(45deg,#f9a825,#e1306c,#833ab4)">ig</span><span>instagram story<small>saves the card, opens instagram</small></span></button>
   <button class="opt" data-share="li"><span class="sq" style="background:#0a66c2">in</span><span>linkedin post<small>caption copied, card saved</small></span></button>
@@ -205,6 +349,7 @@ h1.hero em{font-style:normal;color:var(--pink)}
 <canvas id="card" width="1080" height="1350" hidden></canvas>
 
 <script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/SplitText.min.js"></script>
 <script type="module" src="app.js"></script>
 </body>
