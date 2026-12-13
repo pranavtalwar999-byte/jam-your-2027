@@ -187,6 +187,8 @@ a{text-underline-offset:.2em;text-decoration-thickness:1px}
 .lc-flav{margin-top:8px;font-size:16px;color:#43322a}
 #lcMemeFor{margin-top:0}
 canvas.sandwich+.lc-flav{margin-top:4px;font-size:17px}
+#lcFlav{font-size:23px;line-height:1.25}
+@media (max-width:520px){#lcFlav{font-size:21px}}
 .lc-flav b{color:var(--red)}
 canvas.sandwich{display:block;width:100%;height:auto;margin:10px 0 0}
 canvas.memeart{display:block;width:100%;height:auto;margin:14px 0 16px;border-radius:var(--r2);box-shadow:0 0 0 1.5px var(--choc),var(--sh2)}
@@ -196,8 +198,9 @@ canvas.memeart{display:block;width:100%;height:auto;margin:14px 0 16px;border-ra
 .facts .ft{font:600 20px/1.1 var(--d);letter-spacing:-.01em;color:var(--choc)}
 .fx{display:grid;grid-template-columns:104px 1fr;gap:18px;align-items:center;margin-top:12px}
 .jarviz{display:block;width:104px;height:auto;overflow:visible}
-.moodlist{list-style:none;padding:0;margin:0;display:grid;gap:9px}
-.moodlist li{display:grid;grid-template-columns:62px 1fr;gap:12px;align-items:center}
+.moodlist{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:0}
+.moodlist li{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;padding:8px 0;border-bottom:1px solid rgb(30 20 18 / .08)}
+.moodlist li:last-child{border-bottom:0}
 .moodlist .pct{font:600 23px/1 var(--d);white-space:nowrap;letter-spacing:-.02em;color:var(--c);font-variant-numeric:tabular-nums;text-align:right}
 .moodlist li.top .pct{font-size:30px}
 .moodlist b{display:block;font-size:15px;line-height:1.2;color:var(--choc)}
@@ -205,7 +208,7 @@ canvas.memeart{display:block;width:100%;height:auto;margin:14px 0 16px;border-ra
 .moodlist li.zero{opacity:.45}
 .verdict{margin-top:14px;padding-top:12px;border-top:1px dashed rgb(30 20 18 / .25);font-size:15px;line-height:1.45;color:#43322a}
 .verdict b{color:var(--choc)}
-@media (max-width:520px){.facts{padding:14px 12px 12px}.fx{grid-template-columns:70px 1fr;gap:12px}.jarviz{width:70px}.moodlist{gap:7px}.moodlist li{grid-template-columns:48px 1fr;gap:8px}.moodlist .pct{font-size:19px}.moodlist li.top .pct{font-size:24px}.moodlist b{font-size:15px}.moodlist small{display:none}.moodlist li{min-height:30px}}
+@media (max-width:520px){.facts{padding:14px 14px 12px}.moodlist li{grid-template-columns:54px 1fr;gap:10px;padding:7px 0}.moodlist .pct{font-size:21px}.moodlist li.top .pct{font-size:26px}}
 .lc-draft{margin-top:16px;background:#fff;border:1.5px dashed rgb(30 20 18 / .45);border-radius:var(--r2);padding:12px 14px}
 .lc-draft .mono{color:var(--red)}
 .lc-draft p{font-weight:700;font-size:16px;line-height:1.4;margin-top:6px;color:var(--choc)}
@@ -348,7 +351,7 @@ canvas.memeart{display:block;width:100%;height:auto;margin:14px 0 16px;border-ra
             <p class="lc-flav">2026 tasted like: <b id="lcFlav"></b></p>
             <p class="lc-flex" id="lcFlex"></p>
             <div class="facts">
-              <div class="ft">Your 2026, layer by layer</div>
+              <div class="ft">Your 2026, by mood</div>
               <div id="facts"></div>
             </div>
             <div class="lc-draft"><span class="mono">jammie’s tip for 2027</span><p id="lcTip"></p></div>

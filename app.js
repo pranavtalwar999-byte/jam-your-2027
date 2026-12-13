@@ -241,7 +241,6 @@ async function reveal() {
       .from(".lc-top, .lc-foot", { opacity: 0, duration: .4 }, .3);
     if (window.SplitText) tl.from(split($("#lcBrand")).words, { yPercent: 110, duration: .6, stagger: .04 }, .35);
     tl.from("#lcType", { scale: 1.5, opacity: 0, duration: .32, ease: "power3.in" }, .75)
-      .from("#facts .layer", { scaleY: 0, transformOrigin: "50% 100%", duration: .7, stagger: .12, ease: "power2.out" }, .85)
       .from("#facts .moodlist li", { x: 10, opacity: 0, duration: .45, stagger: .06, clearProps: "transform,opacity" }, .9)
       .from("#sandMini", { y: 20, opacity: 0, duration: .6 }, .5)
       .from(".lc-draft, .lc-flex", { y: 14, opacity: 0, stagger: .1, duration: .5 }, 1.05)
@@ -271,7 +270,7 @@ function moodJar(mix) {
     `<li class="${i === 0 ? "top" : ""}${mix.pct[m] ? "" : " zero"}" style="--c:${MOOD_INK[m]}"><span class="pct">${mix.pct[m]}%</span><span><b>${sc(m)}</b><small>${MOOD_SUB[m]}</small></span></li>`).join("");
   const [a, b, c] = order, pct = mix.pct;
   const verdict = !b ? `All <b>${a}</b>. A one-flavour year.` : `Mostly <b>${a}</b>, with a spoon of <b>${b}</b>${c ? ` and a pinch of <b>${c}</b>` : ""}.`;
-  return `<div class="fx">${svg}<ol class="moodlist">${list}</ol></div><p class="verdict">${verdict}</p>`;
+  return `<ol class="moodlist">${list}</ol><p class="verdict">${verdict}</p>`;
 }
 function fillLabels() {
   $("#lcBatch").textContent = `made ${R.made}`;
