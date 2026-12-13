@@ -1,7 +1,7 @@
 // Counts each step of the jam your 2026 funnel: anonymous counters only (no names, no IPs, no answers stored).
 import { ready, pipeline } from "./_kv.js";
 const EVENTS = new Set(["land", "type", "start", "result", "share_tap", "share_more", "share_done", "what_jammie", "waitlist", "replay"]);
-const SANDWICHES = /^[a-z+]{3,14}$/, MEMES = new Set(["nihilist", "punch", "canon", "kidney", "money", "maxxing", "twenty", "sixseven", "krrish", "shield", "kindachic", "new2016", "jaldi", "sax", "clapcat"]);
+const SANDWICHES = /^[a-z+]{3,14}$/, MEMES = new Set(["sapne", "scream", "moye", "choti", "pineapple", "sonam"]);
 const VIA = new Set(["native", "ig", "li", "wa", "copy", "dl"]);
 export default async function handler(req, res) {
   res.setHeader("cache-control", "no-store");

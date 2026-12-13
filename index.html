@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Jam your 2026 · made with jammie</title>
-<meta name="description" content="Who’s unwrapping 2026? Five quick taps, and every answer is a scoop of jam. Out come two cards to share: your 2026 as a sandwich, and as a meme.">
+<meta name="description" content="What’s your jam of 2026? Five quick taps, and every answer is a scoop of jam. Out come two cards to share: your 2026 as a sandwich, and as a meme.">
 <link rel="canonical" href="https://jam-your-2027.vercel.app/">
-<meta property="og:title" content="Who’s unwrapping 2026?">
+<meta property="og:title" content="What’s your jam of 2026?">
 <meta property="og:description" content="Five taps, about 20 seconds. Get your 2026 sandwich and your 2026 meme, made with jammie.">
 <meta property="og:image" content="https://jam-your-2027.vercel.app/assets/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -112,7 +112,7 @@ a{text-underline-offset:.2em;text-decoration-thickness:1px}
 .jarFallback{width:min(46vw,260px)}
 .plate{position:absolute;bottom:4.5%;left:50%;width:62%;height:64px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(60% 60% at 50% 40%,#fffdf8,#f6ead5);border:1.5px solid var(--choc);box-shadow:inset 0 -9px 0 #ead9bb,0 18px 30px -12px rgb(60 30 20 / .35);z-index:0}
 .sticker{position:absolute;top:11%;right:7%;z-index:2;transform:rotate(8deg);background:var(--yellow);border:1.5px solid var(--choc);border-radius:50%;width:104px;height:104px;display:grid;place-content:center;text-align:center;font:700 22px/1 var(--d);letter-spacing:-.01em;color:var(--choc);box-shadow:var(--sh2)}
-.sticker small{display:block;font:600 9.5px/1 var(--m);letter-spacing:.08em;text-transform:uppercase;margin-top:5px}
+.sticker small{display:block;font:italic 500 15px/1 var(--d);letter-spacing:0;margin-bottom:3px}
 .panel{position:relative;background:var(--paper);border:var(--line2);border-radius:var(--r4);padding:clamp(20px,3vw,36px);box-shadow:var(--sh3)}
 .chal{display:flex;gap:10px;align-items:center;background:#fff3c4;border:1px solid #f0d77a;border-radius:var(--r2);padding:10px 14px;font-size:15px;margin-bottom:16px;color:var(--choc)}
 .chal b{color:var(--red)}
@@ -127,17 +127,17 @@ a{text-underline-offset:.2em;text-decoration-thickness:1px}
 .namefield input:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 4px rgb(215 25 47 / .14)}
 .pick{margin-top:22px;font-weight:700;font-size:15px;color:var(--choc)}
 .groups{margin-top:8px;display:grid;gap:10px}
-.grp{display:flex;align-items:center;gap:14px;text-align:left;padding:12px 16px 12px 12px;border:var(--line2);border-radius:var(--r3);background:#fff;box-shadow:var(--sh1);transition:transform .2s var(--out),box-shadow .2s var(--out),border-color .2s}
+.grp{display:flex;align-items:center;gap:14px;text-align:left;padding:12px 16px 12px 12px;border:var(--line2);border-radius:var(--r3);background:#fff;box-shadow:var(--sh1);transition:box-shadow .2s var(--out),border-color .2s}
 .grp .gi{flex:none;width:44px;height:44px;border-radius:12px;background:var(--cream);border:var(--line);display:grid;place-items:center;color:var(--red);transition:background .2s,color .2s}
 .grp .gi .ic{width:22px;height:22px}
 .grp b{display:block;font:600 19px/1.15 var(--d);letter-spacing:-.012em;color:var(--choc)}
 .grp small{display:block;margin-top:3px;font-size:14px;line-height:1.35;color:var(--mute)}
 .grp>span:nth-child(2){flex:1}
 .grp .go{color:var(--choc);transition:transform .25s var(--out)}
-.grp:hover{transform:translateY(-1px);border-color:rgb(215 25 47 / .5);box-shadow:var(--sh2)}
+.grp:hover{border-color:rgb(215 25 47 / .5);box-shadow:var(--sh2)}
 .grp:hover .gi{background:var(--red);color:#fff;border-color:var(--red)}
 .grp:hover .go{transform:translateX(3px)}
-.grp:active{transform:translateY(1px);box-shadow:var(--sh1)}
+.grp:active{box-shadow:var(--sh1);background:#fffaf3}
 .hint{margin-top:14px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--mute)}
 .hint span{display:inline-flex;align-items:center;gap:6px}
 .hint .ic{width:15px;height:15px;color:#9a8574}
@@ -155,15 +155,15 @@ a{text-underline-offset:.2em;text-decoration-thickness:1px}
 .qkind{color:var(--red)}
 .q h2{margin-top:8px;font-size:var(--s3);line-height:1.1}
 .chips{margin-top:20px;display:grid;gap:10px}
-.chip{position:relative;display:flex;align-items:center;gap:14px;min-height:58px;padding:10px 16px 10px 10px;text-align:left;border:var(--line2);border-radius:var(--r2);background:#fff;font-size:17px;line-height:1.3;color:var(--choc);box-shadow:var(--sh1);transition:transform .18s var(--out),box-shadow .18s,background .2s,color .2s,border-color .2s,opacity .25s}
+.chip{position:relative;display:flex;align-items:center;gap:14px;min-height:58px;padding:10px 16px 10px 10px;text-align:left;border:var(--line2);border-radius:var(--r2);background:#fff;font-size:17px;line-height:1.3;color:var(--choc);box-shadow:var(--sh1);transition:box-shadow .18s,background .15s,color .15s,border-color .15s}
 .chip .k{flex:none;width:32px;height:32px;border-radius:9px;border:var(--line);display:grid;place-items:center;font:600 12px/1 var(--m);text-transform:uppercase;background:var(--cream);color:var(--mute);transition:background .2s,color .2s}
 .chip .ok{margin-left:auto;width:22px;height:22px;opacity:0;transform:scale(.5);transition:opacity .2s,transform .3s var(--out)}
-.chip:hover{border-color:rgb(215 25 47 / .5);box-shadow:var(--sh2);transform:translateY(-1px)}
+.chip:hover{border-color:rgb(215 25 47 / .5);box-shadow:var(--sh2)}
 .chip:hover .k{background:var(--yellow);color:var(--choc);border-color:transparent}
 .chip.picked{background:var(--red);border-color:var(--red);color:#fff;font-weight:700;transform:none;box-shadow:0 8px 20px -10px rgb(215 25 47 / .8)}
 .chip.picked .k{background:#fff;color:var(--red);border-color:transparent}
 .chip.picked .ok{opacity:1;transform:scale(1)}
-.chips.locked .chip:not(.picked){opacity:.42}
+.chips.locked .chip:not(.picked){color:#a8978c;background:#fbf6ef;box-shadow:none}
 
 #wipe{position:fixed;inset:0;z-index:50;background:var(--red);pointer-events:none;opacity:0}
 
@@ -258,7 +258,7 @@ canvas.memeart{display:block;width:100%;height:auto;margin:14px 0 16px;border-ra
 @media (max-width:899px){
   .jarbox{order:-1}
   #jar{width:min(56vw,250px);max-height:28svh}.jarFallback{max-height:28svh}
-  .sticker{width:76px;height:76px;font-size:16px;top:3%;right:4%}.sticker small{font-size:7.5px}
+  .sticker{width:76px;height:76px;font-size:17px;top:3%;right:4%}.sticker small{font-size:11px;margin-bottom:1px}
   .plate{height:38px}
   .panel{padding:20px 18px 18px;border-radius:var(--r3)}
   .panel h1{font-size:34px}
@@ -288,12 +288,12 @@ canvas.memeart{display:block;width:100%;height:auto;margin:14px 0 16px;border-ra
     <div class="jarbox">
       <canvas id="jar" role="img" aria-label="A 3D jam jar with your name on the lid. Drag to spin it."></canvas>
       <img class="jarFallback" src="assets/jammie-jar.svg" alt="" hidden>
-      <div class="plate" aria-hidden="true"></div><div class="sticker" aria-hidden="true">2026<small>unwrapped</small></div>
+      <div class="plate" aria-hidden="true"></div><div class="sticker" aria-hidden="true"><small>jam of</small>2026</div>
     </div>
     <div id="panelWrap">
       <form class="panel" id="p0" autocomplete="off">
         <div class="chal" id="chal" hidden role="status"><span id="chalTxt"></span></div>
-        <h1 class="hd" id="h0">Who’s unwrapping <em>2026?</em></h1>
+        <h1 class="hd" id="h0">What’s your jam of <em>2026?</em></h1>
         <p class="lede">Every answer is a scoop of jam. Out comes your year as <span class="rn1">a sandwich</span>, and as <span class="rn2">a meme</span>.</p>
         <div class="namefield">
           <label for="brand">Your brand, page or name <span>(optional)</span></label>
@@ -377,7 +377,7 @@ canvas.memeart{display:block;width:100%;height:auto;margin:14px 0 16px;border-ra
         <p>Your website, store, ads and reviews, turned into fresh ad, post and email drafts. Your team approves what ships.</p>
         <a class="btn full wl" href="#" target="_blank" rel="noopener">Join jammie’s waitlist <svg aria-hidden="true" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       </div>
-      <div class="r-foot"><button class="link" id="again" type="button"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>Unwrap another 2026</button><small>An independent experiment made for jammie’s builder challenge. Not an official jammie product. Memes are redrawn in our own style.</small></div>
+      <div class="r-foot"><button class="link" id="again" type="button"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>Make another jam of 2026</button><small>An independent experiment made for jammie’s builder challenge. Not an official jammie product. Meme photos belong to their original creators.</small></div>
     </div>
   </div>
   <div class="dock" id="dock"><button class="btn full" id="dockShare" type="button" tabindex="-1"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z"/><path d="M3 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z"/><path d="M15 19a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z"/><path d="M8.59 13.51L15.42 17.49"/><path d="M15.41 6.51L8.59 10.49"/></svg>Share both cards</button></div>

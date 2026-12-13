@@ -12,7 +12,7 @@ fetch("/api/stats").then(r=>r.json()).then(d=>{
  const rows=[["people who opened it",c.land],["typed a brand name",c.type],["started (hit “jar it”)",c.start],["got their 2 bet cards",c.result],["shared (sent the card or link)",c.share_done],["share rate (shares ÷ results)",p(c.share_done,c.result)],
  ["players who came from a friend’s share",c["start:share"]],["…of all players",p(c["start:share"],c.start)],["clicked “join jammie’s waitlist”",c.waitlist],["opened “what’s jammie?”",c.what_jammie],
  ["shares via phone share sheet",c["share_done:native"]],["…linkedin",c["share_done:li"]],["…instagram",c["share_done:ig"]],["…whatsapp",c["share_done:wa"]],["…copied link",c["share_done:copy"]],
- ["memes handed out",["nihilist","punch","canon","kidney","money","maxxing","twenty","sixseven","krrish","shield","kindachic","new2016","jaldi","sax","clapcat"].map(t=>t+" "+(c["meme:"+t]||0)).join(" · ")]];
+ ["memes handed out",["sapne","scream","moye","choti","pineapple","sonam"].map(t=>t+" "+(c["meme:"+t]||0)).join(" · ")]];
  document.getElementById("t").innerHTML=rows.map((r,i)=>`<tr class="${i<5?'big':''}"><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("");
  document.getElementById("at").textContent="as of "+new Date(d.at).toLocaleString();
 }).catch(()=>{document.getElementById("at").textContent="couldn’t load."});

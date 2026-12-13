@@ -19,7 +19,7 @@ const MOODS = ["happy", "chill", "oops", "crazy", "sad"];
 const MOOD_LABEL = { happy: "happy moments", chill: "chill moments", oops: "oops moments", crazy: "crazy moments", sad: "sad moments" };
 const MOOD_COL = { happy: "#ffcf3f", chill: "#5fbf9f", oops: "#ff8a3d", crazy: "#e1306c", sad: "#6b8cff" };
 
-/* ---------- who's unwrapping 2026: 3 groups × 5 questions (each answer adds moods) ---------- */
+/* ---------- what's your jam of 2026: 3 groups × 5 questions (each answer adds moods) ---------- */
 const o = (l, m) => ({ l, m });
 const GROUPS = {
   biz: { n: "business owner", def: "my brand", Q: [
@@ -77,25 +77,16 @@ const SANDWICH = {
 };
 const pairKey = (a, b) => a === b ? a : [a, b].sort().join("+");
 
-/* ---------- bet card 02: the meme (memes that trended in 2026, redrawn with our jar) ---------- */
+/* ---------- bet card 02: the meme (classic desi + global meme photos, with your name in the caption bar) ---------- */
 const MEMES = {
-  nihilist: { n: "the nihilist penguin", r: "google india’s top memes of 2026", top: n => `${n} after q3`, bot: () => "walking to the mountains" },
-  punch: { n: "punch the monkey", r: "trending worldwide in 2026", top: n => `${n} in 2026`, bot: () => "holding on to the one thing that worked" },
-  canon: { n: "the october canon event", r: "trending worldwide in 2026", top: () => "the festive sale crash", bot: n => `was ${n}’s canon event` },
-  kidney: { n: "the iphone-for-a-kidney meme", r: "google india’s top memes of 2026", top: n => `${n}’s 2026 budget`, bot: () => "one kidney, slightly used" },
-  money: { n: "ravi kishan’s “money follows”", r: "google india’s top memes of 2026", top: n => `${n} after the first big order`, bot: () => "money follows, my brother" },
-  maxxing: { n: "-maxxing", r: "trending worldwide in 2026", top: n => `${n} in 2026`, bot: () => "postmaxxing. ordermaxxing. everythingmaxxing." },
-  twenty: { n: "“he is 20 years old”", r: "trending worldwide in 2026", top: n => `${n} did all this in 2026`, bot: () => "it is one (1) small team" },
-  sixseven: { n: "the 67 meme", r: "google india’s #1 meme of 2026", top: n => `how was ${n}’s 2026?`, bot: () => "six… seven" },
-  krrish: { n: "“krrish ka gana sunega?”", r: "google india’s top memes of 2026", top: n => `${n} in every meeting`, bot: () => "krrish ka gana sunega?" },
-  shield: { n: "banging the shield", r: "trending worldwide in 2026", top: n => `${n} entering sale season`, bot: () => "*bangs shield*" },
-  kindachic: { n: "“kinda chic”", r: "trending worldwide in 2026", top: n => `${n} in 2026:`, bot: () => "kinda chic to take it slow" },
-  new2016: { n: "2026 is the new 2016", r: "trending worldwide in 2026", top: n => `${n}’s 2026 aesthetic`, bot: () => "2026 is the new 2016" },
-  jaldi: { n: "ravi kishan’s “jaldi the late”", r: "google india’s top memes of 2026", top: n => `${n}’s launch date`, bot: () => "jaldi the late" },
-  sax: { n: "saxophones getting louder", r: "trending worldwide in 2026", top: n => `${n} watching ad costs`, bot: () => "*saxophones getting louder*" },
-  clapcat: { n: "the clapping black cat", r: "trending worldwide in 2026", top: n => `${n}’s big launch post`, bot: () => "the comments: *one cat clapping*" }
+  sapne: { n: "Sapne dekhna achi baat hai", img: "sapne", keep: "bottom", top: n => `${n} planning 2027 after one good month` },
+  scream: { n: "The screaming kid", img: "scream", top: n => `${n} when something finally worked in 2026` },
+  moye: { n: "Moye moye", img: "moye", top: n => `${n}’s big 2026 plan, by December` },
+  choti: { n: "Choti bachhi ho kya?", img: "choti", top: n => `${n} after one bad week in 2026` },
+  pineapple: { n: "Good morning pineapple", img: "pineapple", keep: "top", top: n => `${n} greeting every customer in 2026` },
+  sonam: { n: "Sonam, it’s done, bro", img: "sonam", top: n => `${n} closing the books on 2026` }
 };
-const POOLS = { sad: ["nihilist", "punch", "canon", "kidney"], happy: ["money", "maxxing", "twenty", "sixseven"], chill: ["kindachic", "new2016", "nihilist"], oops: ["jaldi", "sax", "clapcat", "kidney"], crazy: ["sixseven", "krrish", "shield"] };
+const POOLS = { happy: ["sapne", "pineapple"], chill: ["pineapple", "sonam"], oops: ["choti", "moye"], crazy: ["scream", "sapne"], sad: ["moye", "sonam"] };
 
 /* ---------- counting every step (anonymous counts only) ---------- */
 const qs = new URLSearchParams(location.search);
@@ -142,7 +133,7 @@ function enter(el) {
   const h = el.querySelector(".hd");
   if (h && window.SplitText) G.from(split(h).words, { yPercent: 110, duration: .55, stagger: .03, ease: "expo.out" });
   G.fromTo(el, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: .45, ease: "expo.out" });
-  G.from(el.querySelectorAll(".chip, .grp"), { y: 12, opacity: 0, duration: .4, stagger: .04, ease: "expo.out", delay: .08 });
+  G.fromTo(el.querySelectorAll(".chip, .grp"), { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: .35, stagger: .035, ease: "expo.out", delay: .06, clearProps: "transform,opacity" });
 }
 function leave(el, dir = -1) {
   return new Promise(res => {
@@ -167,9 +158,9 @@ function renderQ() {
 function qIn() {
   if (!MOTION) return;
   const tl = G.timeline({ defaults: { ease: "expo.out" } });
-  tl.fromTo("#qbody", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .45 }, 0);
+  tl.fromTo("#qbody", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .3, clearProps: "transform,opacity" }, 0);
   if (window.SplitText) tl.from(split($("#qtitle")).words, { yPercent: 110, duration: .55, stagger: .035 }, 0);
-  tl.from("#chips .chip", { y: 12, opacity: 0, duration: .45, stagger: .045, ease: "expo.out" }, .08);
+  tl.fromTo("#chips .chip", { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: .32, stagger: .03, ease: "expo.out", clearProps: "transform,opacity" }, .04);
   return tl;
 }
 function qOut() { return MOTION ? G.to("#qbody", { opacity: 0, y: -12, duration: .22, ease: "power2.in" }) : Promise.resolve(); }
@@ -181,7 +172,7 @@ $("#p0").addEventListener("submit", async e => {
   named = !!clean(nameIn.value); who = clean(nameIn.value) || GROUPS[g].def;
   jar && (jar.setLabel(who), jar.open(true), jar.speed(.15));
   picks = []; step = 0; t0 = performance.now(); jamHex = "#d7192f";
-  track("start", { g }); nameIn.blur();
+  track("start", { g }); nameIn.blur(); Object.keys(MEMES).forEach(loadMeme);
   if (MOTION) await G.to("#p0", { opacity: 0, y: -16, duration: .28, ease: "power2.in" });
   $("#p0").hidden = true; G && G.set("#p0", { clearProps: "all" });
   renderQ(); $("#pq").hidden = false;
@@ -268,11 +259,11 @@ function fillLabels() {
   $("#lcTip").textContent = sc(R.tip);
   $$(".lcUrl").forEach(e => e.textContent = CFG.APP_URL.replace(/^https?:\/\//, ""));
   $("#lcMemeFor").innerHTML = `If <b>${esc(R.who)}</b> was a meme`;
-  $("#lcMeme").textContent = sc(R.M.n);
-  $("#lcSrc").textContent = sc(R.M.r);
+  $("#lcMeme").textContent = R.M.n;
+  $("#lcSrc").hidden = true;
   const [a, b] = R.mix.order;
   $("#lcWhy").textContent = `Why you got it: your year was ${R.mix.pct[a]}% ${a}${R.mix.pct[b] ? ` + ${R.mix.pct[b]}% ${b}` : ""}.`;
-  $("#memeMini").setAttribute("aria-label", `meme: ${R.M.top(R.who)} / ${R.M.bot(R.who)}`);
+  $("#memeMini").setAttribute("aria-label", `Meme: “${R.M.top(R.who)}”, with the ${R.M.n} picture`);
   $("#rKick").textContent = challenger ? `${clean(challenger.n)} got ${proper(SANDWICH[challenger.s].n)}. You got…` : "Your 2026, jarred";
   // mini art on the labels
   fontsReady().then(() => {
@@ -281,8 +272,7 @@ function fillLabels() {
     sg.save(); sg.translate(cx, 200); sg.rotate(-.04); sg.translate(-cx, -200);
     drawBread(sg, cx, top, bw, bh, true); let ly = top + bh - 8; ings.forEach(k => { drawLayer(sg, k, cx, ly, bw - 24, lh); ly += lh - 4; }); drawBread(sg, cx, ly, bw, bh * .8, false);
     sg.restore();
-    const mm = $("#memeMini"), mg = mm.getContext("2d"), S = 760; mg.clearRect(0, 0, S, S);
-    scene(mg, R.mk, S); memeText(mg, R.M.top(R.who), S / 2, 22, S - 60, 78, true); memeText(mg, R.M.bot(R.who), S / 2, S - 34, S - 60, 78, false);
+    memeComposite(R.mk, R.who, 760).then(comp => { const mm = $("#memeMini"); mm.width = comp.width; mm.height = comp.height; mm.getContext("2d").drawImage(comp, 0, 0); });
   });
 }
 function setTab(i, quiet) {
@@ -594,21 +584,35 @@ function memeText(g, t, x, y, maxW, max, fromTop) {
   lines.forEach((l, i) => { g.strokeText(l, x, y0 + i * lh); g.fillText(l, x, y0 + i * lh); });
   g.textAlign = "left";
 }
+/* the meme picture: a white caption bar with your name on top, the original photo below (its own text untouched) */
+const memeImgs = {};
+function loadMeme(k) { return memeImgs[k] || (memeImgs[k] = new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = `assets/memes/${MEMES[k].img}.jpg`; })); }
+async function memeComposite(k, who, W = 760) {
+  const M = MEMES[k], im = await loadMeme(k); await fontsReady();
+  const c = document.createElement("canvas"), g = c.getContext("2d");
+  const text = sc(M.top(who)); let fs = 44; g.font = `700 ${fs}px ${BF}`; let lines = wrap(g, text, W - 56);
+  while (lines.length > 3 && fs > 28) { fs -= 2; g.font = `700 ${fs}px ${BF}`; lines = wrap(g, text, W - 56); }
+  const lh = fs * 1.22, bar = Math.round(lines.length * lh + 44);
+  let sx = 0, sy = 0, sw = im ? im.width : W, sh = im ? im.height : W;
+  if (im && sh / sw > 1.12) { const nh = Math.round(sw * 1.12); sy = M.keep === "bottom" ? sh - nh : M.keep === "top" ? 0 : (sh - nh) / 2; sh = nh; }
+  const ph = Math.round(W * sh / sw); c.width = W; c.height = bar + ph;
+  g.fillStyle = "#ffffff"; g.fillRect(0, 0, W, bar);
+  g.fillStyle = "#111111"; g.font = `700 ${fs}px ${BF}`; g.textBaseline = "alphabetic"; lines.forEach((l, i) => g.fillText(l, 28, 22 + fs + i * lh));
+  if (im) g.drawImage(im, sx, sy, sw, sh, 0, bar, W, ph); else { g.fillStyle = "#1e1412"; g.fillRect(0, bar, W, ph); }
+  return c;
+}
 async function drawMemeCard() {
   await fontsReady();
   const cv = $("#cardB"), g = cv.getContext("2d"); const F = frame(g, "02", "if you were a meme");
   let y = F.y0 + 136; g.fillStyle = "#1e1412";
   g.font = `600 30px ${MF}`; g.fillText(`IF ${R.who.toUpperCase()} WAS A MEME`, F.L, y);
-  const S = 760, px = F.x0 + (F.cw - S) / 2, py = y + 30;
-  g.save(); g.translate(px, py); rr(g, 0, 0, S, S, 18); g.clip(); scene(g, R.mk, S);
-  memeText(g, R.M.top(R.who), S / 2, 22, S - 60, 78, true);
-  memeText(g, R.M.bot(R.who), S / 2, S - 34, S - 60, 78, false);
-  g.restore(); g.strokeStyle = "#1e1412"; g.lineWidth = 6; rr(g, px, py, S, S, 18); g.stroke();
-  y = py + S + 76;
-  g.fillStyle = "#d7192f"; const mn = sc(R.M.n), fs = fit(g, mn, 600, DF, 70, F.inner); g.fillText(mn, F.L, y);
-  y += 52; g.font = `600 22px ${MF}`; const tag = R.M.r.toUpperCase(); const tw = g.measureText(tag).width + 28;
-  g.fillStyle = "#ffcf3f"; rr(g, F.L, y - 30, tw, 42, 10); g.fill(); g.strokeStyle = "#1e1412"; g.lineWidth = 3; g.stroke(); g.fillStyle = "#1e1412"; g.fillText(tag, F.L + 14, y - 2);
-  y += 58; g.font = `400 27px ${BF}`; const [a, b] = R.mix.order;
+  const comp = await memeComposite(R.mk, R.who, 760), box = 800, sc2 = Math.min(F.inner / comp.width, box / comp.height);
+  const dw = comp.width * sc2, dh = comp.height * sc2, px = F.x0 + (F.cw - dw) / 2, py = y + 30;
+  g.save(); rr(g, px, py, dw, dh, 18); g.clip(); g.drawImage(comp, px, py, dw, dh); g.restore();
+  g.strokeStyle = "#1e1412"; g.lineWidth = 5; rr(g, px, py, dw, dh, 18); g.stroke();
+  y = py + dh + 76;
+  g.fillStyle = "#d7192f"; const mn = R.M.n, fs = fit(g, mn, 600, DF, 70, F.inner); g.fillText(mn, F.L, y);
+  y += 54; g.font = `400 27px ${BF}`; const [a, b] = R.mix.order;
   g.fillText(`Why you got it: your year was ${R.mix.pct[a]}% ${a}${R.mix.pct[b] ? ` + ${R.mix.pct[b]}% ${b}` : ""}.`, F.L, y);
   g.restore();
   await toImg(cv, "B");
@@ -711,9 +715,11 @@ function intro() {
     .from(".plate, .sticker", { scale: .9, opacity: 0, duration: .8, stagger: .1, ease: "expo.out" }, .3)
     .fromTo("#p0", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .8 }, .2);
   if (window.SplitText) tl.from(split($("#h0")).words, { yPercent: 110, duration: .7, stagger: .04 }, .4);
-  tl.from("#p0 .chal", { y: -12, opacity: 0, duration: .5 }, .55).from(".lede, .namefield, .grp, .hint", { y: 12, opacity: 0, stagger: .05, duration: .5 }, .55);
+  tl.from("#p0 .chal", { y: -12, opacity: 0, duration: .5 }, .55).fromTo(".lede, .namefield, .pick, .grp, .hint", { y: 10, opacity: 0 }, { y: 0, opacity: 1, stagger: .04, duration: .45, clearProps: "transform,opacity" }, .45);
+  return tl;
 }
-document.fonts ? document.fonts.ready.then(intro) : intro();
-mark([["#h0 em", { type: "circle", padding: [6, 14], strokeWidth: 3 }], [".rn1", { type: "underline", color: "#e0a800", strokeWidth: 3, padding: 1 }], [".rn2", { type: "underline", color: "#e0a800", strokeWidth: 3, padding: 1 }]], 1500);
+const heroMarks = () => mark([["#h0 em", { type: "circle", padding: [6, 14], strokeWidth: 3 }], [".rn1", { type: "underline", color: "#e0a800", strokeWidth: 3, padding: 1 }], [".rn2", { type: "underline", color: "#e0a800", strokeWidth: 3, padding: 1 }]], 150);
+// the hand-drawn marks go on after the headline animation, once its line masks are removed (they would clip the circle)
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { const tl = intro(); if (tl) tl.eventCallback("onComplete", () => { unsplit($("#h0")); heroMarks(); }); else heroMarks(); });
 track("land");
 window.__jam = { state: () => ({ who, grp, step, R: R && { sk: R.sk, mk: R.mk, mix: R.mix.pct, secs: R.secs, tip: R.tip } }), challengeLink: () => R && challengeLink(), _force: (sk, mk) => { if (R) { R.sk = sk; R.S = SANDWICH[sk]; R.mk = mk; R.M = MEMES[mk]; return Promise.all([drawSandwichCard(), drawMemeCard()]); } } };
