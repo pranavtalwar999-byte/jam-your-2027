@@ -11,7 +11,7 @@ if (G && window.SplitText) G.registerPlugin(window.SplitText);
 const MOTION = !!G && !RM;
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 /* copy style: sentence case on screen, proper nouns spelled properly, brand "jammie" kept lowercase as jammie writes it */
-const PROPER = [["ravi kishan", "Ravi Kishan"], ["krrish", "Krrish"], ["google india", "Google India"], ["iphone", "iPhone"], ["elvis presley", "Elvis Presley"], ["elvis", "Elvis"], ["japanese", "Japanese"], ["october", "October"], ["mumbai", "Mumbai"], ["gujarati", "Gujarati"], ["maggi", "Maggi"], ["shopify", "Shopify"], ["meta", "Meta"], ["google", "Google"], ["klaviyo", "Klaviyo"], ["slack", "Slack"], ["linkedin", "LinkedIn"], ["instagram", "Instagram"], ["whatsapp", "WhatsApp"], ["pb&j", "PB&J"], ["pb,", "PB,"], ["q3", "Q3"], ["dm", "DM"], ["ai", "AI"], ["i", "I"], ["i’m", "I’m"], ["i’ll", "I’ll"]];
+const PROPER = [["ravi kishan", "Ravi Kishan"], ["krrish", "Krrish"], ["google india", "Google India"], ["iphone", "iPhone"], ["elvis presley", "Elvis Presley"], ["elvis", "Elvis"], ["japanese", "Japanese"], ["october", "October"], ["mumbai", "Mumbai"], ["gujarati", "Gujarati"], ["maggi", "Maggi"], ["shopify", "Shopify"], ["meta", "Meta"], ["google", "Google"], ["klaviyo", "Klaviyo"], ["slack", "Slack"], ["linkedin", "LinkedIn"], ["instagram", "Instagram"], ["whatsapp", "WhatsApp"], ["chatgpt", "ChatGPT"], ["claude", "Claude"], ["pb&j", "PB&J"], ["pb,", "PB,"], ["q3", "Q3"], ["dm", "DM"], ["ai", "AI"], ["i", "I"], ["i’m", "I’m"], ["i’ll", "I’ll"]];
 const proper = t => PROPER.reduce((a, [k, v]) => a.replace(new RegExp(`(^|[^\\p{L}])${k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?=$|[^\\p{L}])`, "giu"), (m, pre) => pre + v), String(t ?? ""));
 const sc = t => proper(t).replace(/(^|[.?!…]\s+)([“"‘*(]*)(\p{Ll})/gu, (m, a, q, c) => a + q + c.toUpperCase()).replace(/^Jammie\b/, "jammie").replace(/([.?!]\s+)Jammie\b/g, "$1jammie");
 const clean = v => String(v || "").replace(/\s+/g, " ").trim().slice(0, 22);
@@ -241,7 +241,8 @@ async function reveal() {
       .from(".lc-top, .lc-foot", { opacity: 0, duration: .4 }, .3);
     if (window.SplitText) tl.from(split($("#lcBrand")).words, { yPercent: 110, duration: .6, stagger: .04 }, .35);
     tl.from("#lcType", { scale: 1.5, opacity: 0, duration: .32, ease: "power3.in" }, .75)
-      .from("#facts .fbar b", { scaleX: 0, duration: .8, stagger: .07 }, .85)
+      .from("#facts .layer", { scaleY: 0, transformOrigin: "50% 100%", duration: .7, stagger: .12, ease: "power2.out" }, .85)
+      .from("#facts .moodlist li", { x: 10, opacity: 0, duration: .45, stagger: .06, clearProps: "transform,opacity" }, .9)
       .from("#sandMini", { y: 20, opacity: 0, duration: .6 }, .5)
       .from(".lc-draft, .lc-flex", { y: 14, opacity: 0, stagger: .1, duration: .5 }, 1.05)
       .from(".tabs, .swipehint", { y: -10, opacity: 0, duration: .5 }, .6)
@@ -249,13 +250,36 @@ async function reveal() {
   }
 }
 const MOOD_SHOW = ["happy", "chill", "oops", "crazy", "sad"];
+const MOOD_INK = { happy: "#b98a00", chill: "#2f9c7a", oops: "#e06a1b", crazy: "#cf2a68", sad: "#4d6fe0" };
+const MOOD_SUB = { happy: "the wins", chill: "the easy days", oops: "the slip-ups", crazy: "the wild bits", sad: "the hard days" };
+/* your year as a jar of jam, filled in layers: the biggest mood at the bottom */
+function moodJar(mix) {
+  const order = mix.order.filter(m => mix.pct[m] > 0), FILL = 100, BOT = 146;
+  let y = BOT, layers = "";
+  order.forEach((m, i) => {
+    const h = FILL * mix.pct[m] / 100, top = y - h, w = i === order.length - 1 ? 4 : 3;
+    layers += `<path class="layer" d="M0 ${y + 2}V${top + w}Q15 ${top - w} 30 ${top + w}T60 ${top + w}T90 ${top + w}T120 ${top + w}V${y + 2}Z" fill="${MOOD_COL[m]}"/>`;
+    y = top;
+  });
+  const svg = `<svg class="jarviz" viewBox="0 0 120 160" aria-hidden="true"><defs><clipPath id="jarClip"><rect x="14" y="30" width="92" height="120" rx="22"/></clipPath></defs>
+    <g clip-path="url(#jarClip)"><rect x="0" y="0" width="120" height="160" fill="#fdf7ee"/>${layers}</g>
+    <rect x="14" y="30" width="92" height="120" rx="22" fill="none" stroke="#1e1412" stroke-width="3"/>
+    <rect x="24" y="44" width="7" height="58" rx="3.5" fill="#fff" opacity=".7"/>
+    <rect x="20" y="10" width="80" height="22" rx="6" fill="#d7192f" stroke="#1e1412" stroke-width="3"/>
+    <path d="M28 17h64" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/></svg>`;
+  const list = MOOD_SHOW.slice().sort((p, q) => mix.pct[q] - mix.pct[p]).map((m, i) =>
+    `<li class="${i === 0 ? "top" : ""}${mix.pct[m] ? "" : " zero"}" style="--c:${MOOD_INK[m]}"><span class="pct">${mix.pct[m]}%</span><span><b>${sc(m)}</b><small>${MOOD_SUB[m]}</small></span></li>`).join("");
+  const [a, b, c] = order, pct = mix.pct;
+  const verdict = !b ? `All <b>${a}</b>. A one-flavour year.` : `Mostly <b>${a}</b>, with a spoon of <b>${b}</b>${c ? ` and a pinch of <b>${c}</b>` : ""}.`;
+  return `<div class="fx">${svg}<ol class="moodlist">${list}</ol></div><p class="verdict">${verdict}</p>`;
+}
 function fillLabels() {
   $("#lcBatch").textContent = `made ${R.made}`;
   unsplit($("#lcBrand")); $("#lcBrand").textContent = R.sTitle;
   $("#lcFlav").textContent = proper(R.S.n);
   $("#lcType").textContent = R.S.w >= 8 ? `Certified weird · ${R.S.w}/10` : R.S.w >= 5 ? `Weird but works · ${R.S.w}/10` : `A classic · ${R.S.w}/10`;
   $("#lcFlex").textContent = "“" + sc(R.S.v) + "” " + sc(R.S.f);
-  $("#facts").innerHTML = MOOD_SHOW.map(m => `<div class="fact"><span><i class="mood" style="background:${MOOD_COL[m]}"></i>${sc(MOOD_LABEL[m])}</span><span class="v">${R.mix.pct[m]}%</span><span class="fbar"><b style="--w:${R.mix.pct[m]}%;background:${MOOD_COL[m] === "#ffcf3f" ? "#e6b400" : MOOD_COL[m]}"></b></span></div>`).join("");
+  $("#facts").innerHTML = moodJar(R.mix);
   $("#lcTip").textContent = sc(R.tip);
   $$(".lcUrl").forEach(e => e.textContent = CFG.APP_URL.replace(/^https?:\/\//, ""));
   $("#lcMemeFor").innerHTML = `If <b>${esc(R.who)}</b> was a meme`;
